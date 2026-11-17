@@ -1,0 +1,22 @@
+# Dependências e build
+node_modules/
+bin/
+obj/
+*.dll
+*.exe
+
+# Arquivos de ambiente com dados sensíveis
+.env
+.env.local
+.env.*.local
+
+# Configuração MCP com IDs reais (cada dev/solução gera a sua)
+.vscode/mcp.json
+
+# Arquivos de sistema
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Logs
+*.log
