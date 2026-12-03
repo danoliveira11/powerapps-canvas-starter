@@ -1,0 +1,225 @@
+Screens:
+  VisualizacaoDocumentoScreen:
+    # Pré-visualização do documento no layout final (padrão de documento oficial de licitação),
+    # como ficará o PDF gerado. A exportação real para arquivo PDF será feita por um fluxo do
+    # Power Automate (ex.: "GerarPDFLicitacao", usando um template Word/HTML convertido para PDF)
+    # quando o app estiver conectado a uma fonte de dados real — aqui o botão "Exportar PDF" é
+    # um placeholder que, futuramente, chamará esse fluxo via Power Fx (ex.: GerarPDFLicitacao.Run(...)).
+    Properties:
+      Fill: =RGBA(230, 232, 236, 1)
+    Children:
+      - BtnVoltar:
+          Control: Button@0.0.45
+          Properties:
+            Text: ="‹ Voltar para edição"
+            X: =30
+            Y: =20
+            Width: =180
+            Height: =36
+            Fill: =RGBA(255, 255, 255, 0)
+            Color: =RGBA(32, 56, 100, 1)
+            OnSelect: =Navigate(CriacaoDocumentoScreen, ScreenTransition.None)
+      - BtnExportarPdf:
+          # Placeholder: ação futura de gerar e baixar o arquivo PDF via fluxo do Power Automate.
+          Control: Button@0.0.45
+          Properties:
+            Text: ="Exportar PDF"
+            X: =780
+            Y: =20
+            Width: =150
+            Height: =36
+            Fill: =RGBA(32, 56, 100, 1)
+            Color: =RGBA(255, 255, 255, 1)
+      - FolhaDocumento:
+          # Simula o layout de uma folha A4 do documento final, no padrão do processo licitatório.
+          # Os textos abaixo são valores de exemplo fixos; quando o app estiver conectado à fonte
+          # de dados real, cada um deve referenciar o campo correspondente do formulário de criação
+          # (ex.: Text: =InputNumeroProcesso.Text) em vez do texto literal.
+          Control: GroupContainer@1.3.0
+          Variant: ManualLayout
+          Properties:
+            X: =70
+            Y: =70
+            Width: =794
+            Height: =1050
+            Fill: =RGBA(255, 255, 255, 1)
+            BorderColor: =RGBA(200, 202, 206, 1)
+            BorderThickness: =1
+          Children:
+            - LblPrefeitura:
+                Control: Label@2.5.1
+                Properties:
+                  Text: ="PREFEITURA MUNICIPAL DE VILA NOVA DO HORIZONTE"
+                  X: =40
+                  Y: =30
+                  Width: =714
+                  Height: =26
+                  Align: =Align.Center
+                  Size: =15
+                  FontWeight: =FontWeight.Bold
+            - LblProcuradoria:
+                Control: Label@2.5.1
+                Properties:
+                  Text: ="PROCURADORIA GERAL DO MUNICÍPIO"
+                  X: =40
+                  Y: =56
+                  Width: =714
+                  Height: =22
+                  Align: =Align.Center
+                  Size: =13
+            - LblDivisor1:
+                Control: Rectangle@2.3.0
+                Properties:
+                  X: =40
+                  Y: =88
+                  Width: =714
+                  Height: =2
+                  Fill: =RGBA(32, 56, 100, 1)
+            - LblProcessoTitulo:
+                Control: Label@2.5.1
+                Properties:
+                  Text: ="PROCESSO ADMINISTRATIVO Nº 0014/2026"
+                  X: =40
+                  Y: =105
+                  Width: =714
+                  Height: =24
+                  Align: =Align.Center
+                  Size: =14
+                  FontWeight: =FontWeight.Semibold
+            - LblEditalTitulo:
+                Control: Label@2.5.1
+                Properties:
+                  Text: ="EDITAL Nº 008/2026 — PREGÃO ELETRÔNICO"
+                  X: =40
+                  Y: =130
+                  Width: =714
+                  Height: =22
+                  Align: =Align.Center
+                  Size: =12
+                  Color: =RGBA(90, 90, 90, 1)
+            - LblSecao1Titulo:
+                Control: Label@2.5.1
+                Properties:
+                  Text: ="1. OBJETO"
+                  X: =40
+                  Y: =175
+                  Width: =714
+                  Height: =22
+                  Size: =13
+                  FontWeight: =FontWeight.Bold
+            - LblSecao1Texto:
+                Control: Label@2.5.1
+                Properties:
+                  Text: ="Contratação de empresa especializada para prestação de serviços continuados de manutenção preventiva e corretiva em equipamentos hospitalares da rede municipal de saúde, pelo período de 12 (doze) meses."
+                  X: =40
+                  Y: =200
+                  Width: =714
+                  Height: =70
+                  Size: =12
+            - LblSecao2Titulo:
+                Control: Label@2.5.1
+                Properties:
+                  Text: ="2. FUNDAMENTAÇÃO LEGAL"
+                  X: =40
+                  Y: =280
+                  Width: =714
+                  Height: =22
+                  Size: =13
+                  FontWeight: =FontWeight.Bold
+            - LblSecao2Texto:
+                Control: Label@2.5.1
+                Properties:
+                  Text: ="Lei nº 14.133/2021 (Nova Lei de Licitações e Contratos Administrativos)"
+                  X: =40
+                  Y: =305
+                  Width: =714
+                  Height: =24
+                  Size: =12
+            - LblSecao3Titulo:
+                Control: Label@2.5.1
+                Properties:
+                  Text: ="3. ÓRGÃO SOLICITANTE E VALOR ESTIMADO"
+                  X: =40
+                  Y: =340
+                  Width: =714
+                  Height: =22
+                  Size: =13
+                  FontWeight: =FontWeight.Bold
+            - LblSecao3Texto:
+                Control: Label@2.5.1
+                Properties:
+                  Text: '="Secretaria Municipal de Saúde  —  Valor estimado: R$ 187.400,00"'
+                  X: =40
+                  Y: =365
+                  Width: =714
+                  Height: =24
+                  Size: =12
+            - LblSecao4Titulo:
+                Control: Label@2.5.1
+                Properties:
+                  Text: ="4. PARECER JURÍDICO"
+                  X: =40
+                  Y: =400
+                  Width: =714
+                  Height: =22
+                  Size: =13
+                  FontWeight: =FontWeight.Bold
+            - LblSecao4Texto:
+                Control: Label@2.5.1
+                Properties:
+                  Text: ="Processo instruído em conformidade com o art. 40 da Lei nº 14.133/2021. Verificada a adequação orçamentária e a pertinência da modalidade escolhida. Edital e minuta contratual revisados sem ressalvas. Favorável ao prosseguimento do certame."
+                  X: =40
+                  Y: =425
+                  Width: =714
+                  Height: =90
+                  Size: =12
+            - LblLocalData:
+                Control: Label@2.5.1
+                Properties:
+                  Text: ="Vila Nova do Horizonte, 03 de dezembro de 2026."
+                  X: =40
+                  Y: =560
+                  Width: =714
+                  Height: =24
+                  Align: =Align.Center
+                  Size: =12
+            - LblLinhaAssinatura:
+                Control: Rectangle@2.3.0
+                Properties:
+                  X: =257
+                  Y: =650
+                  Width: =280
+                  Height: =1
+                  Fill: =RGBA(60, 60, 60, 1)
+            - LblNomeResponsavel:
+                Control: Label@2.5.1
+                Properties:
+                  Text: ="Ana Beatriz Ferreira"
+                  X: =40
+                  Y: =658
+                  Width: =714
+                  Height: =20
+                  Align: =Align.Center
+                  Size: =12
+                  FontWeight: =FontWeight.Semibold
+            - LblCargoResponsavel:
+                Control: Label@2.5.1
+                Properties:
+                  Text: ="Procurador(a) Municipal — Assinatura digital pendente"
+                  X: =40
+                  Y: =678
+                  Width: =714
+                  Height: =18
+                  Align: =Align.Center
+                  Size: =11
+                  Color: =RGBA(90, 90, 90, 1)
+            - LblCopia:
+                Control: Label@2.5.1
+                Properties:
+                  Text: '="Cópia: Carlos Eduardo Lima, Camila Santos Araújo"'
+                  X: =40
+                  Y: =710
+                  Width: =714
+                  Height: =20
+                  Size: =10
+                  Color: =RGBA(120, 120, 120, 1)

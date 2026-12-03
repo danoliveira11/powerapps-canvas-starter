@@ -90,6 +90,18 @@ Screens:
             Fill: =RGBA(255, 255, 255, 0)
             Color: =RGBA(32, 56, 100, 1)
             OnSelect: =Navigate(SolicitacoesScreen, ScreenTransition.None)
+      - BtnVisualizarPdf:
+          Control: Button@0.0.45
+          Properties:
+            Text: ="Visualizar / Exportar PDF"
+            X: =760
+            Y: =90
+            Width: =170
+            Height: =32
+            Fill: =RGBA(255, 255, 255, 1)
+            Color: =RGBA(32, 56, 100, 1)
+            BorderColor: =RGBA(32, 56, 100, 1)
+            OnSelect: =Navigate(VisualizacaoDocumentoScreen, ScreenTransition.None)
       - PapelTimbrado:
           # Cabeçalho institucional, no padrão de documentos oficiais de licitação.
           Control: GroupContainer@1.3.0
