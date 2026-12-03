@@ -1,0 +1,177 @@
+Screens:
+  CRMScreen:
+    Properties:
+      Fill: =RGBA(245, 246, 248, 1)
+    Children:
+      - NavBar:
+          Control: GroupContainer@1.3.0
+          Variant: ManualLayout
+          Properties:
+            X: =0
+            Y: =0
+            Width: =Parent.Width
+            Height: =70
+            Fill: =RGBA(32, 56, 100, 1)
+          Children:
+            - NavTitle:
+                Control: Label@2.5.1
+                Properties:
+                  Text: ="Procuradoria Digital"
+                  X: =20
+                  Y: =0
+                  Width: =260
+                  Height: =Parent.Height
+                  Color: =RGBA(255, 255, 255, 1)
+                  Size: =16
+                  FontWeight: =FontWeight.Semibold
+            - NavBtnSolicitacoes:
+                Control: Button@0.0.45
+                Properties:
+                  Text: ="Solicitações"
+                  X: =300
+                  Y: =15
+                  Width: =140
+                  Height: =40
+                  Fill: =RGBA(255, 255, 255, 0)
+                  Color: =RGBA(255, 255, 255, 1)
+                  OnSelect: =Navigate(SolicitacoesScreen, ScreenTransition.None)
+            - NavBtnCriacao:
+                Control: Button@0.0.45
+                Properties:
+                  Text: ="Criar Documento"
+                  X: =450
+                  Y: =15
+                  Width: =160
+                  Height: =40
+                  Fill: =RGBA(255, 255, 255, 0)
+                  Color: =RGBA(255, 255, 255, 1)
+                  OnSelect: =Navigate(CriacaoDocumentoScreen, ScreenTransition.None)
+            - NavBtnAssinar:
+                Control: Button@0.0.45
+                Properties:
+                  Text: ="Assinar"
+                  X: =620
+                  Y: =15
+                  Width: =120
+                  Height: =40
+                  Fill: =RGBA(255, 255, 255, 0)
+                  Color: =RGBA(255, 255, 255, 1)
+                  OnSelect: =Navigate(AssinarDocumentosScreen, ScreenTransition.None)
+            - NavBtnCRM:
+                Control: Button@0.0.45
+                Properties:
+                  Text: ="CRM"
+                  X: =750
+                  Y: =15
+                  Width: =100
+                  Height: =40
+                  Fill: =RGBA(255, 255, 255, 0.15)
+                  Color: =RGBA(255, 255, 255, 1)
+                  OnSelect: =Navigate(CRMScreen, ScreenTransition.None)
+            - NavBtnControle:
+                Control: Button@0.0.45
+                Properties:
+                  Text: ="Controle Geral"
+                  X: =860
+                  Y: =15
+                  Width: =150
+                  Height: =40
+                  Fill: =RGBA(255, 255, 255, 0)
+                  Color: =RGBA(255, 255, 255, 1)
+                  OnSelect: =Navigate(ControleGeralScreen, ScreenTransition.None)
+      - TituloPagina:
+          Control: Label@2.5.1
+          Properties:
+            Text: ="CRM — Meus Documentos"
+            X: =30
+            Y: =90
+            Width: =500
+            Height: =40
+            Size: =22
+            FontWeight: =FontWeight.Bold
+      - LblNotaVisibilidade:
+          # Nota: regra "só envolvidos/atribuídos veem o documento" será implementada
+          # via Filter() na fonte de dados real (coluna de atribuídos/cópia x usuário logado).
+          Control: Label@2.5.1
+          Properties:
+            Text: ="Visível apenas para usuários atribuídos ou em cópia em cada documento (regra a aplicar quando a fonte de dados for conectada)."
+            X: =30
+            Y: =130
+            Width: =900
+            Height: =30
+            Size: =12
+            Color: =RGBA(140, 140, 140, 1)
+      - GaleriaMeusDocumentos:
+          # Placeholder vazio: colunas Status e Lead Time virão da fonte de dados futura.
+          Control: Gallery@2.14.0
+          Variant: Vertical
+          Properties:
+            X: =30
+            Y: =170
+            Width: =560
+            Height: =480
+            TemplateSize: =90
+            Items: =[]
+      - PainelDetalheDocumento:
+          Control: GroupContainer@1.3.0
+          Variant: ManualLayout
+          Properties:
+            X: =610
+            Y: =170
+            Width: =320
+            Height: =480
+            Fill: =RGBA(255, 255, 255, 1)
+            BorderColor: =RGBA(220, 222, 226, 1)
+            BorderThickness: =1
+          Children:
+            - LblHistorico:
+                Control: Label@2.5.1
+                Properties:
+                  Text: ="Histórico de Aprovações"
+                  X: =16
+                  Y: =10
+                  Width: =280
+                  Height: =30
+                  Size: =14
+                  FontWeight: =FontWeight.Semibold
+            - GaleriaHistorico:
+                # Placeholder vazio: timeline de ações/lead time virá da fonte de dados futura.
+                Control: Gallery@2.14.0
+                Variant: Vertical
+                Properties:
+                  X: =16
+                  Y: =50
+                  Width: =290
+                  Height: =220
+                  TemplateSize: =50
+                  Items: =[]
+            - LblObservacao:
+                Control: Label@2.5.1
+                Properties:
+                  Text: ="Observação"
+                  X: =16
+                  Y: =285
+                  Width: =280
+                  Height: =24
+                  Size: =13
+                  FontWeight: =FontWeight.Semibold
+            - InputObservacao:
+                Control: TextInput@0.0.45
+                Variant: TextArea
+                Properties:
+                  HintText: ="Descreva o ajuste necessário"
+                  X: =16
+                  Y: =315
+                  Width: =290
+                  Height: =90
+                  Mode: =TextMode.MultiLine
+            - BtnDevolverSolicitante:
+                Control: Button@0.0.45
+                Properties:
+                  Text: ="Devolver ao Solicitante"
+                  X: =16
+                  Y: =415
+                  Width: =290
+                  Height: =44
+                  Fill: =RGBA(190, 60, 60, 1)
+                  Color: =RGBA(255, 255, 255, 1)

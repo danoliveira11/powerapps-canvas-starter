@@ -1,3 +1,4 @@
 App:
   Properties:
     Theme: =PowerAppsTheme
+    StartScreen: =SolicitacoesScreen

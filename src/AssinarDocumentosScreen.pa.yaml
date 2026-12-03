@@ -1,0 +1,168 @@
+Screens:
+  AssinarDocumentosScreen:
+    Properties:
+      Fill: =RGBA(245, 246, 248, 1)
+    Children:
+      - NavBar:
+          Control: GroupContainer@1.3.0
+          Variant: ManualLayout
+          Properties:
+            X: =0
+            Y: =0
+            Width: =Parent.Width
+            Height: =70
+            Fill: =RGBA(32, 56, 100, 1)
+          Children:
+            - NavTitle:
+                Control: Label@2.5.1
+                Properties:
+                  Text: ="Procuradoria Digital"
+                  X: =20
+                  Y: =0
+                  Width: =260
+                  Height: =Parent.Height
+                  Color: =RGBA(255, 255, 255, 1)
+                  Size: =16
+                  FontWeight: =FontWeight.Semibold
+            - NavBtnSolicitacoes:
+                Control: Button@0.0.45
+                Properties:
+                  Text: ="Solicitações"
+                  X: =300
+                  Y: =15
+                  Width: =140
+                  Height: =40
+                  Fill: =RGBA(255, 255, 255, 0)
+                  Color: =RGBA(255, 255, 255, 1)
+                  OnSelect: =Navigate(SolicitacoesScreen, ScreenTransition.None)
+            - NavBtnCriacao:
+                Control: Button@0.0.45
+                Properties:
+                  Text: ="Criar Documento"
+                  X: =450
+                  Y: =15
+                  Width: =160
+                  Height: =40
+                  Fill: =RGBA(255, 255, 255, 0)
+                  Color: =RGBA(255, 255, 255, 1)
+                  OnSelect: =Navigate(CriacaoDocumentoScreen, ScreenTransition.None)
+            - NavBtnAssinar:
+                Control: Button@0.0.45
+                Properties:
+                  Text: ="Assinar"
+                  X: =620
+                  Y: =15
+                  Width: =120
+                  Height: =40
+                  Fill: =RGBA(255, 255, 255, 0.15)
+                  Color: =RGBA(255, 255, 255, 1)
+                  OnSelect: =Navigate(AssinarDocumentosScreen, ScreenTransition.None)
+            - NavBtnCRM:
+                Control: Button@0.0.45
+                Properties:
+                  Text: ="CRM"
+                  X: =750
+                  Y: =15
+                  Width: =100
+                  Height: =40
+                  Fill: =RGBA(255, 255, 255, 0)
+                  Color: =RGBA(255, 255, 255, 1)
+                  OnSelect: =Navigate(CRMScreen, ScreenTransition.None)
+            - NavBtnControle:
+                Control: Button@0.0.45
+                Properties:
+                  Text: ="Controle Geral"
+                  X: =860
+                  Y: =15
+                  Width: =150
+                  Height: =40
+                  Fill: =RGBA(255, 255, 255, 0)
+                  Color: =RGBA(255, 255, 255, 1)
+                  OnSelect: =Navigate(ControleGeralScreen, ScreenTransition.None)
+      - TituloPagina:
+          Control: Label@2.5.1
+          Properties:
+            Text: ="Assinar Documentos"
+            X: =30
+            Y: =90
+            Width: =500
+            Height: =40
+            Size: =22
+            FontWeight: =FontWeight.Bold
+      - LblGaleriaPendentes:
+          Control: Label@2.5.1
+          Properties:
+            Text: ="Pendentes de Assinatura"
+            X: =30
+            Y: =140
+            Width: =300
+            Height: =30
+            Size: =16
+            FontWeight: =FontWeight.Semibold
+      - GaleriaPendentesAssinatura:
+          # Placeholder vazio: sem fonte de dados conectada ainda.
+          Control: Gallery@2.14.0
+          Variant: Vertical
+          Properties:
+            X: =30
+            Y: =180
+            Width: =280
+            Height: =520
+            TemplateSize: =70
+            Items: =[]
+      - AreaVisualizacaoDocumento:
+          # Placeholder do visualizador de documento (PDF/imagem).
+          # Futuro: suportar clique na área para posicionar o campo de assinatura (estilo app gov).
+          Control: GroupContainer@1.3.0
+          Variant: ManualLayout
+          Properties:
+            X: =330
+            Y: =180
+            Width: =600
+            Height: =440
+            Fill: =RGBA(255, 255, 255, 1)
+            BorderColor: =RGBA(220, 222, 226, 1)
+            BorderThickness: =1
+          Children:
+            - LblVisualizador:
+                Control: Label@2.5.1
+                Properties:
+                  Text: ="[ Visualizador de documento — nenhum documento selecionado ]"
+                  X: =0
+                  Y: =0
+                  Width: =Parent.Width
+                  Height: =Parent.Height
+                  Align: =Align.Center
+                  Color: =RGBA(140, 140, 140, 1)
+      - BtnPosicionarAssinatura:
+          # Placeholder: ação futura de selecionar o local da assinatura no documento.
+          Control: Button@0.0.45
+          Properties:
+            Text: ="Posicionar Assinatura"
+            X: =330
+            Y: =635
+            Width: =200
+            Height: =44
+            Fill: =RGBA(255, 255, 255, 1)
+            Color: =RGBA(32, 56, 100, 1)
+            BorderColor: =RGBA(32, 56, 100, 1)
+      - BtnAssinar:
+          Control: Button@0.0.45
+          Properties:
+            Text: ="Assinar"
+            X: =550
+            Y: =635
+            Width: =160
+            Height: =44
+            Fill: =RGBA(34, 139, 87, 1)
+            Color: =RGBA(255, 255, 255, 1)
+      - BtnRejeitarComObservacao:
+          Control: Button@0.0.45
+          Properties:
+            Text: ="Rejeitar com Observação"
+            X: =730
+            Y: =635
+            Width: =200
+            Height: =44
+            Fill: =RGBA(190, 60, 60, 1)
+            Color: =RGBA(255, 255, 255, 1)

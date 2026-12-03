@@ -15,10 +15,34 @@ Baseado na estrutura de [felipeneivadc/Demo-MCP-Power-Apps-Canvas](https://githu
 ├── setup.sh              # Bootstrap (Linux/macOS/Bash)
 ├── setup.ps1             # Bootstrap (Windows/PowerShell)
 ├── src/
-│   └── App.pa.yaml       # App em branco (só o tema). Novas telas aparecem aqui
-│                         # ao conectar e sincronizar com um app real.
+│   ├── App.pa.yaml                    # Tema + tela inicial do app
+│   ├── SolicitacoesScreen.pa.yaml     # Tela 1: Solicitações/Pedidos
+│   ├── CriacaoDocumentoScreen.pa.yaml # Tela 2: Criação de Documentos (modelo Licitação)
+│   ├── AssinarDocumentosScreen.pa.yaml# Tela 3: Assinar Documentos
+│   ├── CRMScreen.pa.yaml              # Tela 4: CRM (histórico, observações)
+│   └── ControleGeralScreen.pa.yaml    # Tela 5: Controle Geral (usuários, dashboard)
 └── README.md
 ```
+
+## App: Procuradoria Digital (assinatura de documentos)
+
+Este starter já está customizado para um app de gestão e assinatura digital de
+documentos para o setor de procuradoria de uma prefeitura. As 5 telas abaixo
+formam a casca navegável inicial (sem fonte de dados conectada ainda — os
+placeholders de listas/combos serão ligados a uma fonte real na próxima etapa):
+
+1. **Solicitações/Pedidos** — atribuição de documentos a pessoas, modelos de
+   documento (hoje só "Licitação") e solicitação de demanda pelos gestores.
+2. **Criação de Documentos** — formulário padronizado (cabeçalho, descritivo,
+   responsável pela assinatura, pessoas em cópia).
+3. **Assinar Documentos** — lista de pendências, visualizador de documento e
+   ação futura de posicionar a assinatura digital (estilo app gov).
+4. **CRM** — documentos atribuídos/em cópia, histórico de aprovações e lead
+   time, devolução ao solicitante com observação.
+5. **Controle Geral** — gestão de usuários/níveis de acesso e dashboard de
+   indicadores (tempo médio, volume por tipo, status, solicitantes).
+
+Todas as telas compartilham a mesma barra de navegação superior.
 
 ## Pré-requisitos
 

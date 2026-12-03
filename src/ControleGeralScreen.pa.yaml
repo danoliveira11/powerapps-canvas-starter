@@ -1,0 +1,273 @@
+Screens:
+  ControleGeralScreen:
+    Properties:
+      Fill: =RGBA(245, 246, 248, 1)
+    Children:
+      - NavBar:
+          Control: GroupContainer@1.3.0
+          Variant: ManualLayout
+          Properties:
+            X: =0
+            Y: =0
+            Width: =Parent.Width
+            Height: =70
+            Fill: =RGBA(32, 56, 100, 1)
+          Children:
+            - NavTitle:
+                Control: Label@2.5.1
+                Properties:
+                  Text: ="Procuradoria Digital"
+                  X: =20
+                  Y: =0
+                  Width: =260
+                  Height: =Parent.Height
+                  Color: =RGBA(255, 255, 255, 1)
+                  Size: =16
+                  FontWeight: =FontWeight.Semibold
+            - NavBtnSolicitacoes:
+                Control: Button@0.0.45
+                Properties:
+                  Text: ="Solicitações"
+                  X: =300
+                  Y: =15
+                  Width: =140
+                  Height: =40
+                  Fill: =RGBA(255, 255, 255, 0)
+                  Color: =RGBA(255, 255, 255, 1)
+                  OnSelect: =Navigate(SolicitacoesScreen, ScreenTransition.None)
+            - NavBtnCriacao:
+                Control: Button@0.0.45
+                Properties:
+                  Text: ="Criar Documento"
+                  X: =450
+                  Y: =15
+                  Width: =160
+                  Height: =40
+                  Fill: =RGBA(255, 255, 255, 0)
+                  Color: =RGBA(255, 255, 255, 1)
+                  OnSelect: =Navigate(CriacaoDocumentoScreen, ScreenTransition.None)
+            - NavBtnAssinar:
+                Control: Button@0.0.45
+                Properties:
+                  Text: ="Assinar"
+                  X: =620
+                  Y: =15
+                  Width: =120
+                  Height: =40
+                  Fill: =RGBA(255, 255, 255, 0)
+                  Color: =RGBA(255, 255, 255, 1)
+                  OnSelect: =Navigate(AssinarDocumentosScreen, ScreenTransition.None)
+            - NavBtnCRM:
+                Control: Button@0.0.45
+                Properties:
+                  Text: ="CRM"
+                  X: =750
+                  Y: =15
+                  Width: =100
+                  Height: =40
+                  Fill: =RGBA(255, 255, 255, 0)
+                  Color: =RGBA(255, 255, 255, 1)
+                  OnSelect: =Navigate(CRMScreen, ScreenTransition.None)
+            - NavBtnControle:
+                Control: Button@0.0.45
+                Properties:
+                  Text: ="Controle Geral"
+                  X: =860
+                  Y: =15
+                  Width: =150
+                  Height: =40
+                  Fill: =RGBA(255, 255, 255, 0.15)
+                  Color: =RGBA(255, 255, 255, 1)
+                  OnSelect: =Navigate(ControleGeralScreen, ScreenTransition.None)
+      - TituloPagina:
+          Control: Label@2.5.1
+          Properties:
+            Text: ="Controle Geral do App"
+            X: =30
+            Y: =90
+            Width: =500
+            Height: =40
+            Size: =22
+            FontWeight: =FontWeight.Bold
+      - SecaoUsuariosPermissoes:
+          Control: GroupContainer@1.3.0
+          Variant: ManualLayout
+          Properties:
+            X: =30
+            Y: =140
+            Width: =900
+            Height: =260
+            Fill: =RGBA(255, 255, 255, 1)
+            BorderColor: =RGBA(220, 222, 226, 1)
+            BorderThickness: =1
+          Children:
+            - LblUsuariosPermissoes:
+                Control: Label@2.5.1
+                Properties:
+                  Text: ="Gestão de Usuários e Permissões"
+                  X: =16
+                  Y: =10
+                  Width: =400
+                  Height: =30
+                  Size: =16
+                  FontWeight: =FontWeight.Semibold
+            - GaleriaUsuarios:
+                # Placeholder vazio: lista de usuários e seus níveis de acesso virá
+                # da fonte de dados futura (ex: tabela de Usuários/Perfis).
+                Control: Gallery@2.14.0
+                Variant: Vertical
+                Properties:
+                  X: =16
+                  Y: =50
+                  Width: =600
+                  Height: =190
+                  TemplateSize: =50
+                  Items: =[]
+            - ComboNivelAcesso:
+                # Placeholder: níveis de acesso fixos até existir uma tabela real de perfis.
+                Control: ComboBox@0.0.45
+                Properties:
+                  Items: =["Administrador", "Gestor", "Procurador", "Solicitante", "Leitura"]
+                  HintText: ="Nível de acesso"
+                  X: =630
+                  Y: =50
+                  Width: =250
+                  Height: =44
+      - SecaoDashboard:
+          Control: GroupContainer@1.3.0
+          Variant: ManualLayout
+          Properties:
+            X: =30
+            Y: =420
+            Width: =900
+            Height: =250
+            Fill: =RGBA(255, 255, 255, 1)
+            BorderColor: =RGBA(220, 222, 226, 1)
+            BorderThickness: =1
+          Children:
+            - LblDashboard:
+                Control: Label@2.5.1
+                Properties:
+                  Text: ="Dashboard de Indicadores"
+                  X: =16
+                  Y: =10
+                  Width: =400
+                  Height: =30
+                  Size: =16
+                  FontWeight: =FontWeight.Semibold
+            - CardTempoMedio:
+                Control: GroupContainer@1.3.0
+                Variant: ManualLayout
+                Properties:
+                  X: =16
+                  Y: =50
+                  Width: =200
+                  Height: =160
+                  Fill: =RGBA(245, 246, 248, 1)
+                Children:
+                  - LblCardTempoMedioTitulo:
+                      Control: Label@2.5.1
+                      Properties:
+                        Text: ="Tempo médio de solicitação"
+                        X: =12
+                        Y: =10
+                        Width: =176
+                        Height: =50
+                        Size: =12
+                  - LblCardTempoMedioValor:
+                      Control: Label@2.5.1
+                      Properties:
+                        Text: ="—"
+                        X: =12
+                        Y: =70
+                        Width: =176
+                        Height: =50
+                        Size: =28
+                        FontWeight: =FontWeight.Bold
+            - CardQuantidadePorTipo:
+                Control: GroupContainer@1.3.0
+                Variant: ManualLayout
+                Properties:
+                  X: =232
+                  Y: =50
+                  Width: =200
+                  Height: =160
+                  Fill: =RGBA(245, 246, 248, 1)
+                Children:
+                  - LblCardQtdTipoTitulo:
+                      Control: Label@2.5.1
+                      Properties:
+                        Text: ="Nº de documentos por tipo"
+                        X: =12
+                        Y: =10
+                        Width: =176
+                        Height: =50
+                        Size: =12
+                  - LblCardQtdTipoValor:
+                      Control: Label@2.5.1
+                      Properties:
+                        Text: ="—"
+                        X: =12
+                        Y: =70
+                        Width: =176
+                        Height: =50
+                        Size: =28
+                        FontWeight: =FontWeight.Bold
+            - CardStatus:
+                Control: GroupContainer@1.3.0
+                Variant: ManualLayout
+                Properties:
+                  X: =448
+                  Y: =50
+                  Width: =200
+                  Height: =160
+                  Fill: =RGBA(245, 246, 248, 1)
+                Children:
+                  - LblCardStatusTitulo:
+                      Control: Label@2.5.1
+                      Properties:
+                        Text: ="Status das solicitações"
+                        X: =12
+                        Y: =10
+                        Width: =176
+                        Height: =50
+                        Size: =12
+                  - LblCardStatusValor:
+                      Control: Label@2.5.1
+                      Properties:
+                        Text: ="—"
+                        X: =12
+                        Y: =70
+                        Width: =176
+                        Height: =50
+                        Size: =28
+                        FontWeight: =FontWeight.Bold
+            - CardSolicitantes:
+                Control: GroupContainer@1.3.0
+                Variant: ManualLayout
+                Properties:
+                  X: =664
+                  Y: =50
+                  Width: =220
+                  Height: =160
+                  Fill: =RGBA(245, 246, 248, 1)
+                Children:
+                  - LblCardSolicitantesTitulo:
+                      Control: Label@2.5.1
+                      Properties:
+                        Text: ="Principais solicitantes"
+                        X: =12
+                        Y: =10
+                        Width: =196
+                        Height: =50
+                        Size: =12
+                  - LblCardSolicitantesValor:
+                      Control: Label@2.5.1
+                      Properties:
+                        Text: ="—"
+                        X: =12
+                        Y: =70
+                        Width: =196
+                        Height: =50
+                        Size: =28
+                        FontWeight: =FontWeight.Bold
