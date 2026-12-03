@@ -79,77 +79,223 @@ Screens:
                   Fill: =RGBA(255, 255, 255, 0)
                   Color: =RGBA(255, 255, 255, 1)
                   OnSelect: =Navigate(ControleGeralScreen, ScreenTransition.None)
-      - TituloPagina:
-          Control: Label@2.5.1
+      - BtnVoltar:
+          Control: Button@0.0.45
           Properties:
-            Text: '="Criação de Documento — Modelo: Licitação"'
+            Text: ="‹ Voltar"
             X: =30
             Y: =90
-            Width: =700
-            Height: =40
-            Size: =22
-            FontWeight: =FontWeight.Bold
-      - SecaoCabecalho:
+            Width: =100
+            Height: =32
+            Fill: =RGBA(255, 255, 255, 0)
+            Color: =RGBA(32, 56, 100, 1)
+            OnSelect: =Navigate(SolicitacoesScreen, ScreenTransition.None)
+      - PapelTimbrado:
+          # Cabeçalho institucional, no padrão de documentos oficiais de licitação.
           Control: GroupContainer@1.3.0
           Variant: ManualLayout
           Properties:
             X: =30
-            Y: =140
+            Y: =130
             Width: =900
-            Height: =200
+            Height: =110
+            Fill: =RGBA(255, 255, 255, 1)
+            BorderColor: =RGBA(32, 56, 100, 1)
+            BorderThickness: =2
+          Children:
+            - LblPrefeitura:
+                Control: Label@2.5.1
+                Properties:
+                  Text: ="PREFEITURA MUNICIPAL"
+                  X: =0
+                  Y: =12
+                  Width: =Parent.Width
+                  Height: =26
+                  Align: =Align.Center
+                  Size: =16
+                  FontWeight: =FontWeight.Bold
+            - LblProcuradoria:
+                Control: Label@2.5.1
+                Properties:
+                  Text: ="PROCURADORIA GERAL DO MUNICÍPIO"
+                  X: =0
+                  Y: =38
+                  Width: =Parent.Width
+                  Height: =22
+                  Align: =Align.Center
+                  Size: =13
+            - LblTipoProcesso:
+                Control: Label@2.5.1
+                Properties:
+                  Text: ="PROCESSO LICITATÓRIO"
+                  X: =0
+                  Y: =68
+                  Width: =Parent.Width
+                  Height: =26
+                  Align: =Align.Center
+                  Size: =14
+                  FontWeight: =FontWeight.Semibold
+                  Color: =RGBA(32, 56, 100, 1)
+      - SecaoDadosProcesso:
+          Control: GroupContainer@1.3.0
+          Variant: ManualLayout
+          Properties:
+            X: =30
+            Y: =255
+            Width: =900
+            Height: =250
             Fill: =RGBA(255, 255, 255, 1)
             BorderColor: =RGBA(220, 222, 226, 1)
             BorderThickness: =1
           Children:
-            - LblCabecalho:
+            - LblDadosProcesso:
                 Control: Label@2.5.1
                 Properties:
-                  Text: ="Cabeçalho"
+                  Text: ="Dados do Processo"
                   X: =16
                   Y: =10
                   Width: =300
                   Height: =30
                   Size: =16
                   FontWeight: =FontWeight.Semibold
-            - InputTitulo:
-                Control: TextInput@0.0.45
-                Properties:
-                  HintText: ="Título do documento"
-                  X: =16
-                  Y: =50
-                  Width: =420
-                  Height: =44
             - InputNumeroProcesso:
                 Control: TextInput@0.0.45
                 Properties:
-                  HintText: ="Número do processo"
-                  X: =450
+                  HintText: ="Nº do processo administrativo"
+                  X: =16
                   Y: =50
-                  Width: =220
+                  Width: =280
                   Height: =44
-            - InputDataDocumento:
+            - InputNumeroEdital:
+                Control: TextInput@0.0.45
+                Properties:
+                  HintText: ="Nº do edital/licitação"
+                  X: =310
+                  Y: =50
+                  Width: =280
+                  Height: =44
+            - InputDataAbertura:
                 Control: DatePicker@0.0.41
                 Properties:
-                  X: =685
+                  X: =604
                   Y: =50
-                  Width: =200
+                  Width: =280
                   Height: =44
-            - InputDescritivo:
+            - DropdownModalidade:
+                # Placeholder: modalidades previstas na Lei nº 14.133/2021.
+                Control: Dropdown@2.3.1
+                Properties:
+                  Items: =["Pregão Eletrônico", "Pregão Presencial", "Concorrência", "Dispensa de Licitação", "Inexigibilidade", "Credenciamento"]
+                  HintText: ="Modalidade"
+                  X: =16
+                  Y: =105
+                  Width: =280
+                  Height: =44
+            - DropdownTipoObjeto:
+                Control: Dropdown@2.3.1
+                Properties:
+                  Items: =["Compras", "Serviços", "Obras e Engenharia", "Serviços de Engenharia"]
+                  HintText: ="Tipo de objeto"
+                  X: =310
+                  Y: =105
+                  Width: =280
+                  Height: =44
+            - DropdownFundamentacaoLegal:
+                Control: Dropdown@2.3.1
+                Properties:
+                  Items: =["Lei nº 14.133/2021", "Lei nº 8.666/1993 (contratos vigentes)", "Lei nº 10.520/2002 (Pregão)", "Outra"]
+                  HintText: ="Fundamentação legal"
+                  X: =604
+                  Y: =105
+                  Width: =280
+                  Height: =44
+            - InputOrgaoSolicitante:
+                Control: TextInput@0.0.45
+                Properties:
+                  HintText: ="Órgão/Secretaria solicitante"
+                  X: =16
+                  Y: =160
+                  Width: =420
+                  Height: =44
+            - InputValorEstimado:
+                Control: TextInput@0.0.45
+                Properties:
+                  HintText: ="Valor estimado (R$)"
+                  Format: =TextFormat.Number
+                  X: =450
+                  Y: =160
+                  Width: =434
+                  Height: =44
+      - SecaoObjeto:
+          Control: GroupContainer@1.3.0
+          Variant: ManualLayout
+          Properties:
+            X: =30
+            Y: =525
+            Width: =900
+            Height: =150
+            Fill: =RGBA(255, 255, 255, 1)
+            BorderColor: =RGBA(220, 222, 226, 1)
+            BorderThickness: =1
+          Children:
+            - LblObjeto:
+                Control: Label@2.5.1
+                Properties:
+                  Text: ="Objeto da Licitação"
+                  X: =16
+                  Y: =10
+                  Width: =300
+                  Height: =30
+                  Size: =16
+                  FontWeight: =FontWeight.Semibold
+            - InputObjeto:
                 Control: TextInput@0.0.45
                 Variant: TextArea
                 Properties:
-                  HintText: ="Descritivo / Desenvolvimento"
+                  HintText: ="Descrição objetiva e precisa do objeto licitado"
                   X: =16
-                  Y: =105
+                  Y: =50
                   Width: =870
-                  Height: =80
+                  Height: =85
+                  Mode: =TextMode.MultiLine
+      - SecaoParecer:
+          Control: GroupContainer@1.3.0
+          Variant: ManualLayout
+          Properties:
+            X: =30
+            Y: =695
+            Width: =900
+            Height: =150
+            Fill: =RGBA(255, 255, 255, 1)
+            BorderColor: =RGBA(220, 222, 226, 1)
+            BorderThickness: =1
+          Children:
+            - LblParecer:
+                Control: Label@2.5.1
+                Properties:
+                  Text: ="Descritivo / Parecer Jurídico"
+                  X: =16
+                  Y: =10
+                  Width: =400
+                  Height: =30
+                  Size: =16
+                  FontWeight: =FontWeight.Semibold
+            - InputParecer:
+                Control: TextInput@0.0.45
+                Variant: TextArea
+                Properties:
+                  HintText: ="Fundamentação, análise e considerações da Procuradoria"
+                  X: =16
+                  Y: =50
+                  Width: =870
+                  Height: =85
                   Mode: =TextMode.MultiLine
       - SecaoResponsaveis:
           Control: GroupContainer@1.3.0
           Variant: ManualLayout
           Properties:
             X: =30
-            Y: =360
+            Y: =865
             Width: =900
             Height: =140
             Fill: =RGBA(255, 255, 255, 1)
@@ -171,7 +317,7 @@ Screens:
                 Control: ComboBox@0.0.45
                 Properties:
                   Items: =["(sem dados — conectar fonte de usuários)"]
-                  HintText: ="Responsável pela assinatura"
+                  HintText: ="Responsável pela assinatura (Procurador)"
                   X: =16
                   Y: =50
                   Width: =420
@@ -188,12 +334,23 @@ Screens:
                   Y: =50
                   Width: =420
                   Height: =44
+      - LblLocalData:
+          # Rodapé padrão de documentos oficiais: local e data de emissão.
+          Control: Label@2.5.1
+          Properties:
+            Text: ="[Município], ____ de __________ de ______."
+            X: =30
+            Y: =1020
+            Width: =500
+            Height: =30
+            Size: =13
+            Color: =RGBA(90, 90, 90, 1)
       - BtnSalvarRascunho:
           Control: Button@0.0.45
           Properties:
             Text: ="Salvar Rascunho"
             X: =30
-            Y: =520
+            Y: =1065
             Width: =180
             Height: =44
             Fill: =RGBA(255, 255, 255, 1)
@@ -204,7 +361,7 @@ Screens:
           Properties:
             Text: ="Enviar para Assinatura"
             X: =230
-            Y: =520
+            Y: =1065
             Width: =220
             Height: =44
             Fill: =RGBA(32, 56, 100, 1)
