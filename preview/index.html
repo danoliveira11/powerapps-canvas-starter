@@ -726,6 +726,74 @@
   .modal-actions { display: flex; justify-content: flex-end; gap: var(--space-3); margin-top: var(--space-2); }
   .btn:disabled { opacity: .45; cursor: not-allowed; }
   .btn:disabled:hover { background: var(--navy); }
+
+  /* ===== Modal de posicionamento de assinatura (visualização paginada) ===== */
+  .pos-modal-card { max-width: 580px; }
+  .pos-page-nav {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-3);
+    margin-bottom: var(--space-3);
+    font-size: var(--text-sm);
+    font-weight: 600;
+    color: var(--gray-700);
+  }
+  .pos-page-nav button {
+    background: var(--gray-0);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    width: 32px; height: 32px;
+    cursor: pointer;
+    font-size: 16px;
+    color: var(--navy-700);
+    font-family: inherit;
+  }
+  .pos-page-nav button:disabled { opacity: .3; cursor: not-allowed; }
+  .pos-page-wrap {
+    display: flex;
+    justify-content: center;
+    margin-bottom: var(--space-3);
+    max-height: 360px;
+    overflow-y: auto;
+    background: var(--gray-50);
+    border-radius: var(--radius-md);
+    padding: var(--space-4);
+  }
+  .pos-page {
+    position: relative;
+    width: 320px;
+    min-height: 420px;
+    flex-shrink: 0;
+    background: #fff;
+    border: 1px solid #ccc;
+    box-shadow: var(--shadow-sm);
+    padding: 20px 22px;
+    font-family: Georgia, 'Times New Roman', serif;
+    color: #222;
+    font-size: 10.5px;
+    line-height: 1.5;
+    cursor: crosshair;
+  }
+  .pos-page h4 { font-size: 11px; margin: 12px 0 4px; }
+  .pos-marker {
+    position: absolute;
+    transform: translate(-50%, -50%);
+    background: var(--brand-gold);
+    color: var(--brand-brown);
+    border: 2px solid var(--navy);
+    border-radius: 6px;
+    padding: 4px 9px;
+    font-size: 10px;
+    font-weight: 700;
+    cursor: grab;
+    white-space: nowrap;
+    box-shadow: var(--shadow-md);
+    user-select: none;
+    touch-action: none;
+  }
+  .pos-marker:active { cursor: grabbing; }
+  .pos-hint { text-align: center; font-size: var(--text-xs); color: var(--muted); margin-bottom: var(--space-4); }
 </style>
 </head>
 <body>
@@ -777,6 +845,29 @@
     <div class="modal-actions">
       <button type="button" class="btn btn-outline" id="sign-cancel">Cancelar</button>
       <button type="button" class="btn btn-primary" id="sign-confirm" disabled>Confirmar Assinatura</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="pos-modal-overlay">
+  <div class="modal-card pos-modal-card">
+    <h3>Posicionar Assinatura</h3>
+    <p class="modal-sub" id="pos-modal-sub"></p>
+
+    <div class="pos-page-nav">
+      <button type="button" id="pos-prev" aria-label="Página anterior">‹</button>
+      <span id="pos-page-label">Página 1 de 1</span>
+      <button type="button" id="pos-next" aria-label="Próxima página">›</button>
+    </div>
+
+    <div class="pos-page-wrap">
+      <div class="pos-page" id="pos-page"></div>
+    </div>
+    <p class="pos-hint">Clique em qualquer ponto da página para posicionar a assinatura, ou arraste o marcador para ajustar. Documentos com mais de uma folha podem ter a assinatura em qualquer página.</p>
+
+    <div class="modal-actions">
+      <button type="button" class="btn btn-outline" id="pos-cancel">Cancelar</button>
+      <button type="button" class="btn btn-primary" id="pos-confirm">Confirmar Posição</button>
     </div>
   </div>
 </div>
@@ -963,7 +1054,7 @@
     <button class="btn btn-green" id="btn-assinar">Assinar</button>
     <button class="btn btn-red" id="btn-rejeitar">Rejeitar com Observação</button>
   </div>
-  <p class="note">"Posicionar Assinatura": ação futura para clicar no documento e marcar onde a assinatura digital entra (estilo app gov).</p>
+  <p class="note">"Posicionar Assinatura": abre a visualização do documento (com todas as páginas) para clicar ou arrastar a assinatura até o local desejado.</p>
 </div>
 
 <!-- TELA 4: CRM -->
@@ -1158,7 +1249,7 @@
         <div style="font-size:11.5px;font-weight:700;margin-bottom:2px">4. PARECER JURÍDICO</div>
         <div style="font-size:12px">${doc._descritivo}</div>
       </div>
-      <div id="doc-viewer-position" style="font-size:12px;color:var(--navy-700);margin-top:8px;min-height:18px"></div>
+      <div id="doc-viewer-position" style="font-size:12px;color:var(--navy-700);margin-top:8px;min-height:18px">${doc.posicaoAssinatura ? `📍 Local de assinatura definido — página ${doc.posicaoAssinatura.page + 1}.` : ''}</div>
       <div style="font-size:12px;color:var(--muted);margin-top:4px">Clique em "Posicionar Assinatura" para marcar o local da assinatura digital no documento.</div>`;
   }
 
@@ -1436,8 +1527,121 @@
   // ===== Ações: Tela 3 — Assinar Documentos =====
   document.getElementById('btn-posicionar-assinatura').addEventListener('click', () => {
     if (!selectedAssinarDoc) { showToast('Selecione um documento pendente primeiro.'); return; }
+    openPosModal(selectedAssinarDoc);
+  });
+
+  // ===== Modal de posicionamento de assinatura (documento paginado, clique/arrastar) =====
+  let posTarget = null;
+  let posPages = [];
+  let posCurrentPage = 0;
+  let posMarker = null; // { page, xPct, yPct }
+
+  function getDocPages(doc) {
+    ensureDocContent(doc);
+    const pages = [];
+    pages.push(`
+      <div style="text-align:center;border-bottom:1px solid #999;padding-bottom:6px;margin-bottom:10px">
+        <div style="font-weight:700">PREFEITURA MUNICIPAL DE CANAÃ DOS CARAJÁS</div>
+        <div style="font-size:9.5px;color:#555">PROCURADORIA GERAL DO MUNICÍPIO</div>
+      </div>
+      <div style="text-align:center;font-weight:700;margin-bottom:2px">PROCESSO Nº ${doc.num}</div>
+      <div style="text-align:center;font-size:9.5px;color:#555;margin-bottom:10px">EDITAL Nº ${doc._edital} — ${doc.modalidade.toUpperCase()}</div>
+      <h4>1. OBJETO</h4>
+      <div>${doc.objeto}</div>
+      <h4>2. FUNDAMENTAÇÃO LEGAL</h4>
+      <div>${doc._fundamentacao}</div>`);
+    pages.push(`
+      <h4>3. ÓRGÃO SOLICITANTE E VALOR ESTIMADO</h4>
+      <div>${doc.secretaria} — Valor estimado: R$ ${doc._valor}.</div>
+      <h4>4. PARECER JURÍDICO</h4>
+      <div>${doc._descritivo}</div>`);
+    if (hashSeed(doc.num) % 3 === 0) {
+      pages.push(`<div style="text-align:center;margin-top:60px;color:#888;font-size:10px">— página reservada para assinaturas e anexos —</div>`);
+    }
+    return pages;
+  }
+
+  function addPosMarkerEl(xPct, yPct) {
+    const pageEl = document.getElementById('pos-page');
+    let m = pageEl.querySelector('.pos-marker');
+    if (!m) {
+      m = document.createElement('div');
+      m.className = 'pos-marker';
+      m.textContent = '✒️ Assinatura';
+      pageEl.appendChild(m);
+      let dragging = false;
+      m.addEventListener('pointerdown', (e) => {
+        dragging = true;
+        m.setPointerCapture(e.pointerId);
+      });
+      m.addEventListener('pointermove', (e) => {
+        if (!dragging) return;
+        const r = pageEl.getBoundingClientRect();
+        const x = Math.min(100, Math.max(0, ((e.clientX - r.left) / r.width) * 100));
+        const y = Math.min(100, Math.max(0, ((e.clientY - r.top) / r.height) * 100));
+        m.style.left = x + '%';
+        m.style.top = y + '%';
+        posMarker = { page: posCurrentPage, xPct: x, yPct: y };
+      });
+      m.addEventListener('pointerup', () => { dragging = false; });
+    }
+    m.style.left = xPct + '%';
+    m.style.top = yPct + '%';
+  }
+
+  function renderPosPage() {
+    document.getElementById('pos-page-label').textContent = `Página ${posCurrentPage + 1} de ${posPages.length}`;
+    document.getElementById('pos-prev').disabled = posCurrentPage === 0;
+    document.getElementById('pos-next').disabled = posCurrentPage === posPages.length - 1;
+    document.getElementById('pos-page').innerHTML = posPages[posCurrentPage];
+    if (posMarker && posMarker.page === posCurrentPage) {
+      addPosMarkerEl(posMarker.xPct, posMarker.yPct);
+    }
+  }
+
+  document.getElementById('pos-page').addEventListener('click', (e) => {
+    if (e.target.classList.contains('pos-marker')) return;
+    const pageEl = document.getElementById('pos-page');
+    const r = pageEl.getBoundingClientRect();
+    const x = ((e.clientX - r.left) / r.width) * 100;
+    const y = ((e.clientY - r.top) / r.height) * 100;
+    posMarker = { page: posCurrentPage, xPct: x, yPct: y };
+    addPosMarkerEl(x, y);
+  });
+  document.getElementById('pos-prev').addEventListener('click', () => {
+    if (posCurrentPage > 0) { posCurrentPage--; renderPosPage(); }
+  });
+  document.getElementById('pos-next').addEventListener('click', () => {
+    if (posCurrentPage < posPages.length - 1) { posCurrentPage++; renderPosPage(); }
+  });
+
+  function openPosModal(doc) {
+    posTarget = doc;
+    posPages = getDocPages(doc);
+    posMarker = doc.posicaoAssinatura ? { ...doc.posicaoAssinatura } : null;
+    posCurrentPage = posMarker ? posMarker.page : 0;
+    document.getElementById('pos-modal-sub').textContent = `${doc.num} — ${doc.objeto}`;
+    renderPosPage();
+    document.getElementById('pos-modal-overlay').classList.add('show');
+  }
+  function closePosModal() {
+    document.getElementById('pos-modal-overlay').classList.remove('show');
+    posTarget = null;
+  }
+  document.getElementById('pos-cancel').addEventListener('click', closePosModal);
+  document.getElementById('pos-modal-overlay').addEventListener('click', (e) => {
+    if (e.target.id === 'pos-modal-overlay') closePosModal();
+  });
+  document.getElementById('pos-confirm').addEventListener('click', () => {
+    if (!posTarget) return;
+    if (!posMarker) { showToast('Clique no documento para marcar o local antes de confirmar.'); return; }
+    posTarget.posicaoAssinatura = posMarker;
+    const totalPaginas = posPages.length;
+    const pagina = posMarker.page + 1;
+    closePosModal();
     const box = document.getElementById('doc-viewer-position');
-    box.innerHTML = '📍 Local de assinatura marcado (simulado) — final da página 1.';
+    if (box) box.innerHTML = `📍 Local de assinatura definido — página ${pagina}.`;
+    showToast(`Local de assinatura definido na página ${pagina} de ${totalPaginas}.`);
   });
 
   document.getElementById('btn-assinar').addEventListener('click', () => {
