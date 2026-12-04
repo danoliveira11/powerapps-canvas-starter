@@ -616,6 +616,36 @@
   @media (max-width: 480px) {
     .entry-card { padding: var(--space-8) var(--space-5) var(--space-6); }
   }
+
+  /* ===== Toast de confirmação ===== */
+  .toast {
+    position: fixed;
+    left: 50%;
+    bottom: var(--space-6);
+    transform: translateX(-50%) translateY(20px);
+    background: var(--gray-900);
+    color: #fff;
+    padding: var(--space-3) var(--space-5);
+    border-radius: var(--radius-md);
+    font-size: var(--text-sm);
+    font-weight: 500;
+    box-shadow: 0 10px 30px rgba(0,0,0,.25);
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .25s ease, transform .25s ease;
+    z-index: 200;
+  }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+  .toast::before {
+    content: '';
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: var(--brand-gold);
+    flex-shrink: 0;
+  }
 </style>
 </head>
 <body>
@@ -644,6 +674,8 @@
 
 <div class="demo-banner">Dados fictícios de demonstração — nenhum documento, processo ou pessoa real é usado aqui.</div>
 
+<div class="toast" id="toast"></div>
+
 <div class="navbar">
   <span class="brand"><img src="assets/logo-canaa.png" alt="Prefeitura de Canaã dos Carajás" class="brand-logo"><span class="brand-text">Procuradoria Digital</span></span>
   <button data-screen="solicitacoes" class="active">Solicitações</button>
@@ -658,7 +690,7 @@
   <p class="eyebrow">Procuradoria Geral do Município</p>
   <h1 class="page-title">Solicitações / Pedidos</h1>
   <div class="row">
-    <button class="btn btn-primary">+ Nova Solicitação</button>
+    <button class="btn btn-primary" id="btn-nova-solicitacao">+ Nova Solicitação</button>
     <select style="width:220px">
       <option>Licitação</option>
     </select>
@@ -669,7 +701,7 @@
       <select id="sel-responsavel-solic"></select>
     </label>
     <div class="btn-row">
-      <button class="btn btn-primary">Enviar Solicitação</button>
+      <button class="btn btn-primary" id="btn-enviar-solicitacao">Enviar Solicitação</button>
     </div>
   </div>
   <h2 style="font-size:16px;margin-bottom:10px">Documentos Atribuídos <span class="note" style="display:inline">(20 exemplos)</span></h2>
@@ -692,13 +724,13 @@
   <div class="card">
     <h2>Dados do Processo</h2>
     <div class="row">
-      <label class="field">Nº do processo administrativo<input type="text" value="0014/2026"></label>
-      <label class="field">Nº do edital/licitação<input type="text" value="008/2026"></label>
-      <label class="field">Data de abertura/sessão<input type="date" value="2026-12-18"></label>
+      <label class="field">Nº do processo administrativo<input type="text" id="f-processo" value="0014/2026"></label>
+      <label class="field">Nº do edital/licitação<input type="text" id="f-edital" value="008/2026"></label>
+      <label class="field">Data de abertura/sessão<input type="date" id="f-data" value="2026-12-18"></label>
     </div>
     <div class="row">
       <label class="field">Modalidade
-        <select>
+        <select id="f-modalidade">
           <option selected>Pregão Eletrônico</option>
           <option>Pregão Presencial</option>
           <option>Concorrência</option>
@@ -708,7 +740,7 @@
         </select>
       </label>
       <label class="field">Tipo de objeto
-        <select>
+        <select id="f-tipo">
           <option selected>Serviços</option>
           <option>Compras</option>
           <option>Obras e Engenharia</option>
@@ -716,7 +748,7 @@
         </select>
       </label>
       <label class="field">Fundamentação legal
-        <select>
+        <select id="f-fundamentacao">
           <option selected>Lei nº 14.133/2021</option>
           <option>Lei nº 8.666/1993 (contratos vigentes)</option>
           <option>Lei nº 10.520/2002 (Pregão)</option>
@@ -725,22 +757,22 @@
       </label>
     </div>
     <div class="row">
-      <label class="field">Órgão/Secretaria solicitante<input type="text" value="Secretaria Municipal de Saúde"></label>
-      <label class="field">Valor estimado (R$)<input type="text" value="187.400,00"></label>
+      <label class="field">Órgão/Secretaria solicitante<input type="text" id="f-orgao" value="Secretaria Municipal de Saúde"></label>
+      <label class="field">Valor estimado (R$)<input type="text" id="f-valor" value="187.400,00"></label>
     </div>
   </div>
 
   <div class="card">
     <h2>Objeto da Licitação</h2>
     <label class="field">
-      <textarea>Contratação de empresa especializada para prestação de serviços continuados de manutenção preventiva e corretiva em equipamentos hospitalares da rede municipal de saúde, pelo período de 12 (doze) meses.</textarea>
+      <textarea id="f-objeto">Contratação de empresa especializada para prestação de serviços continuados de manutenção preventiva e corretiva em equipamentos hospitalares da rede municipal de saúde, pelo período de 12 (doze) meses.</textarea>
     </label>
   </div>
 
   <div class="card">
     <h2>Descritivo / Parecer Jurídico</h2>
     <label class="field">
-      <textarea>Processo instruído em conformidade com o art. 40 da Lei nº 14.133/2021. Verificada a adequação orçamentária (dotação nº 02.09.10.302.0021.2045) e a pertinência da modalidade escolhida. Edital e minuta contratual revisados sem ressalvas. Favorável ao prosseguimento do certame.</textarea>
+      <textarea id="f-descritivo">Processo instruído em conformidade com o art. 40 da Lei nº 14.133/2021. Verificada a adequação orçamentária (dotação nº 02.09.10.302.0021.2045) e a pertinência da modalidade escolhida. Edital e minuta contratual revisados sem ressalvas. Favorável ao prosseguimento do certame.</textarea>
     </label>
   </div>
 
@@ -759,8 +791,8 @@
   <p class="footer-note">Canaã dos Carajás, 03 de dezembro de 2026.</p>
 
   <div class="btn-row">
-    <button class="btn btn-outline">Salvar Rascunho</button>
-    <button class="btn btn-primary">Enviar para Assinatura</button>
+    <button class="btn btn-outline" id="btn-salvar-rascunho">Salvar Rascunho</button>
+    <button class="btn btn-primary" id="btn-enviar-assinatura">Enviar para Assinatura</button>
   </div>
 </div>
 
@@ -776,30 +808,30 @@
       <p class="org">PREFEITURA MUNICIPAL DE CANAÃ DOS CARAJÁS</p>
       <p class="sub">PROCURADORIA GERAL DO MUNICÍPIO</p>
       <hr class="pdf-hr">
-      <p class="proc-title">PROCESSO ADMINISTRATIVO Nº 0014/2026</p>
-      <p class="edital-sub">EDITAL Nº 008/2026 — PREGÃO ELETRÔNICO</p>
+      <p class="proc-title" id="pdf-proc-title">PROCESSO ADMINISTRATIVO Nº 0014/2026</p>
+      <p class="edital-sub" id="pdf-edital-sub">EDITAL Nº 008/2026 — PREGÃO ELETRÔNICO</p>
 
       <h3>1. OBJETO</h3>
-      <p>Contratação de empresa especializada para prestação de serviços continuados de manutenção preventiva e corretiva em equipamentos hospitalares da rede municipal de saúde, pelo período de 12 (doze) meses.</p>
+      <p id="pdf-objeto">Contratação de empresa especializada para prestação de serviços continuados de manutenção preventiva e corretiva em equipamentos hospitalares da rede municipal de saúde, pelo período de 12 (doze) meses.</p>
 
       <h3>2. FUNDAMENTAÇÃO LEGAL</h3>
-      <p>Lei nº 14.133/2021 (Nova Lei de Licitações e Contratos Administrativos).</p>
+      <p id="pdf-fundamentacao">Lei nº 14.133/2021 (Nova Lei de Licitações e Contratos Administrativos).</p>
 
       <h3>3. ÓRGÃO SOLICITANTE E VALOR ESTIMADO</h3>
-      <p>Secretaria Municipal de Saúde — Valor estimado: R$ 187.400,00.</p>
+      <p id="pdf-orgao-valor">Secretaria Municipal de Saúde — Valor estimado: R$ 187.400,00.</p>
 
       <h3>4. PARECER JURÍDICO</h3>
-      <p>Processo instruído em conformidade com o art. 40 da Lei nº 14.133/2021. Verificada a adequação orçamentária e a pertinência da modalidade escolhida. Edital e minuta contratual revisados sem ressalvas. Favorável ao prosseguimento do certame.</p>
+      <p id="pdf-descritivo">Processo instruído em conformidade com o art. 40 da Lei nº 14.133/2021. Verificada a adequação orçamentária e a pertinência da modalidade escolhida. Edital e minuta contratual revisados sem ressalvas. Favorável ao prosseguimento do certame.</p>
 
       <p style="text-align:center;margin-top:36px">Canaã dos Carajás, 03 de dezembro de 2026.</p>
 
       <div class="pdf-sign">
         <div class="line"></div>
-        <div class="name">Ana Beatriz Ferreira</div>
-        <div class="role">Procuradora Municipal — assinatura digital pendente</div>
+        <div class="name" id="pdf-sign-name">Ana Beatriz Ferreira</div>
+        <div class="role" id="pdf-sign-role">Procuradora Municipal — assinatura digital pendente</div>
       </div>
 
-      <p class="pdf-copia">Cópia: Carlos Eduardo Lima, Camila Santos Araújo</p>
+      <p class="pdf-copia" id="pdf-copia">Cópia: Carlos Eduardo Lima, Camila Santos Araújo</p>
     </div>
   </div>
 
@@ -818,10 +850,13 @@
     <div class="card doc-viewer" id="doc-viewer-box" style="flex-direction:column;align-items:stretch;text-align:left;gap:8px">
     </div>
   </div>
+  <label class="field" style="margin-bottom:var(--space-3)">Observação (usada em caso de rejeição)
+    <textarea id="assinar-obs" placeholder="Descreva o motivo da rejeição, se houver"></textarea>
+  </label>
   <div class="btn-row">
-    <button class="btn btn-outline">Posicionar Assinatura</button>
-    <button class="btn btn-green">Assinar</button>
-    <button class="btn btn-red">Rejeitar com Observação</button>
+    <button class="btn btn-outline" id="btn-posicionar-assinatura">Posicionar Assinatura</button>
+    <button class="btn btn-green" id="btn-assinar">Assinar</button>
+    <button class="btn btn-red" id="btn-rejeitar">Rejeitar com Observação</button>
   </div>
   <p class="note">"Posicionar Assinatura": ação futura para clicar no documento e marcar onde a assinatura digital entra (estilo app gov).</p>
 </div>
@@ -839,10 +874,10 @@
       <h2 style="font-size:14px">Histórico de Aprovações — <span id="crm-doc-titulo" style="font-weight:400">selecione um documento</span></h2>
       <ul class="timeline" id="crm-timeline" style="margin-bottom:14px"></ul>
       <label class="field">Observação
-        <textarea placeholder="Descreva o ajuste necessário"></textarea>
+        <textarea id="crm-obs" placeholder="Descreva o ajuste necessário"></textarea>
       </label>
       <div class="btn-row">
-        <button class="btn btn-red" style="width:100%">Devolver ao Solicitante</button>
+        <button class="btn btn-red" style="width:100%" id="btn-devolver">Devolver ao Solicitante</button>
       </div>
     </div>
   </div>
@@ -971,10 +1006,15 @@
   }
 
   function renderDocViewer(doc) {
-    document.getElementById('doc-viewer-box').innerHTML = `
+    const el = document.getElementById('doc-viewer-box');
+    if (!doc) {
+      el.innerHTML = `<div class="empty-list" style="border:none;background:none;padding:40px 10px">Nenhum documento pendente de assinatura no momento.</div>`;
+      return;
+    }
+    el.innerHTML = `
       <div style="font-weight:600;font-size:14px">${doc.num} — ${doc.objeto}</div>
       <div style="font-size:12px;color:var(--muted)">${doc.secretaria} · ${doc.modalidade} · Solicitado em ${doc.data}</div>
-      <div style="border:1px dashed var(--border);border-radius:6px;height:190px;display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:12px;margin-top:8px">
+      <div style="border:1px dashed var(--border);border-radius:6px;height:190px;display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:12px;margin-top:8px" id="doc-viewer-position">
         [ pré-visualização do PDF do processo ]
       </div>
       <div style="font-size:12px;color:var(--muted);margin-top:8px">Clique em "Posicionar Assinatura" para marcar o local da assinatura digital no documento.</div>`;
@@ -988,11 +1028,11 @@
   ];
 
   function renderCrmDetail(doc) {
-    document.getElementById('crm-doc-titulo').textContent = `${doc.num} — ${doc.objeto}`;
+    document.getElementById('crm-doc-titulo').textContent = `${doc.num} — ${doc.objeto || '(sem objeto definido ainda)'}`;
     const stepsToShow = doc.status === "Assinado" ? 4 : doc.status === "Pendente de Assinatura" ? 3 : doc.status === "Devolvido para Ajuste" ? 2 : 1;
     document.getElementById('crm-timeline').innerHTML = TIMELINE_STEPS.slice(0, stepsToShow).map((s, i) => `
       <li><div>${s.label}</div><div class="d">${doc.data} · ${s.by}</div></li>`).join('')
-      + (doc.status === "Devolvido para Ajuste" ? `<li><div>Devolvido para ajuste</div><div class="d">${doc.data} · responsável</div></li>` : '');
+      + (doc.status === "Devolvido para Ajuste" ? `<li><div>Devolvido para ajuste</div><div class="d">${doc.data} · responsável${doc.observacao ? ` — "${doc.observacao}"` : ''}</div></li>` : '');
   }
 
   function renderDashboard(docs) {
@@ -1010,23 +1050,113 @@
       <div class="stat-card"><div class="label">Principal solicitante</div><div class="value" style="font-size:18px">${top[0]}<br><span style="font-size:13px;font-weight:400">${top[1]} processos</span></div></div>`;
   }
 
+  // ===== Estado de seleção e do documento em edição =====
+  let selectedAssinarDoc = null;
+  let selectedCrmDoc = null;
+  let currentDocIndex = DOCS.findIndex(d => d.num === "0014/2026");
+
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    clearTimeout(t._timer);
+    t._timer = setTimeout(() => t.classList.remove('show'), 2600);
+  }
+
+  function nextDocNum() {
+    const max = DOCS.reduce((m, d) => Math.max(m, parseInt(d.num)), 0);
+    return String(max + 1).padStart(4, '0') + '/2026';
+  }
+
+  function hojeExtenso() {
+    const d = new Date();
+    return d.toLocaleDateString('pt-BR', { day: '2-digit', month: 'long', year: 'numeric' });
+  }
+
+  // ===== Renderização central: atualiza TODAS as telas a partir de DOCS =====
+  function refreshAll() {
+    renderDocsList('list-solicitacoes', DOCS);
+
+    const pendentes = DOCS.filter(d => d.status === "Pendente de Assinatura");
+    renderDocsList('list-assinar', pendentes, (doc, row) => {
+      document.querySelectorAll('#list-assinar .list-row').forEach(r => r.classList.remove('selected'));
+      row.classList.add('selected');
+      selectedAssinarDoc = doc;
+      renderDocViewer(doc);
+      document.getElementById('assinar-obs').value = '';
+    });
+    if (selectedAssinarDoc && !pendentes.includes(selectedAssinarDoc)) selectedAssinarDoc = null;
+    if (!selectedAssinarDoc) selectedAssinarDoc = pendentes[0] || null;
+    renderDocViewer(selectedAssinarDoc);
+    if (selectedAssinarDoc) {
+      const row = document.querySelector(`#list-assinar .list-row[data-idx="${pendentes.indexOf(selectedAssinarDoc)}"]`);
+      if (row) row.classList.add('selected');
+    }
+
+    renderDocsList('list-crm', DOCS, (doc, row) => {
+      document.querySelectorAll('#list-crm .list-row').forEach(r => r.classList.remove('selected'));
+      row.classList.add('selected');
+      selectedCrmDoc = doc;
+      renderCrmDetail(doc);
+      document.getElementById('crm-obs').value = '';
+    });
+    if (!selectedCrmDoc) selectedCrmDoc = DOCS[0];
+    renderCrmDetail(selectedCrmDoc);
+    const crmRow = document.querySelector(`#list-crm .list-row[data-idx="${DOCS.indexOf(selectedCrmDoc)}"]`);
+    if (crmRow) crmRow.classList.add('selected');
+
+    renderDashboard(DOCS);
+  }
+
+  // ===== Tela "Criação de Documento": ler/escrever o rascunho atual =====
+  function readDraftFromForm() {
+    const doc = DOCS[currentDocIndex];
+    doc.num = document.getElementById('f-processo').value || doc.num;
+    doc.modalidade = document.getElementById('f-modalidade').value;
+    doc.secretaria = document.getElementById('f-orgao').value;
+    doc.objeto = document.getElementById('f-objeto').value;
+    doc._edital = document.getElementById('f-edital').value;
+    doc._fundamentacao = document.getElementById('f-fundamentacao').value;
+    doc._valor = document.getElementById('f-valor').value;
+    doc._descritivo = document.getElementById('f-descritivo').value;
+    doc.responsavel = document.getElementById('sel-responsavel-criacao').value;
+    return doc;
+  }
+
+  function loadDraftIntoForm(doc) {
+    document.getElementById('f-processo').value = doc.num;
+    document.getElementById('f-edital').value = doc._edital || '';
+    document.getElementById('f-orgao').value = doc.secretaria;
+    document.getElementById('f-valor').value = doc._valor || '';
+    document.getElementById('f-objeto').value = doc.objeto;
+    document.getElementById('f-descritivo').value = doc._descritivo || '';
+    document.getElementById('f-modalidade').value = doc.modalidade;
+    if (doc._fundamentacao) document.getElementById('f-fundamentacao').value = doc._fundamentacao;
+    if (USERS.some(u => u.nome === doc.responsavel)) {
+      document.getElementById('sel-responsavel-criacao').value = doc.responsavel;
+    }
+  }
+
+  function renderPdfPreview(doc) {
+    document.getElementById('pdf-proc-title').textContent = `PROCESSO ADMINISTRATIVO Nº ${doc.num}`;
+    document.getElementById('pdf-edital-sub').textContent = `EDITAL Nº ${doc._edital || '—'} — ${doc.modalidade.toUpperCase()}`;
+    document.getElementById('pdf-objeto').textContent = doc.objeto;
+    document.getElementById('pdf-fundamentacao').textContent = doc._fundamentacao || 'Lei nº 14.133/2021 (Nova Lei de Licitações e Contratos Administrativos).';
+    document.getElementById('pdf-orgao-valor').textContent = `${doc.secretaria} — Valor estimado: R$ ${doc._valor || '—'}.`;
+    document.getElementById('pdf-descritivo').textContent = doc._descritivo || '';
+    document.getElementById('pdf-sign-name').textContent = doc.responsavel;
+    document.getElementById('pdf-sign-role').textContent = doc.status === "Assinado"
+      ? "Procurador(a) Municipal — assinado digitalmente"
+      : "Procurador(a) Municipal — assinatura digital pendente";
+    const copia = Array.from(document.getElementById('sel-copia-criacao').selectedOptions).map(o => o.value);
+    document.getElementById('pdf-copia').textContent = `Cópia: ${copia.join(', ') || '—'}`;
+  }
+
   // Monta as telas
   renderUsersList();
   renderSelects();
-  renderDocsList('list-solicitacoes', DOCS);
-  renderDocsList('list-assinar', DOCS.filter(d => d.status === "Pendente de Assinatura"), (doc, row) => {
-    document.querySelectorAll('#list-assinar .list-row').forEach(r => r.classList.remove('selected'));
-    row.classList.add('selected');
-    renderDocViewer(doc);
-  });
-  renderDocViewer(DOCS.filter(d => d.status === "Pendente de Assinatura")[0]);
-  renderDocsList('list-crm', DOCS, (doc, row) => {
-    document.querySelectorAll('#list-crm .list-row').forEach(r => r.classList.remove('selected'));
-    row.classList.add('selected');
-    renderCrmDetail(doc);
-  });
-  renderCrmDetail(DOCS[0]);
-  renderDashboard(DOCS);
+  loadDraftIntoForm(DOCS[currentDocIndex]);
+  refreshAll();
 
   function showScreen(name) {
     document.querySelectorAll('.navbar button').forEach(b => b.classList.toggle('active', b.dataset.screen === name));
@@ -1048,6 +1178,95 @@
     enterApp();
   });
   document.getElementById('entry-visitor').addEventListener('click', enterApp);
+
+  // ===== Ações: Tela 1 — Solicitações =====
+  document.getElementById('btn-nova-solicitacao').addEventListener('click', () => {
+    const novo = {
+      num: nextDocNum(), objeto: "", secretaria: "Secretaria Municipal de Saúde",
+      modalidade: "Pregão Eletrônico", responsavel: USERS[0].nome, status: "Em Elaboração",
+      data: hojeExtenso(), lead: "—", _edital: "", _fundamentacao: "Lei nº 14.133/2021",
+      _valor: "", _descritivo: "",
+    };
+    DOCS.push(novo);
+    currentDocIndex = DOCS.length - 1;
+    loadDraftIntoForm(novo);
+    refreshAll();
+    goTo('criacao');
+    showToast('Novo documento criado — preencha os dados do processo.');
+  });
+
+  document.getElementById('btn-enviar-solicitacao').addEventListener('click', () => {
+    const resp = document.getElementById('sel-responsavel-solic').value;
+    DOCS.push({
+      num: nextDocNum(), objeto: "Nova demanda atribuída — aguardando detalhamento",
+      secretaria: "Secretaria Municipal de Administração", modalidade: "A definir",
+      responsavel: resp, status: "Em Elaboração", data: hojeExtenso(), lead: "—",
+    });
+    refreshAll();
+    showToast(`Solicitação atribuída a ${resp}.`);
+  });
+
+  // ===== Ações: Tela 2 — Criação de Documento =====
+  document.getElementById('btn-salvar-rascunho').addEventListener('click', () => {
+    const doc = readDraftFromForm();
+    if (doc.status !== "Pendente de Assinatura" && doc.status !== "Assinado") doc.status = "Em Elaboração";
+    refreshAll();
+    showToast('Rascunho salvo.');
+  });
+
+  document.getElementById('btn-enviar-assinatura').addEventListener('click', () => {
+    const doc = readDraftFromForm();
+    doc.status = "Pendente de Assinatura";
+    doc.lead = "—";
+    refreshAll();
+    goTo('solicitacoes');
+    showToast(`${doc.num} enviado para assinatura.`);
+  });
+
+  document.querySelector('[onclick="goTo(\'pdf\')"]').addEventListener('click', () => {
+    renderPdfPreview(readDraftFromForm());
+  });
+
+  // ===== Ações: Tela 3 — Assinar Documentos =====
+  document.getElementById('btn-posicionar-assinatura').addEventListener('click', () => {
+    const box = document.getElementById('doc-viewer-position');
+    if (!box) { showToast('Selecione um documento pendente primeiro.'); return; }
+    box.innerHTML = '<span style="color:var(--navy-700);font-weight:600">📍 Local de assinatura marcado (simulado)</span>';
+    box.style.borderStyle = 'solid';
+    box.style.borderColor = 'var(--navy)';
+  });
+
+  document.getElementById('btn-assinar').addEventListener('click', () => {
+    if (!selectedAssinarDoc) { showToast('Selecione um documento pendente para assinar.'); return; }
+    selectedAssinarDoc.status = "Assinado";
+    selectedAssinarDoc.lead = selectedAssinarDoc.lead === "—" ? "0 dias" : selectedAssinarDoc.lead;
+    const num = selectedAssinarDoc.num;
+    selectedAssinarDoc = null;
+    refreshAll();
+    showToast(`${num} assinado digitalmente.`);
+  });
+
+  document.getElementById('btn-rejeitar').addEventListener('click', () => {
+    if (!selectedAssinarDoc) { showToast('Selecione um documento pendente para rejeitar.'); return; }
+    const obs = document.getElementById('assinar-obs').value.trim();
+    selectedAssinarDoc.status = "Devolvido para Ajuste";
+    selectedAssinarDoc.observacao = obs || "Rejeitado sem observação adicional.";
+    const num = selectedAssinarDoc.num;
+    selectedAssinarDoc = null;
+    refreshAll();
+    showToast(`${num} devolvido para ajuste.`);
+  });
+
+  // ===== Ações: Tela 4 — CRM =====
+  document.getElementById('btn-devolver').addEventListener('click', () => {
+    if (!selectedCrmDoc) { showToast('Selecione um documento na lista primeiro.'); return; }
+    const obs = document.getElementById('crm-obs').value.trim();
+    selectedCrmDoc.status = "Devolvido para Ajuste";
+    selectedCrmDoc.observacao = obs || "Devolvido sem observação adicional.";
+    const num = selectedCrmDoc.num;
+    refreshAll();
+    showToast(`${num} devolvido ao solicitante.`);
+  });
 </script>
 
 </body>
