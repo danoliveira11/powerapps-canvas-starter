@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Procuradoria Digital — Preview</title>
+<style>
+  :root {
+    --navy: #203864;
+    --navy-light: rgba(255,255,255,0.15);
+    --bg: #f5f6f8;
+    --border: #dcdee2;
+    --muted: #8c8c8c;
+    --green: #228b57;
+    --red: #be3c3c;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background: var(--bg);
+    color: #222;
+  }
+  .navbar {
+    background: var(--navy);
+    height: 70px;
+    display: flex;
+    align-items: center;
+    padding: 0 20px;
+    gap: 6px;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+  }
+  .navbar .brand {
+    color: #fff;
+    font-weight: 600;
+    font-size: 16px;
+    margin-right: 30px;
+    white-space: nowrap;
+  }
+  .navbar button {
+    background: transparent;
+    border: none;
+    color: #fff;
+    padding: 10px 18px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 14px;
+  }
+  .navbar button.active {
+    background: var(--navy-light);
+    font-weight: 600;
+  }
+  .navbar button:hover:not(.active) {
+    background: rgba(255,255,255,0.08);
+  }
+  .screen {
+    display: none;
+    padding: 24px 30px;
+    max-width: 1000px;
+    margin: 0 auto;
+  }
+  .screen.active { display: block; }
+  h1.page-title {
+    font-size: 22px;
+    font-weight: 700;
+    margin: 0 0 20px;
+  }
+  .note {
+    font-size: 12px;
+    color: var(--muted);
+    margin-bottom: 16px;
+  }
+  .card {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 16px;
+    margin-bottom: 20px;
+  }
+  .card h2 {
+    font-size: 16px;
+    font-weight: 600;
+    margin: 0 0 14px;
+  }
+  .row { display: flex; gap: 14px; flex-wrap: wrap; margin-bottom: 14px; }
+  label.field {
+    display: flex;
+    flex-direction: column;
+    font-size: 12px;
+    color: #555;
+    gap: 5px;
+    flex: 1;
+    min-width: 180px;
+  }
+  input, select, textarea {
+    padding: 10px 12px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    font-size: 14px;
+    font-family: inherit;
+    background: #fff;
+  }
+  textarea { resize: vertical; min-height: 70px; }
+  .btn {
+    padding: 11px 20px;
+    border-radius: 6px;
+    border: none;
+    font-size: 14px;
+    cursor: pointer;
+    font-weight: 500;
+  }
+  .btn-primary { background: var(--navy); color: #fff; }
+  .btn-outline { background: #fff; color: var(--navy); border: 1px solid var(--navy); }
+  .btn-green { background: var(--green); color: #fff; }
+  .btn-red { background: var(--red); color: #fff; }
+  .btn-row { display: flex; gap: 10px; margin-top: 10px; }
+  .empty-list {
+    border: 1px dashed var(--border);
+    border-radius: 6px;
+    padding: 40px;
+    text-align: center;
+    color: var(--muted);
+    font-size: 13px;
+    background: #fafbfc;
+  }
+  .two-col { display: grid; grid-template-columns: 1.4fr 1fr; gap: 20px; align-items: start; }
+  .doc-viewer {
+    height: 320px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--muted);
+    font-size: 13px;
+    text-align: center;
+  }
+  .cards-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+  }
+  .stat-card {
+    background: var(--bg);
+    border-radius: 6px;
+    padding: 14px;
+  }
+  .stat-card .label { font-size: 12px; color: #555; margin-bottom: 10px; }
+  .stat-card .value { font-size: 26px; font-weight: 700; }
+  .letterhead {
+    border: 2px solid var(--navy);
+    border-radius: 6px;
+    background: #fff;
+    text-align: center;
+    padding: 14px 16px;
+    margin-bottom: 20px;
+  }
+  .letterhead .org { font-size: 16px; font-weight: 700; margin: 0 0 4px; }
+  .letterhead .sub { font-size: 13px; color: #333; margin: 0 0 8px; }
+  .letterhead .kind { font-size: 14px; font-weight: 600; color: var(--navy); margin: 0; }
+  .back-link {
+    background: none;
+    border: none;
+    color: var(--navy);
+    font-size: 13px;
+    cursor: pointer;
+    padding: 0;
+    margin-bottom: 10px;
+    display: inline-block;
+  }
+  .footer-note {
+    font-size: 13px;
+    color: #5a5a5a;
+    margin: 20px 0 10px;
+  }
+  .demo-banner {
+    background: #fff8e1;
+    border: 1px solid #e8c547;
+    color: #6b5614;
+    font-size: 12px;
+    padding: 8px 14px;
+    text-align: center;
+  }
+  .list { border: 1px solid var(--border); border-radius: 6px; overflow: hidden; background: #fff; }
+  .list-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 14px;
+    border-bottom: 1px solid var(--border);
+    font-size: 13px;
+    cursor: default;
+  }
+  .list-row:last-child { border-bottom: none; }
+  .list-row:hover { background: #fafbfc; }
+  .list-row.clickable { cursor: pointer; }
+  .list-row.selected { background: #eef1f8; }
+  .list-row .main { flex: 1; min-width: 0; }
+  .list-row .main .t { font-weight: 600; }
+  .list-row .main .s { color: var(--muted); font-size: 12px; }
+  .list-scroll { max-height: 420px; overflow-y: auto; }
+  .badge {
+    font-size: 11px;
+    padding: 3px 9px;
+    border-radius: 100px;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .badge-pendente { background: #fff3cd; color: #8a6d00; }
+  .badge-assinado { background: #dcf3e4; color: #1d6b42; }
+  .badge-elaboracao { background: #e4e9f5; color: #2d4a85; }
+  .badge-devolvido { background: #fbe2e2; color: #a23a3a; }
+  .lead { font-size: 12px; color: var(--muted); white-space: nowrap; }
+  .timeline { list-style: none; margin: 0; padding: 0; }
+  .timeline li {
+    padding: 8px 0 8px 18px;
+    border-left: 2px solid var(--border);
+    margin-left: 6px;
+    position: relative;
+    font-size: 12.5px;
+  }
+  .timeline li::before {
+    content: '';
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: var(--navy);
+    position: absolute;
+    left: -5px; top: 10px;
+  }
+  .timeline li:last-child { border-left-color: transparent; }
+  .timeline .d { color: var(--muted); font-size: 11px; }
+  .pdf-toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 850px;
+    margin: 0 auto 16px;
+  }
+  .pdf-page-wrap { display: flex; justify-content: center; }
+  .pdf-page {
+    width: 820px;
+    min-height: 1060px;
+    background: #fff;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.12);
+    padding: 60px 70px;
+    font-family: Georgia, 'Times New Roman', serif;
+    color: #1a1a1a;
+  }
+  .pdf-page .org { text-align: center; font-size: 15px; font-weight: 700; letter-spacing: 0.3px; }
+  .pdf-page .sub { text-align: center; font-size: 13px; margin-top: 2px; }
+  .pdf-hr { border: none; border-top: 2px solid var(--navy); margin: 14px 0 24px; }
+  .pdf-page .proc-title { text-align: center; font-size: 14px; font-weight: 700; margin: 0; }
+  .pdf-page .edital-sub { text-align: center; font-size: 12px; color: #555; margin: 4px 0 28px; }
+  .pdf-page h3 { font-size: 13px; font-weight: 700; margin: 22px 0 8px; }
+  .pdf-page p { font-size: 13px; line-height: 1.55; margin: 0; text-align: justify; }
+  .pdf-sign { text-align: center; margin-top: 70px; }
+  .pdf-sign .line { width: 300px; border-top: 1px solid #333; margin: 0 auto 6px; }
+  .pdf-sign .name { font-size: 13px; font-weight: 600; }
+  .pdf-sign .role { font-size: 11.5px; color: #666; }
+  .pdf-copia { font-size: 10.5px; color: #888; margin-top: 40px; }
+  .pdf-note {
+    max-width: 850px;
+    margin: 16px auto 0;
+    font-size: 12px;
+    color: var(--muted);
+    text-align: center;
+  }
+  @media print {
+    .navbar, .demo-banner, .pdf-toolbar, .pdf-note { display: none !important; }
+    body { background: #fff; }
+    .pdf-page { box-shadow: none; width: auto; min-height: 0; }
+  }
+  @media (max-width: 760px) {
+    .two-col { grid-template-columns: 1fr; }
+    .cards-grid { grid-template-columns: repeat(2, 1fr); }
+    .navbar { overflow-x: auto; }
+  }
+</style>
+</head>
+<body>
+
+<div class="demo-banner">Dados fictícios de demonstração — nenhum documento, processo ou pessoa real é usado aqui.</div>
+
+<div class="navbar">
+  <span class="brand">Procuradoria Digital</span>
+  <button data-screen="solicitacoes" class="active">Solicitações</button>
+  <button data-screen="criacao">Criar Documento</button>
+  <button data-screen="assinar">Assinar</button>
+  <button data-screen="crm">CRM</button>
+  <button data-screen="controle">Controle Geral</button>
+</div>
+
+<!-- TELA 1: SOLICITAÇÕES -->
+<div class="screen active" id="screen-solicitacoes">
+  <h1 class="page-title">Solicitações / Pedidos</h1>
+  <div class="row">
+    <button class="btn btn-primary">+ Nova Solicitação</button>
+    <select style="width:220px">
+      <option>Licitação</option>
+    </select>
+  </div>
+  <div class="card" style="max-width:500px">
+    <h2>Atribuir Demanda</h2>
+    <label class="field">Responsável
+      <select id="sel-responsavel-solic"></select>
+    </label>
+    <div class="btn-row">
+      <button class="btn btn-primary">Enviar Solicitação</button>
+    </div>
+  </div>
+  <h2 style="font-size:16px;margin-bottom:10px">Documentos Atribuídos <span class="note" style="display:inline">(20 exemplos)</span></h2>
+  <div class="list list-scroll" id="list-solicitacoes"></div>
+</div>
+
+<!-- TELA 2: CRIAÇÃO DE DOCUMENTO -->
+<div class="screen" id="screen-criacao">
+  <div class="row" style="justify-content:space-between;align-items:center">
+    <button class="back-link" onclick="goTo('solicitacoes')">‹ Voltar</button>
+    <button class="btn btn-outline" onclick="goTo('pdf')">Visualizar / Exportar PDF</button>
+  </div>
+
+  <div class="letterhead">
+    <p class="org">PREFEITURA MUNICIPAL DE VILA NOVA DO HORIZONTE</p>
+    <p class="sub">PROCURADORIA GERAL DO MUNICÍPIO</p>
+    <p class="kind">PROCESSO LICITATÓRIO</p>
+  </div>
+
+  <div class="card">
+    <h2>Dados do Processo</h2>
+    <div class="row">
+      <label class="field">Nº do processo administrativo<input type="text" value="0014/2026"></label>
+      <label class="field">Nº do edital/licitação<input type="text" value="008/2026"></label>
+      <label class="field">Data de abertura/sessão<input type="date" value="2026-12-18"></label>
+    </div>
+    <div class="row">
+      <label class="field">Modalidade
+        <select>
+          <option selected>Pregão Eletrônico</option>
+          <option>Pregão Presencial</option>
+          <option>Concorrência</option>
+          <option>Dispensa de Licitação</option>
+          <option>Inexigibilidade</option>
+          <option>Credenciamento</option>
+        </select>
+      </label>
+      <label class="field">Tipo de objeto
+        <select>
+          <option selected>Serviços</option>
+          <option>Compras</option>
+          <option>Obras e Engenharia</option>
+          <option>Serviços de Engenharia</option>
+        </select>
+      </label>
+      <label class="field">Fundamentação legal
+        <select>
+          <option selected>Lei nº 14.133/2021</option>
+          <option>Lei nº 8.666/1993 (contratos vigentes)</option>
+          <option>Lei nº 10.520/2002 (Pregão)</option>
+          <option>Outra</option>
+        </select>
+      </label>
+    </div>
+    <div class="row">
+      <label class="field">Órgão/Secretaria solicitante<input type="text" value="Secretaria Municipal de Saúde"></label>
+      <label class="field">Valor estimado (R$)<input type="text" value="187.400,00"></label>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Objeto da Licitação</h2>
+    <label class="field">
+      <textarea>Contratação de empresa especializada para prestação de serviços continuados de manutenção preventiva e corretiva em equipamentos hospitalares da rede municipal de saúde, pelo período de 12 (doze) meses.</textarea>
+    </label>
+  </div>
+
+  <div class="card">
+    <h2>Descritivo / Parecer Jurídico</h2>
+    <label class="field">
+      <textarea>Processo instruído em conformidade com o art. 40 da Lei nº 14.133/2021. Verificada a adequação orçamentária (dotação nº 02.09.10.302.0021.2045) e a pertinência da modalidade escolhida. Edital e minuta contratual revisados sem ressalvas. Favorável ao prosseguimento do certame.</textarea>
+    </label>
+  </div>
+
+  <div class="card">
+    <h2>Responsáveis e Cópia</h2>
+    <div class="row">
+      <label class="field">Responsável pela assinatura (Procurador)
+        <select id="sel-responsavel-criacao"></select>
+      </label>
+      <label class="field">Pessoas em cópia
+        <select id="sel-copia-criacao" multiple size="3"></select>
+      </label>
+    </div>
+  </div>
+
+  <p class="footer-note">Vila Nova do Horizonte, 03 de dezembro de 2026.</p>
+
+  <div class="btn-row">
+    <button class="btn btn-outline">Salvar Rascunho</button>
+    <button class="btn btn-primary">Enviar para Assinatura</button>
+  </div>
+</div>
+
+<!-- TELA 2b: VISUALIZAÇÃO / EXPORTAÇÃO EM PDF -->
+<div class="screen" id="screen-pdf">
+  <div class="pdf-toolbar">
+    <button class="back-link" onclick="goTo('criacao')">‹ Voltar para edição</button>
+    <button class="btn btn-primary" onclick="exportarPdf()">Exportar PDF</button>
+  </div>
+
+  <div class="pdf-page-wrap">
+    <div class="pdf-page" id="pdf-page">
+      <p class="org">PREFEITURA MUNICIPAL DE VILA NOVA DO HORIZONTE</p>
+      <p class="sub">PROCURADORIA GERAL DO MUNICÍPIO</p>
+      <hr class="pdf-hr">
+      <p class="proc-title">PROCESSO ADMINISTRATIVO Nº 0014/2026</p>
+      <p class="edital-sub">EDITAL Nº 008/2026 — PREGÃO ELETRÔNICO</p>
+
+      <h3>1. OBJETO</h3>
+      <p>Contratação de empresa especializada para prestação de serviços continuados de manutenção preventiva e corretiva em equipamentos hospitalares da rede municipal de saúde, pelo período de 12 (doze) meses.</p>
+
+      <h3>2. FUNDAMENTAÇÃO LEGAL</h3>
+      <p>Lei nº 14.133/2021 (Nova Lei de Licitações e Contratos Administrativos).</p>
+
+      <h3>3. ÓRGÃO SOLICITANTE E VALOR ESTIMADO</h3>
+      <p>Secretaria Municipal de Saúde — Valor estimado: R$ 187.400,00.</p>
+
+      <h3>4. PARECER JURÍDICO</h3>
+      <p>Processo instruído em conformidade com o art. 40 da Lei nº 14.133/2021. Verificada a adequação orçamentária e a pertinência da modalidade escolhida. Edital e minuta contratual revisados sem ressalvas. Favorável ao prosseguimento do certame.</p>
+
+      <p style="text-align:center;margin-top:36px">Vila Nova do Horizonte, 03 de dezembro de 2026.</p>
+
+      <div class="pdf-sign">
+        <div class="line"></div>
+        <div class="name">Ana Beatriz Ferreira</div>
+        <div class="role">Procuradora Municipal — assinatura digital pendente</div>
+      </div>
+
+      <p class="pdf-copia">Cópia: Carlos Eduardo Lima, Camila Santos Araújo</p>
+    </div>
+  </div>
+
+  <p class="pdf-note">Pré-visualização de referência do layout final. A exportação para arquivo PDF de fato (download) será feita pelo app real via um fluxo do Power Automate, quando conectado a uma fonte de dados — este preview estático não gera arquivo.</p>
+</div>
+
+<!-- TELA 3: ASSINAR DOCUMENTOS -->
+<div class="screen" id="screen-assinar">
+  <h1 class="page-title">Assinar Documentos</h1>
+  <div class="two-col">
+    <div>
+      <h2 style="font-size:16px;margin-bottom:10px">Pendentes de Assinatura</h2>
+      <div class="list list-scroll" id="list-assinar" style="max-height:360px"></div>
+    </div>
+    <div class="card doc-viewer" id="doc-viewer-box" style="flex-direction:column;align-items:stretch;text-align:left;gap:8px">
+    </div>
+  </div>
+  <div class="btn-row">
+    <button class="btn btn-outline">Posicionar Assinatura</button>
+    <button class="btn btn-green">Assinar</button>
+    <button class="btn btn-red">Rejeitar com Observação</button>
+  </div>
+  <p class="note">"Posicionar Assinatura": ação futura para clicar no documento e marcar onde a assinatura digital entra (estilo app gov).</p>
+</div>
+
+<!-- TELA 4: CRM -->
+<div class="screen" id="screen-crm">
+  <h1 class="page-title">CRM — Meus Documentos</h1>
+  <p class="note">Visível apenas para usuários atribuídos ou em cópia em cada documento (regra a aplicar quando a fonte de dados for conectada).</p>
+  <div class="two-col">
+    <div>
+      <div class="list list-scroll" id="list-crm" style="max-height:400px"></div>
+    </div>
+    <div class="card">
+      <h2 style="font-size:14px">Histórico de Aprovações — <span id="crm-doc-titulo" style="font-weight:400">selecione um documento</span></h2>
+      <ul class="timeline" id="crm-timeline" style="margin-bottom:14px"></ul>
+      <label class="field">Observação
+        <textarea placeholder="Descreva o ajuste necessário"></textarea>
+      </label>
+      <div class="btn-row">
+        <button class="btn btn-red" style="width:100%">Devolver ao Solicitante</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- TELA 5: CONTROLE GERAL -->
+<div class="screen" id="screen-controle">
+  <h1 class="page-title">Controle Geral do App</h1>
+  <div class="card">
+    <h2>Gestão de Usuários e Permissões <span class="note" style="display:inline">(20 exemplos)</span></h2>
+    <div class="row">
+      <div class="list list-scroll" id="list-usuarios" style="flex:2;min-width:260px;max-height:300px"></div>
+      <label class="field" style="flex:1;min-width:200px">Nível de acesso
+        <select>
+          <option>Administrador</option>
+          <option>Gestor</option>
+          <option>Procurador</option>
+          <option>Solicitante</option>
+          <option>Leitura</option>
+        </select>
+      </label>
+    </div>
+  </div>
+  <div class="card">
+    <h2>Dashboard de Indicadores</h2>
+    <div class="cards-grid" id="dash-cards"></div>
+  </div>
+</div>
+
+<script>
+  // ===== Dados fictícios de demonstração (nenhuma pessoa, processo ou órgão real) =====
+  const USERS = [
+    { nome: "Ana Beatriz Ferreira", cargo: "Procuradora Municipal", nivel: "Procurador" },
+    { nome: "Carlos Eduardo Lima", cargo: "Procurador Municipal", nivel: "Procurador" },
+    { nome: "Mariana Souza Pinto", cargo: "Assessora Jurídica", nivel: "Leitura" },
+    { nome: "Rafael Augusto Teixeira", cargo: "Procurador Municipal", nivel: "Procurador" },
+    { nome: "Juliana Costa Ribeiro", cargo: "Secretária de Saúde", nivel: "Solicitante" },
+    { nome: "Pedro Henrique Alves", cargo: "Secretário de Obras", nivel: "Solicitante" },
+    { nome: "Fernanda Lopes Martins", cargo: "Assessora Jurídica", nivel: "Leitura" },
+    { nome: "Bruno Rodrigues Nunes", cargo: "Procurador Municipal", nivel: "Procurador" },
+    { nome: "Camila Santos Araújo", cargo: "Secretária de Educação", nivel: "Solicitante" },
+    { nome: "Thiago Pereira Gomes", cargo: "Gestor de Compras", nivel: "Gestor" },
+    { nome: "Larissa Mendes Cardoso", cargo: "Procuradora Municipal", nivel: "Procurador" },
+    { nome: "Diego Fernandes Rocha", cargo: "Secretário de Administração", nivel: "Gestor" },
+    { nome: "Patrícia Almeida Dias", cargo: "Assessora Jurídica", nivel: "Leitura" },
+    { nome: "Gustavo Henrique Barros", cargo: "Procurador Municipal", nivel: "Procurador" },
+    { nome: "Renata Oliveira Castro", cargo: "Secretária de Finanças", nivel: "Solicitante" },
+    { nome: "Leandro Souza Correia", cargo: "Gestor de Compras", nivel: "Gestor" },
+    { nome: "Vanessa Cristina Moura", cargo: "Procuradora Municipal", nivel: "Procurador" },
+    { nome: "Felipe Augusto Nogueira", cargo: "Secretário de Infraestrutura", nivel: "Solicitante" },
+    { nome: "Beatriz Carvalho Siqueira", cargo: "Assessora Jurídica", nivel: "Leitura" },
+    { nome: "Marcelo Antunes Freitas", cargo: "Administrador do Sistema", nivel: "Administrador" },
+  ];
+
+  const DOCS = [
+    { num: "0001/2026", objeto: "Aquisição de medicamentos para a rede municipal de saúde", secretaria: "Secretaria de Saúde", modalidade: "Pregão Eletrônico", responsavel: "Ana Beatriz Ferreira", status: "Assinado", data: "14/01/2026", lead: "2 dias" },
+    { num: "0002/2026", objeto: "Reforma da Escola Municipal Monteiro Lobato", secretaria: "Secretaria de Educação", modalidade: "Concorrência", responsavel: "Carlos Eduardo Lima", status: "Pendente de Assinatura", data: "20/01/2026", lead: "5 dias" },
+    { num: "0003/2026", objeto: "Contratação de empresa de limpeza urbana", secretaria: "Secretaria de Obras", modalidade: "Pregão Eletrônico", responsavel: "Rafael Augusto Teixeira", status: "Em Elaboração", data: "22/01/2026", lead: "—" },
+    { num: "0004/2026", objeto: "Aquisição de veículos para a frota da saúde", secretaria: "Secretaria de Saúde", modalidade: "Pregão Eletrônico", responsavel: "Ana Beatriz Ferreira", status: "Assinado", data: "28/01/2026", lead: "3 dias" },
+    { num: "0005/2026", objeto: "Contratação de serviços de merenda escolar", secretaria: "Secretaria de Educação", modalidade: "Pregão Eletrônico", responsavel: "Bruno Rodrigues Nunes", status: "Devolvido para Ajuste", data: "02/02/2026", lead: "7 dias" },
+    { num: "0006/2026", objeto: "Pavimentação asfáltica do Bairro Jardim das Flores", secretaria: "Secretaria de Obras", modalidade: "Concorrência", responsavel: "Rafael Augusto Teixeira", status: "Pendente de Assinatura", data: "05/02/2026", lead: "4 dias" },
+    { num: "0007/2026", objeto: "Locação de impressoras para órgãos municipais", secretaria: "Secretaria de Administração", modalidade: "Pregão Eletrônico", responsavel: "Larissa Mendes Cardoso", status: "Assinado", data: "10/02/2026", lead: "2 dias" },
+    { num: "0008/2026", objeto: "Manutenção de equipamentos hospitalares", secretaria: "Secretaria de Saúde", modalidade: "Pregão Eletrônico", responsavel: "Ana Beatriz Ferreira", status: "Pendente de Assinatura", data: "18/02/2026", lead: "1 dia" },
+    { num: "0009/2026", objeto: "Aquisição de material didático", secretaria: "Secretaria de Educação", modalidade: "Dispensa de Licitação", responsavel: "Bruno Rodrigues Nunes", status: "Assinado", data: "22/02/2026", lead: "2 dias" },
+    { num: "0010/2026", objeto: "Contratação de serviços de topografia", secretaria: "Secretaria de Infraestrutura", modalidade: "Dispensa de Licitação", responsavel: "Gustavo Henrique Barros", status: "Em Elaboração", data: "01/03/2026", lead: "—" },
+    { num: "0011/2026", objeto: "Serviços de manutenção de semáforos", secretaria: "Secretaria de Infraestrutura", modalidade: "Pregão Eletrônico", responsavel: "Gustavo Henrique Barros", status: "Pendente de Assinatura", data: "06/03/2026", lead: "6 dias" },
+    { num: "0012/2026", objeto: "Aquisição de uniformes escolares", secretaria: "Secretaria de Educação", modalidade: "Pregão Eletrônico", responsavel: "Bruno Rodrigues Nunes", status: "Assinado", data: "09/03/2026", lead: "3 dias" },
+    { num: "0013/2026", objeto: "Contratação de consultoria em TI", secretaria: "Secretaria de Administração", modalidade: "Inexigibilidade", responsavel: "Larissa Mendes Cardoso", status: "Devolvido para Ajuste", data: "14/03/2026", lead: "9 dias" },
+    { num: "0014/2026", objeto: "Manutenção preventiva de equipamentos hospitalares", secretaria: "Secretaria de Saúde", modalidade: "Pregão Eletrônico", responsavel: "Ana Beatriz Ferreira", status: "Em Elaboração", data: "03/12/2026", lead: "—" },
+    { num: "0015/2026", objeto: "Reforma do Ginásio Municipal de Esportes", secretaria: "Secretaria de Obras", modalidade: "Concorrência", responsavel: "Carlos Eduardo Lima", status: "Pendente de Assinatura", data: "20/03/2026", lead: "4 dias" },
+    { num: "0016/2026", objeto: "Aquisição de ambulâncias", secretaria: "Secretaria de Saúde", modalidade: "Pregão Eletrônico", responsavel: "Vanessa Cristina Moura", status: "Assinado", data: "25/03/2026", lead: "2 dias" },
+    { num: "0017/2026", objeto: "Contratação de seguro de frota municipal", secretaria: "Secretaria de Administração", modalidade: "Pregão Eletrônico", responsavel: "Larissa Mendes Cardoso", status: "Pendente de Assinatura", data: "02/04/2026", lead: "3 dias" },
+    { num: "0018/2026", objeto: "Serviços de poda e manutenção de áreas verdes", secretaria: "Secretaria de Obras", modalidade: "Pregão Eletrônico", responsavel: "Rafael Augusto Teixeira", status: "Em Elaboração", data: "08/04/2026", lead: "—" },
+    { num: "0019/2026", objeto: "Aquisição de equipamentos de informática", secretaria: "Secretaria de Educação", modalidade: "Pregão Eletrônico", responsavel: "Bruno Rodrigues Nunes", status: "Assinado", data: "12/04/2026", lead: "2 dias" },
+    { num: "0020/2026", objeto: "Contratação de serviços de vigilância patrimonial", secretaria: "Secretaria de Administração", modalidade: "Pregão Eletrônico", responsavel: "Gustavo Henrique Barros", status: "Devolvido para Ajuste", data: "18/04/2026", lead: "6 dias" },
+  ];
+
+  const STATUS_BADGE = {
+    "Pendente de Assinatura": "badge-pendente",
+    "Assinado": "badge-assinado",
+    "Em Elaboração": "badge-elaboracao",
+    "Devolvido para Ajuste": "badge-devolvido",
+  };
+
+  function badge(status) {
+    return `<span class="badge ${STATUS_BADGE[status] || ''}">${status}</span>`;
+  }
+
+  function renderUsersList(docs) {
+    const el = document.getElementById('list-usuarios');
+    el.innerHTML = USERS.map(u => `
+      <div class="list-row">
+        <div class="main"><div class="t">${u.nome}</div><div class="s">${u.cargo}</div></div>
+        <span class="badge badge-elaboracao">${u.nivel}</span>
+      </div>`).join('');
+  }
+
+  function renderSelects() {
+    const opts = USERS.map(u => `<option>${u.nome}</option>`).join('');
+    ['sel-responsavel-solic', 'sel-responsavel-criacao'].forEach(id => {
+      document.getElementById(id).innerHTML = opts;
+    });
+    document.getElementById('sel-responsavel-criacao').value = "Ana Beatriz Ferreira";
+    const copiaEl = document.getElementById('sel-copia-criacao');
+    copiaEl.innerHTML = opts;
+    [1, 8].forEach(i => { copiaEl.options[i].selected = true; }); // Carlos Eduardo Lima, Camila Santos Araújo
+  }
+
+  function renderDocsList(targetId, docs, onClick) {
+    const el = document.getElementById(targetId);
+    el.innerHTML = docs.map((d, i) => `
+      <div class="list-row${onClick ? ' clickable' : ''}" data-idx="${i}">
+        <div class="main">
+          <div class="t">${d.num} — ${d.objeto}</div>
+          <div class="s">${d.secretaria} · ${d.modalidade} · Resp.: ${d.responsavel}</div>
+        </div>
+        <span class="lead">${d.lead}</span>
+        ${badge(d.status)}
+      </div>`).join('');
+    if (onClick) {
+      el.querySelectorAll('.list-row').forEach(row => {
+        row.addEventListener('click', () => onClick(docs[Number(row.dataset.idx)], row));
+      });
+    }
+  }
+
+  function renderDocViewer(doc) {
+    document.getElementById('doc-viewer-box').innerHTML = `
+      <div style="font-weight:600;font-size:14px">${doc.num} — ${doc.objeto}</div>
+      <div style="font-size:12px;color:var(--muted)">${doc.secretaria} · ${doc.modalidade} · Solicitado em ${doc.data}</div>
+      <div style="border:1px dashed var(--border);border-radius:6px;height:190px;display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:12px;margin-top:8px">
+        [ pré-visualização do PDF do processo ]
+      </div>
+      <div style="font-size:12px;color:var(--muted);margin-top:8px">Clique em "Posicionar Assinatura" para marcar o local da assinatura digital no documento.</div>`;
+  }
+
+  const TIMELINE_STEPS = [
+    { label: "Solicitação criada", by: "sistema" },
+    { label: "Documento elaborado", by: "solicitante" },
+    { label: "Em análise do procurador", by: "responsável" },
+    { label: "Assinado digitalmente", by: "responsável" },
+  ];
+
+  function renderCrmDetail(doc) {
+    document.getElementById('crm-doc-titulo').textContent = `${doc.num} — ${doc.objeto}`;
+    const stepsToShow = doc.status === "Assinado" ? 4 : doc.status === "Pendente de Assinatura" ? 3 : doc.status === "Devolvido para Ajuste" ? 2 : 1;
+    document.getElementById('crm-timeline').innerHTML = TIMELINE_STEPS.slice(0, stepsToShow).map((s, i) => `
+      <li><div>${s.label}</div><div class="d">${doc.data} · ${s.by}</div></li>`).join('')
+      + (doc.status === "Devolvido para Ajuste" ? `<li><div>Devolvido para ajuste</div><div class="d">${doc.data} · responsável</div></li>` : '');
+  }
+
+  function renderDashboard(docs) {
+    const porStatus = {};
+    docs.forEach(d => porStatus[d.status] = (porStatus[d.status] || 0) + 1);
+    const leadDias = docs.filter(d => d.lead !== "—").map(d => parseInt(d.lead));
+    const media = (leadDias.reduce((a, b) => a + b, 0) / leadDias.length).toFixed(1);
+    const porSecretaria = {};
+    docs.forEach(d => porSecretaria[d.secretaria] = (porSecretaria[d.secretaria] || 0) + 1);
+    const top = Object.entries(porSecretaria).sort((a, b) => b[1] - a[1])[0];
+    document.getElementById('dash-cards').innerHTML = `
+      <div class="stat-card"><div class="label">Tempo médio de solicitação</div><div class="value">${media} dias</div></div>
+      <div class="stat-card"><div class="label">Nº de documentos (Licitação)</div><div class="value">${docs.length}</div></div>
+      <div class="stat-card"><div class="label">Status das solicitações</div><div class="value" style="font-size:13px;line-height:1.5">${Object.entries(porStatus).map(([k, v]) => `${k}: ${v}`).join('<br>')}</div></div>
+      <div class="stat-card"><div class="label">Principal solicitante</div><div class="value" style="font-size:18px">${top[0]}<br><span style="font-size:13px;font-weight:400">${top[1]} processos</span></div></div>`;
+  }
+
+  // Monta as telas
+  renderUsersList();
+  renderSelects();
+  renderDocsList('list-solicitacoes', DOCS);
+  renderDocsList('list-assinar', DOCS.filter(d => d.status === "Pendente de Assinatura"), (doc, row) => {
+    document.querySelectorAll('#list-assinar .list-row').forEach(r => r.classList.remove('selected'));
+    row.classList.add('selected');
+    renderDocViewer(doc);
+  });
+  renderDocViewer(DOCS.filter(d => d.status === "Pendente de Assinatura")[0]);
+  renderDocsList('list-crm', DOCS, (doc, row) => {
+    document.querySelectorAll('#list-crm .list-row').forEach(r => r.classList.remove('selected'));
+    row.classList.add('selected');
+    renderCrmDetail(doc);
+  });
+  renderCrmDetail(DOCS[0]);
+  renderDashboard(DOCS);
+
+  function showScreen(name) {
+    document.querySelectorAll('.navbar button').forEach(b => b.classList.toggle('active', b.dataset.screen === name));
+    document.querySelectorAll('.screen').forEach(s => s.classList.toggle('active', s.id === 'screen-' + name));
+  }
+  function goTo(name) { showScreen(name); }
+  function exportarPdf() {
+    try { window.print(); } catch (e) { /* impressão indisponível neste preview */ }
+  }
+  document.querySelectorAll('.navbar button').forEach(btn => {
+    btn.addEventListener('click', () => showScreen(btn.dataset.screen));
+  });
+</script>
+
+</body>
+</html>
