@@ -5,7 +5,7 @@
 <title>Procuradoria Digital — Prefeitura de Canaã dos Carajás</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
   :root {
     /* Neutros */
@@ -646,6 +646,105 @@
     background: var(--brand-gold);
     flex-shrink: 0;
   }
+
+  /* ===== Modal de assinatura digital ===== */
+  .modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(10,16,12,.55);
+    backdrop-filter: blur(3px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 150;
+    padding: var(--space-6);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity .2s ease, visibility .2s ease;
+  }
+  .modal-overlay.show { opacity: 1; visibility: visible; }
+  .modal-card {
+    position: relative;
+    overflow: hidden;
+    background: var(--gray-0);
+    border-radius: var(--radius-lg);
+    box-shadow: 0 30px 80px rgba(0,0,0,.4);
+    width: 100%;
+    max-width: 480px;
+    padding: var(--space-6);
+  }
+  .modal-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 4px;
+    background: var(--flag-stripe);
+  }
+  .modal-card h3 { margin: 0 0 2px; font-size: var(--text-lg); font-weight: 700; letter-spacing: -0.01em; }
+  .modal-sub { font-size: var(--text-xs); color: var(--muted); margin-bottom: var(--space-4); }
+  .sign-tabs { display: flex; gap: var(--space-2); margin-bottom: var(--space-3); }
+  .sign-tab {
+    flex: 1;
+    padding: 8px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    background: var(--gray-0);
+    cursor: pointer;
+    font-size: var(--text-sm);
+    font-weight: 600;
+    font-family: inherit;
+    color: var(--gray-600);
+    transition: all .15s ease;
+  }
+  .sign-tab.active { border-color: var(--navy); color: var(--navy-700); background: var(--navy-tint); }
+  .sign-pad-wrap {
+    border: 1px dashed var(--gray-300);
+    border-radius: var(--radius-md);
+    background: var(--gray-50);
+    overflow: hidden;
+  }
+  #sign-canvas { width: 100%; height: 160px; display: block; cursor: crosshair; touch-action: none; }
+  .sign-typed-wrap {
+    border: 1px dashed var(--gray-300);
+    border-radius: var(--radius-md);
+    background: var(--gray-50);
+    padding: var(--space-2);
+  }
+  .sign-typed-wrap input {
+    width: 100%;
+    border: none;
+    background: transparent;
+    text-align: center;
+    font-family: 'Dancing Script', cursive;
+    font-size: 36px;
+    color: var(--navy-700);
+    min-height: 70px;
+  }
+  .sign-typed-wrap input:focus { outline: none; box-shadow: none; border: none; }
+  .sign-clear {
+    font-size: var(--text-xs);
+    color: var(--muted);
+    background: none;
+    border: none;
+    font-family: inherit;
+    cursor: pointer;
+    margin-top: var(--space-2);
+    padding: 0;
+  }
+  .sign-clear:hover { color: var(--navy); text-decoration: underline; }
+  .sign-declare {
+    display: flex;
+    gap: var(--space-2);
+    align-items: flex-start;
+    font-size: var(--text-xs);
+    color: var(--gray-700);
+    line-height: 1.5;
+    margin: var(--space-4) 0;
+  }
+  .sign-declare input { margin-top: 2px; min-height: auto; }
+  .modal-actions { display: flex; justify-content: flex-end; gap: var(--space-3); margin-top: var(--space-2); }
+  .btn:disabled { opacity: .45; cursor: not-allowed; }
+  .btn:disabled:hover { background: var(--navy); }
 </style>
 </head>
 <body>
@@ -675,6 +774,37 @@
 <div class="demo-banner">Dados fictícios de demonstração — nenhum documento, processo ou pessoa real é usado aqui.</div>
 
 <div class="toast" id="toast"></div>
+
+<div class="modal-overlay" id="sign-modal-overlay">
+  <div class="modal-card">
+    <h3 id="sign-modal-title">Assinar documento</h3>
+    <p class="modal-sub" id="sign-modal-sub"></p>
+
+    <div class="sign-tabs">
+      <button type="button" class="sign-tab active" id="tab-draw">✍️ Desenhar assinatura</button>
+      <button type="button" class="sign-tab" id="tab-typed">⌨️ Digitar nome</button>
+    </div>
+
+    <div class="sign-pad-wrap" id="sign-pad-wrap">
+      <canvas id="sign-canvas" width="440" height="160"></canvas>
+    </div>
+    <button type="button" class="sign-clear" id="sign-clear">Limpar assinatura</button>
+
+    <div class="sign-typed-wrap" id="sign-typed-wrap" style="display:none">
+      <input type="text" id="sign-typed-input" placeholder="Digite seu nome completo">
+    </div>
+
+    <label class="sign-declare">
+      <input type="checkbox" id="sign-declare-check">
+      Declaro, sob minha responsabilidade, que esta assinatura digital é de minha autoria e confirma minha aprovação deste documento.
+    </label>
+
+    <div class="modal-actions">
+      <button type="button" class="btn btn-outline" id="sign-cancel">Cancelar</button>
+      <button type="button" class="btn btn-primary" id="sign-confirm" disabled>Confirmar Assinatura</button>
+    </div>
+  </div>
+</div>
 
 <div class="navbar">
   <span class="brand"><img src="assets/logo-canaa.png" alt="Prefeitura de Canaã dos Carajás" class="brand-logo"><span class="brand-text">Procuradoria Digital</span></span>
@@ -826,9 +956,11 @@
       <p style="text-align:center;margin-top:36px">Canaã dos Carajás, 03 de dezembro de 2026.</p>
 
       <div class="pdf-sign">
+        <div id="pdf-sign-box"></div>
         <div class="line"></div>
         <div class="name" id="pdf-sign-name">Ana Beatriz Ferreira</div>
         <div class="role" id="pdf-sign-role">Procuradora Municipal — assinatura digital pendente</div>
+        <div class="role" id="pdf-sign-code" style="display:none"></div>
       </div>
 
       <p class="pdf-copia" id="pdf-copia">Cópia: Carlos Eduardo Lima, Camila Santos Araújo</p>
@@ -1030,8 +1162,11 @@
   function renderCrmDetail(doc) {
     document.getElementById('crm-doc-titulo').textContent = `${doc.num} — ${doc.objeto || '(sem objeto definido ainda)'}`;
     const stepsToShow = doc.status === "Assinado" ? 4 : doc.status === "Pendente de Assinatura" ? 3 : doc.status === "Devolvido para Ajuste" ? 2 : 1;
-    document.getElementById('crm-timeline').innerHTML = TIMELINE_STEPS.slice(0, stepsToShow).map((s, i) => `
-      <li><div>${s.label}</div><div class="d">${doc.data} · ${s.by}</div></li>`).join('')
+    document.getElementById('crm-timeline').innerHTML = TIMELINE_STEPS.slice(0, stepsToShow).map((s, i) => {
+      const isSignStep = i === 3;
+      const quando = (isSignStep && doc.assinadoEm) ? doc.assinadoEm : doc.data;
+      return `<li><div>${s.label}</div><div class="d">${quando} · ${s.by}</div></li>`;
+    }).join('')
       + (doc.status === "Devolvido para Ajuste" ? `<li><div>Devolvido para ajuste</div><div class="d">${doc.data} · responsável${doc.observacao ? ` — "${doc.observacao}"` : ''}</div></li>` : '');
   }
 
@@ -1144,10 +1279,25 @@
     document.getElementById('pdf-fundamentacao').textContent = doc._fundamentacao || 'Lei nº 14.133/2021 (Nova Lei de Licitações e Contratos Administrativos).';
     document.getElementById('pdf-orgao-valor').textContent = `${doc.secretaria} — Valor estimado: R$ ${doc._valor || '—'}.`;
     document.getElementById('pdf-descritivo').textContent = doc._descritivo || '';
+    const signBox = document.getElementById('pdf-sign-box');
+    if (doc.status === "Assinado" && (doc.assinaturaImg || doc.assinaturaTexto)) {
+      signBox.innerHTML = doc.assinaturaImg
+        ? `<img src="${doc.assinaturaImg}" alt="Assinatura digital" style="max-width:220px;max-height:72px;display:block;margin:0 auto 2px">`
+        : `<div style="font-family:'Dancing Script',cursive;font-size:34px;color:#1b2a3d;margin-bottom:2px">${doc.assinaturaTexto}</div>`;
+    } else {
+      signBox.innerHTML = '';
+    }
     document.getElementById('pdf-sign-name').textContent = doc.responsavel;
     document.getElementById('pdf-sign-role').textContent = doc.status === "Assinado"
-      ? "Procurador(a) Municipal — assinado digitalmente"
+      ? `Procurador(a) Municipal — assinado digitalmente em ${doc.assinadoEm || ''}`
       : "Procurador(a) Municipal — assinatura digital pendente";
+    const codeEl = document.getElementById('pdf-sign-code');
+    if (doc.status === "Assinado" && doc.codigoVerificacao) {
+      codeEl.style.display = '';
+      codeEl.textContent = `Código de verificação: ${doc.codigoVerificacao}`;
+    } else {
+      codeEl.style.display = 'none';
+    }
     const copia = Array.from(document.getElementById('sel-copia-criacao').selectedOptions).map(o => o.value);
     document.getElementById('pdf-copia').textContent = `Cópia: ${copia.join(', ') || '—'}`;
   }
@@ -1238,12 +1388,120 @@
 
   document.getElementById('btn-assinar').addEventListener('click', () => {
     if (!selectedAssinarDoc) { showToast('Selecione um documento pendente para assinar.'); return; }
-    selectedAssinarDoc.status = "Assinado";
-    selectedAssinarDoc.lead = selectedAssinarDoc.lead === "—" ? "0 dias" : selectedAssinarDoc.lead;
-    const num = selectedAssinarDoc.num;
+    openSignModal(selectedAssinarDoc);
+  });
+
+  // ===== Modal de assinatura digital (desenhar ou digitar) =====
+  let signTarget = null;
+  let signMode = 'draw';
+  let drawing = false;
+  let lastX = 0, lastY = 0;
+  const signCanvas = document.getElementById('sign-canvas');
+  const signCtx = signCanvas.getContext('2d');
+
+  function canvasPos(e) {
+    const r = signCanvas.getBoundingClientRect();
+    return {
+      x: (e.clientX - r.left) * (signCanvas.width / r.width),
+      y: (e.clientY - r.top) * (signCanvas.height / r.height),
+    };
+  }
+  signCanvas.addEventListener('pointerdown', (e) => {
+    drawing = true;
+    signCanvas.setPointerCapture(e.pointerId);
+    const p = canvasPos(e); lastX = p.x; lastY = p.y;
+  });
+  signCanvas.addEventListener('pointermove', (e) => {
+    if (!drawing) return;
+    const p = canvasPos(e);
+    signCtx.strokeStyle = '#1b2a3d';
+    signCtx.lineWidth = 2.4;
+    signCtx.lineCap = 'round';
+    signCtx.lineJoin = 'round';
+    signCtx.beginPath();
+    signCtx.moveTo(lastX, lastY);
+    signCtx.lineTo(p.x, p.y);
+    signCtx.stroke();
+    lastX = p.x; lastY = p.y;
+    signCanvas.dataset.hasInk = '1';
+    updateSignConfirmEnabled();
+  });
+  window.addEventListener('pointerup', () => { drawing = false; });
+
+  function clearSignCanvas() {
+    signCtx.clearRect(0, 0, signCanvas.width, signCanvas.height);
+    signCanvas.dataset.hasInk = '';
+    updateSignConfirmEnabled();
+  }
+  document.getElementById('sign-clear').addEventListener('click', clearSignCanvas);
+
+  function setSignMode(mode) {
+    signMode = mode;
+    document.getElementById('tab-draw').classList.toggle('active', mode === 'draw');
+    document.getElementById('tab-typed').classList.toggle('active', mode === 'typed');
+    document.getElementById('sign-pad-wrap').style.display = mode === 'draw' ? 'block' : 'none';
+    document.getElementById('sign-clear').style.display = mode === 'draw' ? 'inline-block' : 'none';
+    document.getElementById('sign-typed-wrap').style.display = mode === 'typed' ? 'block' : 'none';
+    updateSignConfirmEnabled();
+  }
+  document.getElementById('tab-draw').addEventListener('click', () => setSignMode('draw'));
+  document.getElementById('tab-typed').addEventListener('click', () => setSignMode('typed'));
+
+  function updateSignConfirmEnabled() {
+    const checked = document.getElementById('sign-declare-check').checked;
+    const hasSignature = signMode === 'draw'
+      ? signCanvas.dataset.hasInk === '1'
+      : document.getElementById('sign-typed-input').value.trim().length > 1;
+    document.getElementById('sign-confirm').disabled = !(checked && hasSignature);
+  }
+  document.getElementById('sign-declare-check').addEventListener('change', updateSignConfirmEnabled);
+  document.getElementById('sign-typed-input').addEventListener('input', updateSignConfirmEnabled);
+
+  function genVerificationCode() {
+    const chars = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
+    let out = '';
+    for (let i = 0; i < 8; i++) out += chars[Math.floor(Math.random() * chars.length)];
+    return out.slice(0, 4) + '-' + out.slice(4);
+  }
+
+  function openSignModal(doc) {
+    signTarget = doc;
+    document.getElementById('sign-modal-title').textContent = `Assinar documento — ${doc.num}`;
+    document.getElementById('sign-modal-sub').textContent = `${doc.responsavel} · ${doc.secretaria}`;
+    document.getElementById('sign-declare-check').checked = false;
+    document.getElementById('sign-typed-input').value = '';
+    clearSignCanvas();
+    setSignMode('draw');
+    document.getElementById('sign-modal-overlay').classList.add('show');
+  }
+  function closeSignModal() {
+    document.getElementById('sign-modal-overlay').classList.remove('show');
+    signTarget = null;
+  }
+  document.getElementById('sign-cancel').addEventListener('click', closeSignModal);
+  document.getElementById('sign-modal-overlay').addEventListener('click', (e) => {
+    if (e.target.id === 'sign-modal-overlay') closeSignModal();
+  });
+
+  document.getElementById('sign-confirm').addEventListener('click', () => {
+    if (!signTarget) return;
+    const doc = signTarget;
+    const carimbo = new Date().toLocaleString('pt-BR', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' });
+    if (signMode === 'draw') {
+      doc.assinaturaImg = signCanvas.toDataURL('image/png');
+      doc.assinaturaTexto = null;
+    } else {
+      doc.assinaturaTexto = document.getElementById('sign-typed-input').value.trim();
+      doc.assinaturaImg = null;
+    }
+    doc.assinadoEm = carimbo;
+    doc.codigoVerificacao = genVerificationCode();
+    doc.status = "Assinado";
+    doc.lead = doc.lead === "—" ? "0 dias" : doc.lead;
+    closeSignModal();
     selectedAssinarDoc = null;
     refreshAll();
-    showToast(`${num} assinado digitalmente.`);
+    showToast(`${doc.num} assinado digitalmente em ${carimbo}.`);
   });
 
   document.getElementById('btn-rejeitar').addEventListener('click', () => {
