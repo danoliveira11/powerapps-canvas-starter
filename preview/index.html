@@ -422,25 +422,50 @@
     padding: var(--space-2) var(--space-4);
     text-align: center;
   }
-  .list { border: 1px solid var(--border); border-radius: var(--radius-md); overflow: hidden; background: var(--gray-0); }
+  .list { border: 1px solid var(--border); border-radius: var(--radius-md); overflow: hidden; background: var(--gray-0); box-shadow: var(--shadow-sm); }
   .list-row {
     display: flex;
     align-items: center;
     gap: var(--space-3);
-    padding: var(--space-3) var(--space-4);
+    padding: 13px var(--space-4);
     border-bottom: 1px solid var(--border);
     font-size: var(--text-sm);
     cursor: default;
-    transition: background .12s ease;
+    position: relative;
+    transition: background .12s ease, box-shadow .12s ease;
   }
   .list-row:last-child { border-bottom: none; }
   .list-row:hover { background: var(--gray-50); }
   .list-row.clickable { cursor: pointer; }
+  .list-row.clickable:hover { box-shadow: inset 0 0 0 1px var(--navy-tint-strong); z-index: 1; }
   .list-row.selected { background: var(--navy-tint); box-shadow: inset 3px 0 0 var(--navy); }
+  .list-row .avatar {
+    width: 34px; height: 34px; border-radius: 50%;
+    flex-shrink: 0; display: flex; align-items: center; justify-content: center;
+    color: #fff; font-size: 12px; font-weight: 700; letter-spacing: -0.02em;
+  }
   .list-row .main { flex: 1; min-width: 0; }
-  .list-row .main .t { font-weight: 600; }
-  .list-row .main .s { color: var(--muted); font-size: var(--text-xs); margin-top: 2px; }
+  .list-row .main .t { font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .list-row .main .s { color: var(--muted); font-size: var(--text-xs); margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .list-row .row-chevron { color: var(--gray-300); font-size: 17px; flex-shrink: 0; transition: transform .15s ease, color .15s ease; }
+  .list-row.clickable:hover .row-chevron { color: var(--navy); transform: translateX(2px); }
   .list-scroll { max-height: 520px; overflow-y: auto; }
+  .list-toolbar { display: flex; flex-wrap: wrap; gap: var(--space-3); align-items: center; margin-bottom: var(--space-3); }
+  .lt-search { position: relative; flex: 1; min-width: 220px; max-width: 420px; }
+  .lt-search .ic { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); font-size: 13px; opacity: .5; pointer-events: none; }
+  .lt-search input { width: 100%; padding-left: 34px; background: var(--gray-50); }
+  .lt-search input:focus { background: var(--gray-0); }
+  .lt-pills { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: var(--space-4); }
+  .status-pill {
+    display: inline-flex; align-items: center; gap: 7px;
+    padding: 7px 13px; border-radius: 100px; border: 1px solid var(--border);
+    background: var(--gray-0); font-size: 12.5px; font-weight: 600; color: var(--gray-600);
+    cursor: pointer; font-family: inherit; transition: border-color .15s ease, color .15s ease, background .15s ease;
+  }
+  .status-pill:hover { border-color: var(--navy); color: var(--navy-700); }
+  .status-pill .pill-count { background: var(--gray-100); border-radius: 100px; padding: 1px 7px; font-size: 11px; font-weight: 700; }
+  .status-pill.active { background: var(--navy); color: #fff; border-color: var(--navy); }
+  .status-pill.active .pill-count { background: rgba(255,255,255,.22); color: #fff; }
   .badge {
     display: inline-flex;
     align-items: center;
@@ -1427,6 +1452,10 @@
   <div class="layout-split">
     <div>
       <h2 style="font-size:16px;margin-bottom:10px">Documentos Atribuídos <span class="note" style="display:inline">(20 exemplos)</span></h2>
+      <div class="list-toolbar">
+        <div class="lt-search"><span class="ic">🔎</span><input type="text" id="solic-search" placeholder="Buscar por processo, objeto, secretaria ou responsável..."></div>
+      </div>
+      <div class="lt-pills" id="solic-status-pills"></div>
       <div class="list list-scroll" id="list-solicitacoes"></div>
     </div>
     <div class="card sidebar-sticky">
@@ -1593,6 +1622,9 @@
   <div class="two-col">
     <div>
       <h2 style="font-size:16px;margin-bottom:10px">Pendentes de Assinatura</h2>
+      <div class="list-toolbar">
+        <div class="lt-search"><span class="ic">🔎</span><input type="text" id="assinar-search" placeholder="Buscar por processo, objeto ou responsável..."></div>
+      </div>
       <div class="list list-scroll" id="list-assinar" style="max-height:360px;margin-bottom:var(--space-5)"></div>
       <label class="field" style="margin-bottom:var(--space-3)">Observação (usada em caso de rejeição)
         <textarea id="assinar-obs" placeholder="Descreva o motivo da rejeição, se houver"></textarea>
@@ -1620,6 +1652,10 @@
   <p class="note">Visível apenas para usuários atribuídos ou em cópia em cada documento (regra a aplicar quando a fonte de dados for conectada).</p>
   <div class="two-col">
     <div>
+      <div class="list-toolbar">
+        <div class="lt-search"><span class="ic">🔎</span><input type="text" id="crm-search" placeholder="Buscar por processo, objeto ou responsável..."></div>
+      </div>
+      <div class="lt-pills" id="crm-status-pills"></div>
       <div class="list list-scroll" id="list-crm" style="max-height:400px"></div>
     </div>
     <div class="card sidebar-sticky">
@@ -1735,13 +1771,26 @@
     return `<span class="badge ${STATUS_BADGE[status] || ''}">${status}</span>`;
   }
 
+  // ===== Avatar (iniciais + cor determinística) para responsáveis/usuários =====
+  const AVATAR_COLORS = ['#0a5c2e', '#0156b1', '#b9790a', '#4e2006', '#7c3aed', '#be123c', '#0e7490', '#52525b'];
+  function avatarFor(name) {
+    const parts = String(name || '').trim().split(/\s+/).filter(Boolean);
+    const initials = ((parts[0] || '')[0] || '?') + ((parts[parts.length - 1] || '')[0] || '');
+    const color = AVATAR_COLORS[hashSeed(name) % AVATAR_COLORS.length];
+    return { initials: initials.toUpperCase(), color };
+  }
+
   function renderUsersList(docs) {
     const el = document.getElementById('list-usuarios');
-    el.innerHTML = USERS.map(u => `
+    el.innerHTML = USERS.map(u => {
+      const av = avatarFor(u.nome);
+      return `
       <div class="list-row">
+        <div class="avatar" style="background:${av.color}">${av.initials}</div>
         <div class="main"><div class="t">${u.nome}</div><div class="s">${u.cargo}</div></div>
         <span class="badge badge-elaboracao">${u.nivel}</span>
-      </div>`).join('');
+      </div>`;
+    }).join('');
   }
 
   function renderSelects() {
@@ -1757,20 +1806,55 @@
 
   function renderDocsList(targetId, docs, onClick) {
     const el = document.getElementById(targetId);
-    el.innerHTML = docs.map((d, i) => `
+    if (!docs.length) {
+      el.innerHTML = `<div class="empty-list" style="border:none">Nenhum documento encontrado com os filtros atuais.</div>`;
+      return;
+    }
+    el.innerHTML = docs.map((d, i) => {
+      const av = avatarFor(d.responsavel);
+      return `
       <div class="list-row${onClick ? ' clickable' : ''}" data-idx="${i}">
+        <div class="avatar" style="background:${av.color}">${av.initials}</div>
         <div class="main">
-          <div class="t">${d.num} — ${d.objeto}</div>
-          <div class="s">${d.secretaria} · ${d.modalidade} · Resp.: ${d.responsavel}</div>
+          <div class="t" title="${d.num} — ${d.objeto}">${d.num} — ${d.objeto}</div>
+          <div class="s" title="${d.secretaria} · ${d.modalidade} · Resp.: ${d.responsavel}">${d.secretaria} · ${d.modalidade} · Resp.: ${d.responsavel}</div>
         </div>
         <span class="lead">${d.lead}</span>
         ${badge(d.status)}
-      </div>`).join('');
+        ${onClick ? '<span class="row-chevron">›</span>' : ''}
+      </div>`;
+    }).join('');
     if (onClick) {
       el.querySelectorAll('.list-row').forEach(row => {
         row.addEventListener('click', () => onClick(docs[Number(row.dataset.idx)], row));
       });
     }
+  }
+
+  // ===== Filtro de busca + status para as listas de documentos =====
+  function filterDocs(list, filter) {
+    let out = list;
+    if (filter && filter.status && filter.status !== 'Todos') {
+      out = out.filter(d => d.status === filter.status);
+    }
+    if (filter && filter.q) {
+      const q = filter.q.toLowerCase();
+      out = out.filter(d => `${d.num} ${d.objeto} ${d.secretaria} ${d.responsavel}`.toLowerCase().includes(q));
+    }
+    return out;
+  }
+
+  const DOC_STATUSES = ['Todos', 'Pendente de Assinatura', 'Em Elaboração', 'Assinado', 'Devolvido para Ajuste'];
+  function renderStatusPills(containerId, docs, active, onSelect) {
+    const el = document.getElementById(containerId);
+    if (!el) return;
+    el.innerHTML = DOC_STATUSES.map(s => {
+      const count = s === 'Todos' ? docs.length : docs.filter(d => d.status === s).length;
+      return `<button type="button" class="status-pill${s === active ? ' active' : ''}" data-status="${s}">${s} <span class="pill-count">${count}</span></button>`;
+    }).join('');
+    el.querySelectorAll('.status-pill').forEach(btn => {
+      btn.addEventListener('click', () => onSelect(btn.dataset.status));
+    });
   }
 
   // ===== Gera o conteúdo jurídico completo de um processo, se ainda não existir =====
@@ -1863,6 +1947,11 @@
   let selectedCrmDoc = null;
   let currentDocIndex = DOCS.findIndex(d => d.num === "0014/2026");
 
+  // ===== Estado dos filtros de busca/status de cada lista =====
+  const solicFilter = { q: '', status: 'Todos' };
+  const assinarFilter = { q: '' };
+  const crmFilter = { q: '', status: 'Todos' };
+
   function showToast(msg) {
     const t = document.getElementById('toast');
     t.textContent = msg;
@@ -1883,9 +1972,12 @@
 
   // ===== Renderização central: atualiza TODAS as telas a partir de DOCS =====
   function refreshAll() {
-    renderDocsList('list-solicitacoes', DOCS);
+    const solicList = filterDocs(DOCS, solicFilter);
+    renderDocsList('list-solicitacoes', solicList);
+    renderStatusPills('solic-status-pills', DOCS, solicFilter.status, (s) => { solicFilter.status = s; refreshAll(); });
 
-    const pendentes = DOCS.filter(d => d.status === "Pendente de Assinatura");
+    const pendentesAll = DOCS.filter(d => d.status === "Pendente de Assinatura");
+    const pendentes = filterDocs(pendentesAll, assinarFilter);
     renderDocsList('list-assinar', pendentes, (doc, row) => {
       document.querySelectorAll('#list-assinar .list-row').forEach(r => r.classList.remove('selected'));
       row.classList.add('selected');
@@ -1901,16 +1993,19 @@
       if (row) row.classList.add('selected');
     }
 
-    renderDocsList('list-crm', DOCS, (doc, row) => {
+    const crmList = filterDocs(DOCS, crmFilter);
+    renderDocsList('list-crm', crmList, (doc, row) => {
       document.querySelectorAll('#list-crm .list-row').forEach(r => r.classList.remove('selected'));
       row.classList.add('selected');
       selectedCrmDoc = doc;
       renderCrmDetail(doc);
       document.getElementById('crm-obs').value = '';
     });
-    if (!selectedCrmDoc) selectedCrmDoc = DOCS[0];
+    renderStatusPills('crm-status-pills', DOCS, crmFilter.status, (s) => { crmFilter.status = s; refreshAll(); });
+    if (selectedCrmDoc && !crmList.includes(selectedCrmDoc)) selectedCrmDoc = null;
+    if (!selectedCrmDoc) selectedCrmDoc = crmList[0] || DOCS[0];
     renderCrmDetail(selectedCrmDoc);
-    const crmRow = document.querySelector(`#list-crm .list-row[data-idx="${DOCS.indexOf(selectedCrmDoc)}"]`);
+    const crmRow = document.querySelector(`#list-crm .list-row[data-idx="${crmList.indexOf(selectedCrmDoc)}"]`);
     if (crmRow) crmRow.classList.add('selected');
 
     renderDashboard(DOCS);
@@ -2063,6 +2158,11 @@
   ['land-btn-acessar-nav', 'land-btn-acessar-hero', 'land-btn-acessar-cta'].forEach(id => {
     document.getElementById(id).addEventListener('click', showLogin);
   });
+
+  // ===== Busca das listas de documentos (Solicitações, Assinar, CRM) =====
+  document.getElementById('solic-search').addEventListener('input', (e) => { solicFilter.q = e.target.value; refreshAll(); });
+  document.getElementById('assinar-search').addEventListener('input', (e) => { assinarFilter.q = e.target.value; refreshAll(); });
+  document.getElementById('crm-search').addEventListener('input', (e) => { crmFilter.q = e.target.value; refreshAll(); });
 
   // ===== Ações: Tela 1 — Solicitações =====
   document.getElementById('btn-nova-solicitacao').addEventListener('click', () => {
