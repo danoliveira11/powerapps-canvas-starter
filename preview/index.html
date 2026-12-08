@@ -821,11 +821,451 @@
   }
   .pos-marker:active { cursor: grabbing; }
   .pos-hint { text-align: center; font-size: var(--text-xs); color: var(--muted); margin-bottom: var(--space-4); }
+
+  /* ===== Landing page institucional (pré-login) ===== */
+  #landing-page { background: var(--gray-0); overflow-x: hidden; }
+  .land-topbar {
+    background: var(--navy-700);
+    color: rgba(255,255,255,.85);
+    font-size: 12px;
+    padding: 7px var(--space-6);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+  }
+  .land-topbar .l-info { display: flex; gap: var(--space-5); flex-wrap: wrap; }
+  .land-topbar .l-info span { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+  .land-topbar .l-social { display: flex; gap: var(--space-3); }
+  .land-topbar .l-social a {
+    width: 22px; height: 22px; border-radius: 50%;
+    background: rgba(255,255,255,.12);
+    display: inline-flex; align-items: center; justify-content: center;
+    color: #fff; font-size: 11px; text-decoration: none;
+  }
+  .land-nav {
+    position: sticky; top: 0; z-index: 20;
+    background: rgba(255,255,255,.92);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: var(--space-3) var(--space-6);
+    gap: var(--space-5);
+  }
+  .land-nav .l-brand { display: flex; align-items: center; gap: var(--space-2); white-space: nowrap; }
+  .land-nav .l-brand img { height: 34px; width: 34px; object-fit: contain; }
+  .land-nav .l-brand .l-name { font-weight: 700; font-size: 15px; color: var(--navy-700); line-height: 1.2; }
+  .land-nav .l-brand .l-tag { font-size: 11px; color: var(--muted); }
+  .land-nav .l-links { display: flex; gap: var(--space-5); list-style: none; margin: 0; padding: 0; flex-wrap: wrap; }
+  .land-nav .l-links a { color: var(--gray-700); text-decoration: none; font-size: 14px; font-weight: 500; }
+  .land-nav .l-links a:hover { color: var(--navy); }
+  .land-nav .l-cta { flex-shrink: 0; }
+  .land-hero {
+    position: relative;
+    padding: 60px var(--space-6) 90px;
+    background:
+      radial-gradient(1000px 500px at 100% -10%, rgba(242,182,0,.10), transparent 60%),
+      radial-gradient(900px 500px at -10% 10%, rgba(10,92,46,.09), transparent 55%),
+      var(--gray-0);
+    overflow: hidden;
+  }
+  .land-hero-grid {
+    max-width: 1280px; margin: 0 auto;
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: var(--space-10); align-items: center;
+  }
+  .land-pill {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--navy-tint); color: var(--navy-700);
+    font-size: 12.5px; font-weight: 700;
+    padding: 6px 14px; border-radius: 100px;
+    margin-bottom: var(--space-4);
+  }
+  .land-hero h1 {
+    font-size: 44px; line-height: 1.12; font-weight: 800;
+    letter-spacing: -0.02em; margin: 0 0 var(--space-4);
+    color: var(--gray-900);
+  }
+  .land-hero h1 .hl { color: var(--brand-gold-600); }
+  .land-hero .l-sub {
+    font-size: 16px; color: var(--gray-600); line-height: 1.6;
+    max-width: 480px; margin-bottom: var(--space-6);
+  }
+  .land-hero .l-ctas { display: flex; gap: var(--space-3); flex-wrap: wrap; margin-bottom: var(--space-6); }
+  .land-btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 13px 24px; border-radius: var(--radius-sm);
+    font-size: 14.5px; font-weight: 700; text-decoration: none;
+    border: 1px solid transparent; cursor: pointer; font-family: inherit;
+    transition: transform .15s ease, box-shadow .15s ease, background .15s ease;
+  }
+  .land-btn-primary {
+    background: var(--brand-gold); color: var(--brand-brown);
+    box-shadow: 0 10px 24px rgba(242,182,0,.30);
+  }
+  .land-btn-primary:hover { transform: translateY(-2px); box-shadow: 0 14px 28px rgba(242,182,0,.38); }
+  .land-btn-outline { background: #fff; color: var(--navy-700); border-color: var(--border); }
+  .land-btn-outline:hover { border-color: var(--navy); background: var(--navy-tint); }
+  .land-trust { display: flex; align-items: center; gap: var(--space-3); }
+  .land-trust .l-avatars { display: flex; }
+  .land-trust .l-avatars span {
+    width: 34px; height: 34px; border-radius: 50%;
+    background: var(--brand-gradient); color: #fff;
+    font-size: 12px; font-weight: 700;
+    display: flex; align-items: center; justify-content: center;
+    border: 2px solid #fff; margin-left: -10px;
+  }
+  .land-trust .l-avatars span:first-child { margin-left: 0; }
+  .land-trust .l-trust-text { font-size: 13px; color: var(--gray-600); }
+  .land-trust .l-trust-text b { color: var(--gray-900); display: block; font-size: 13.5px; }
+  .land-hero-media { position: relative; }
+  .land-hero-media img {
+    width: 100%; border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-md);
+    display: block;
+  }
+  .land-badge {
+    position: absolute;
+    background: #fff;
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-md);
+    padding: 12px 16px;
+    display: flex; align-items: center; gap: 10px;
+    font-size: 12px;
+    max-width: 190px;
+  }
+  .land-badge .l-ic {
+    width: 38px; height: 38px; border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 17px; flex-shrink: 0; color: #fff;
+  }
+  .land-badge .l-val { font-weight: 800; font-size: 15px; color: var(--gray-900); }
+  .land-badge .l-lab { color: var(--muted); font-size: 11px; }
+  .land-badge-1 { top: -18px; left: -18px; }
+  .land-badge-1 .l-ic { background: var(--navy); }
+  .land-badge-2 { bottom: 70px; right: -24px; }
+  .land-badge-2 .l-ic { background: var(--brand-blue); }
+  .land-badge-3 { bottom: -20px; left: 30px; }
+  .land-badge-3 .l-ic { background: var(--brand-gold-600); }
+  .land-features {
+    max-width: 1280px; margin: -56px auto 0; position: relative; z-index: 2;
+    padding: 0 var(--space-6);
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--space-4);
+  }
+  .land-feat-card {
+    background: #fff; border: 1px solid var(--border); border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-md); padding: var(--space-5);
+    display: flex; gap: var(--space-3); align-items: flex-start;
+  }
+  .land-feat-card .l-ic {
+    width: 42px; height: 42px; border-radius: 10px; flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 19px; color: #fff;
+  }
+  .land-feat-card:nth-child(1) .l-ic { background: var(--navy); }
+  .land-feat-card:nth-child(2) .l-ic { background: var(--success); }
+  .land-feat-card:nth-child(3) .l-ic { background: var(--brand-gold-600); }
+  .land-feat-card:nth-child(4) .l-ic { background: var(--brand-blue); }
+  .land-feat-card h3 { font-size: 14.5px; font-weight: 700; margin: 0 0 3px; }
+  .land-feat-card p { font-size: 12.5px; color: var(--muted); margin: 0; line-height: 1.45; }
+  .land-section { max-width: 1280px; margin: 0 auto; padding: 90px var(--space-6) var(--space-10); }
+  .land-section.tight { padding-top: 60px; }
+  .land-about-grid { display: grid; grid-template-columns: 1fr 1.15fr; gap: var(--space-10); align-items: center; }
+  .land-about-grid img { width: 100%; border-radius: var(--radius-lg); box-shadow: var(--shadow-md); }
+  .land-eyebrow { color: var(--brand-gold-600); font-weight: 700; font-size: 12.5px; letter-spacing: .08em; text-transform: uppercase; margin: 0 0 var(--space-2); }
+  .land-h2 { font-size: 30px; font-weight: 800; letter-spacing: -0.02em; margin: 0 0 var(--space-4); color: var(--gray-900); }
+  .land-h2 .hl { color: var(--navy); }
+  .land-about-grid p.l-body { font-size: 14.5px; color: var(--gray-600); line-height: 1.7; margin-bottom: var(--space-5); max-width: 520px; }
+  .land-stat-row { display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--space-3); max-width: 420px; }
+  .land-stat {
+    display: flex; align-items: center; gap: var(--space-3);
+    border: 1px solid var(--border); border-radius: var(--radius-md);
+    padding: var(--space-3) var(--space-4); background: var(--gray-50);
+  }
+  .land-stat .l-ic { width: 34px; height: 34px; border-radius: 9px; display: flex; align-items: center; justify-content: center; font-size: 15px; color: #fff; flex-shrink: 0; }
+  .land-stat:nth-child(1) .l-ic { background: var(--navy); }
+  .land-stat:nth-child(2) .l-ic { background: var(--success); }
+  .land-stat:nth-child(3) .l-ic { background: var(--brand-gold-600); }
+  .land-stat:nth-child(4) .l-ic { background: var(--brand-blue); }
+  .land-stat .l-val { font-weight: 800; font-size: 16px; color: var(--gray-900); line-height: 1.2; }
+  .land-stat .l-lab { font-size: 11px; color: var(--muted); }
+  .land-section-head { text-align: center; max-width: 640px; margin: 0 auto var(--space-8); }
+  .land-section-head .land-eyebrow, .land-section-head .land-h2 { text-align: center; }
+  .land-services-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--space-5); }
+  .land-svc-card {
+    border: 1px solid var(--border); border-radius: var(--radius-lg);
+    padding: var(--space-6) var(--space-5); text-align: left;
+    box-shadow: var(--shadow-sm); transition: box-shadow .2s ease, transform .2s ease;
+    position: relative; overflow: hidden;
+  }
+  .land-svc-card:hover { box-shadow: var(--shadow-md); transform: translateY(-3px); }
+  .land-svc-card::before { content:''; position:absolute; top:0; left:0; right:0; height:3px; background: var(--flag-stripe); opacity:.7; }
+  .land-svc-card .l-ic {
+    width: 46px; height: 46px; border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 21px; color: #fff; margin-bottom: var(--space-4);
+  }
+  .land-svc-card:nth-child(1) .l-ic { background: var(--navy); }
+  .land-svc-card:nth-child(2) .l-ic { background: var(--brand-blue); }
+  .land-svc-card:nth-child(3) .l-ic { background: var(--brand-gold-600); }
+  .land-svc-card:nth-child(4) .l-ic { background: var(--brand-brown); }
+  .land-svc-card h3 { font-size: 15px; font-weight: 700; margin: 0 0 6px; }
+  .land-svc-card p { font-size: 12.5px; color: var(--muted); line-height: 1.5; margin: 0 0 var(--space-4); }
+  .land-svc-card .l-link { font-size: 12.5px; font-weight: 700; color: var(--navy-700); text-decoration: none; }
+  .land-cta-band {
+    background: var(--brand-gradient); border-radius: var(--radius-lg);
+    padding: var(--space-10) var(--space-8); text-align: center; color: #fff;
+    position: relative; overflow: hidden;
+  }
+  .land-cta-band::before { content:''; position:absolute; inset:0; background: radial-gradient(600px 300px at 90% 0%, rgba(242,182,0,.18), transparent 60%); }
+  .land-cta-band h2 { position: relative; font-size: 26px; font-weight: 800; margin: 0 0 var(--space-2); }
+  .land-cta-band p { position: relative; color: rgba(255,255,255,.78); margin: 0 0 var(--space-6); font-size: 14px; }
+  .land-news-grid { display: grid; grid-template-columns: 1.6fr 1fr; gap: var(--space-6); }
+  .land-news-card {
+    display: flex; gap: var(--space-4); border: 1px solid var(--border);
+    border-radius: var(--radius-lg); padding: var(--space-5); margin-bottom: var(--space-4);
+    box-shadow: var(--shadow-sm);
+  }
+  .land-news-card .l-date {
+    flex-shrink: 0; width: 56px; text-align: center;
+    background: var(--navy-tint); color: var(--navy-700);
+    border-radius: var(--radius-sm); padding: var(--space-2) 0; font-weight: 700;
+  }
+  .land-news-card .l-date .l-day { font-size: 18px; display: block; line-height: 1; }
+  .land-news-card .l-date .l-mon { font-size: 10px; text-transform: uppercase; }
+  .land-news-card h4 { font-size: 14px; margin: 0 0 4px; }
+  .land-news-card p { font-size: 12.5px; color: var(--muted); margin: 0; line-height: 1.5; }
+  .land-newsletter { background: var(--gray-50); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: var(--space-6); }
+  .land-newsletter h4 { margin: 0 0 var(--space-2); font-size: 15px; }
+  .land-newsletter p { font-size: 12.5px; color: var(--muted); margin: 0 0 var(--space-4); line-height: 1.5; }
+  .land-footer { background: var(--navy-700); color: rgba(255,255,255,.7); padding: var(--space-10) var(--space-6) var(--space-6); }
+  .land-footer-grid { max-width: 1280px; margin: 0 auto; display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: var(--space-8); padding-bottom: var(--space-8); border-bottom: 1px solid rgba(255,255,255,.14); }
+  .land-footer-grid .l-brand { display: flex; align-items: center; gap: var(--space-2); color: #fff; font-weight: 700; margin-bottom: var(--space-3); }
+  .land-footer-grid .l-brand img { height: 30px; }
+  .land-footer-grid p { font-size: 12.5px; line-height: 1.6; max-width: 260px; }
+  .land-footer-grid h5 { color: #fff; font-size: 13px; margin: 0 0 var(--space-3); }
+  .land-footer-grid ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 9px; }
+  .land-footer-grid a { color: rgba(255,255,255,.7); text-decoration: none; font-size: 12.5px; }
+  .land-footer-grid a:hover { color: var(--brand-gold); }
+  .land-footer-bottom { max-width: 1280px; margin: 0 auto; padding-top: var(--space-5); display: flex; justify-content: space-between; flex-wrap: wrap; gap: var(--space-3); font-size: 11.5px; }
+  @media (max-width: 1050px) {
+    .land-hero-grid, .land-about-grid { grid-template-columns: 1fr; }
+    .land-hero-media { order: -1; max-width: 480px; margin: 0 auto; }
+    .land-features { grid-template-columns: repeat(2, 1fr); margin-top: var(--space-6); }
+    .land-services-grid { grid-template-columns: repeat(2, 1fr); }
+    .land-news-grid { grid-template-columns: 1fr; }
+    .land-footer-grid { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 680px) {
+    .land-nav .l-links { display: none; }
+    .land-hero h1 { font-size: 32px; }
+    .land-features, .land-services-grid { grid-template-columns: 1fr; }
+    .land-footer-grid { grid-template-columns: 1fr; }
+    .land-badge { max-width: 150px; font-size: 11px; padding: 9px 12px; }
+  }
 </style>
 </head>
 <body>
 
-<div class="entry-screen" id="entry-screen">
+<div id="landing-page">
+  <div class="land-topbar">
+    <div class="l-info">
+      <span>📍 Centro Administrativo, Canaã dos Carajás — PA</span>
+      <span>📞 (94) 3356-1234</span>
+      <span>✉️ procuradoria@canaadoscarajas.pa.gov.br</span>
+    </div>
+    <div class="l-social">
+      <a href="#" aria-label="Facebook">f</a>
+      <a href="#" aria-label="Instagram">in</a>
+      <a href="#" aria-label="YouTube">▶</a>
+    </div>
+  </div>
+
+  <nav class="land-nav">
+    <div class="l-brand">
+      <img src="assets/logo-canaa.png" alt="Prefeitura de Canaã dos Carajás">
+      <div>
+        <div class="l-name">Procuradoria Digital</div>
+        <div class="l-tag">Prefeitura de Canaã dos Carajás</div>
+      </div>
+    </div>
+    <ul class="l-links">
+      <li><a href="#land-inicio">Início</a></li>
+      <li><a href="#land-sobre">Sobre</a></li>
+      <li><a href="#land-servicos">Serviços</a></li>
+      <li><a href="#land-noticias">Notícias</a></li>
+      <li><a href="#land-contato">Contato</a></li>
+    </ul>
+    <button type="button" class="land-btn land-btn-primary l-cta" id="land-btn-acessar-nav">Acessar o Sistema →</button>
+  </nav>
+
+  <section class="land-hero" id="land-inicio">
+    <div class="land-hero-grid">
+      <div>
+        <span class="land-pill">★ Bem-vindo à Procuradoria Digital</span>
+        <h1>Gestão Jurídica Mais Ágil para um <span class="hl">Município Mais Eficiente</span></h1>
+        <p class="l-sub">Plataforma institucional de gestão de documentos, solicitações e assinaturas digitais da Procuradoria Geral do Município de Canaã dos Carajás — mais transparência e agilidade para toda a gestão pública.</p>
+        <div class="l-ctas">
+          <button type="button" class="land-btn land-btn-primary" id="land-btn-acessar-hero">Acessar o Sistema →</button>
+          <a href="#land-servicos" class="land-btn land-btn-outline">▷ Conhecer os Serviços</a>
+        </div>
+        <div class="land-trust">
+          <div class="l-avatars">
+            <span>AB</span><span>CL</span><span>RT</span><span>LM</span>
+          </div>
+          <div class="l-trust-text"><b>+50 servidores</b>já usam a plataforma</div>
+        </div>
+      </div>
+      <div class="land-hero-media">
+        <img src="assets/centro-administrativo.webp" alt="Centro Administrativo de Canaã dos Carajás">
+        <div class="land-badge land-badge-1">
+          <div class="l-ic">🔐</div>
+          <div><div class="l-val">100%</div><div class="l-lab">Assinatura digital ICP-Brasil</div></div>
+        </div>
+        <div class="land-badge land-badge-2">
+          <div class="l-ic">📄</div>
+          <div><div class="l-val">20+</div><div class="l-lab">Processos gerenciados</div></div>
+        </div>
+        <div class="land-badge land-badge-3">
+          <div class="l-ic">⚡</div>
+          <div><div class="l-val">95%</div><div class="l-lab">Agilidade no trâmite</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="land-features">
+    <div class="land-feat-card">
+      <div class="l-ic">🛡️</div>
+      <div><h3>Segurança Jurídica</h3><p>Processos revisados com base na Lei nº 14.133/2021.</p></div>
+    </div>
+    <div class="land-feat-card">
+      <div class="l-ic">👥</div>
+      <div><h3>Equipe Especializada</h3><p>Procuradores e assessores dedicados a cada processo.</p></div>
+    </div>
+    <div class="land-feat-card">
+      <div class="l-ic">🔏</div>
+      <div><h3>Assinatura ICP-Brasil</h3><p>Certificação digital com validade jurídica plena.</p></div>
+    </div>
+    <div class="land-feat-card">
+      <div class="l-ic">📊</div>
+      <div><h3>Transparência e Agilidade</h3><p>Acompanhamento do trâmite em tempo real.</p></div>
+    </div>
+  </div>
+
+  <section class="land-section" id="land-sobre">
+    <div class="land-about-grid">
+      <img src="assets/centro-administrativo.webp" alt="Prédio da Procuradoria">
+      <div>
+        <p class="land-eyebrow">Sobre a Procuradoria Digital</p>
+        <h2 class="land-h2">Modernizando a Gestão Pública Através da <span class="hl">Tecnologia</span></h2>
+        <p class="l-body">A Procuradoria Digital é a plataforma institucional da Procuradoria Geral do Município de Canaã dos Carajás, criada para digitalizar o fluxo de solicitações, elaboração de documentos e assinaturas, com segurança jurídica, rastreabilidade e muito mais agilidade para gestores e servidores.</p>
+        <div class="land-stat-row">
+          <div class="land-stat"><div class="l-ic">📅</div><div><div class="l-val">10+</div><div class="l-lab">Anos de Atuação</div></div></div>
+          <div class="land-stat"><div class="l-ic">📄</div><div><div class="l-val">1.200+</div><div class="l-lab">Processos Digitalizados</div></div></div>
+          <div class="land-stat"><div class="l-ic">🏛️</div><div><div class="l-val">20+</div><div class="l-lab">Órgãos Atendidos</div></div></div>
+          <div class="land-stat"><div class="l-ic">✅</div><div><div class="l-val">98%</div><div class="l-lab">Satisfação Interna</div></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="land-section tight" id="land-servicos">
+    <div class="land-section-head">
+      <p class="land-eyebrow">Nossos Serviços</p>
+      <h2 class="land-h2">Explore a Plataforma</h2>
+    </div>
+    <div class="land-services-grid">
+      <div class="land-svc-card">
+        <div class="l-ic">📥</div>
+        <h3>Solicitações e Pedidos</h3>
+        <p>Abertura e atribuição de demandas de processos licitatórios para a equipe responsável.</p>
+        <span class="l-link">Saiba mais →</span>
+      </div>
+      <div class="land-svc-card">
+        <div class="l-ic">📝</div>
+        <h3>Criação de Documentos</h3>
+        <p>Elaboração padronizada de pareceres e processos, com modelos revisados juridicamente.</p>
+        <span class="l-link">Saiba mais →</span>
+      </div>
+      <div class="land-svc-card">
+        <div class="l-ic">🔏</div>
+        <h3>Assinatura Digital</h3>
+        <p>Assinatura com certificação ICP-Brasil, com posicionamento visual no próprio documento.</p>
+        <span class="l-link">Saiba mais →</span>
+      </div>
+      <div class="land-svc-card">
+        <div class="l-ic">📈</div>
+        <h3>CRM e Acompanhamento</h3>
+        <p>Histórico completo de aprovações e status de cada processo em tempo real.</p>
+        <span class="l-link">Saiba mais →</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="land-section tight" id="land-noticias">
+    <div class="land-news-grid">
+      <div>
+        <p class="land-eyebrow">Últimas Notícias</p>
+        <h2 class="land-h2" style="margin-bottom:var(--space-5)">Novidades da Procuradoria</h2>
+        <div class="land-news-card">
+          <div class="l-date"><span class="l-day">18</span><span class="l-mon">Dez</span></div>
+          <div><h4>Novo fluxo de assinatura digital entra em vigor</h4><p>Todos os processos passam a exigir assinatura com certificado ICP-Brasil a partir deste mês.</p></div>
+        </div>
+        <div class="land-news-card">
+          <div class="l-date"><span class="l-day">05</span><span class="l-mon">Dez</span></div>
+          <div><h4>Procuradoria amplia equipe de assessoria jurídica</h4><p>Novos servidores reforçam a análise de processos licitatórios do município.</p></div>
+        </div>
+        <div class="land-news-card">
+          <div class="l-date"><span class="l-day">22</span><span class="l-mon">Nov</span></div>
+          <div><h4>Plataforma reduz tempo médio de trâmite em 40%</h4><p>Resultado do primeiro trimestre após a digitalização completa do fluxo de documentos.</p></div>
+        </div>
+      </div>
+      <div class="land-newsletter">
+        <h4>Fale com a Procuradoria</h4>
+        <p>Dúvidas sobre processos ou sobre o acesso à plataforma? Entre em contato com a nossa equipe.</p>
+        <label class="field" style="margin-bottom:var(--space-3)">E-mail<input type="email" placeholder="seu@email.com"></label>
+        <button type="button" class="land-btn land-btn-primary" style="width:100%;justify-content:center">Enviar Contato</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="land-section tight">
+    <div class="land-cta-band">
+      <h2>Pronto para acessar o sistema?</h2>
+      <p>Entre com suas credenciais institucionais e acompanhe seus processos agora mesmo.</p>
+      <button type="button" class="land-btn land-btn-primary" id="land-btn-acessar-cta">Acessar o Sistema →</button>
+    </div>
+  </section>
+
+  <footer class="land-footer" id="land-contato">
+    <div class="land-footer-grid">
+      <div>
+        <div class="l-brand"><img src="assets/logo-canaa.png" alt="Logo"> Procuradoria Digital</div>
+        <p>Plataforma institucional de gestão de documentos, solicitações e assinaturas digitais da Prefeitura de Canaã dos Carajás.</p>
+      </div>
+      <div>
+        <h5>Links Rápidos</h5>
+        <ul><li><a href="#land-inicio">Início</a></li><li><a href="#land-sobre">Sobre</a></li><li><a href="#land-servicos">Serviços</a></li><li><a href="#land-noticias">Notícias</a></li></ul>
+      </div>
+      <div>
+        <h5>Serviços</h5>
+        <ul><li><a href="#land-servicos">Solicitações</a></li><li><a href="#land-servicos">Criação de Documentos</a></li><li><a href="#land-servicos">Assinatura Digital</a></li><li><a href="#land-servicos">CRM</a></li></ul>
+      </div>
+      <div>
+        <h5>Contato</h5>
+        <ul><li>Centro Administrativo, Canaã dos Carajás — PA</li><li>(94) 3356-1234</li><li>procuradoria@canaadoscarajas.pa.gov.br</li></ul>
+      </div>
+    </div>
+    <div class="land-footer-bottom">
+      <span>© 2026 Prefeitura de Canaã dos Carajás — Procuradoria Geral do Município. Todos os direitos reservados.</span>
+      <span>Ambiente de demonstração — dados fictícios.</span>
+    </div>
+  </footer>
+</div>
+
+<div class="entry-screen hidden" id="entry-screen">
   <div class="entry-card">
     <img src="assets/logo-canaa.png" alt="Prefeitura de Canaã dos Carajás" class="entry-logo">
     <p class="entry-eyebrow">Prefeitura Municipal de Canaã dos Carajás</p>
@@ -847,6 +1287,7 @@
   </div>
 </div>
 
+<div id="app-shell" style="display:none">
 <div class="demo-banner">Dados fictícios de demonstração — nenhum documento, processo ou pessoa real é usado aqui.</div>
 
 <div class="toast" id="toast"></div>
@@ -1168,6 +1609,8 @@
     <div class="cards-grid" id="dash-cards"></div>
   </div>
 </div>
+
+</div><!-- /#app-shell -->
 
 <script>
   // ===== Dados fictícios de demonstração (nenhuma pessoa, processo ou órgão real) =====
@@ -1532,14 +1975,23 @@
     btn.addEventListener('click', () => showScreen(btn.dataset.screen));
   });
 
+  function showLogin() {
+    document.getElementById('entry-screen').classList.remove('hidden');
+  }
   function enterApp() {
     document.getElementById('entry-screen').classList.add('hidden');
+    document.getElementById('landing-page').style.display = 'none';
+    document.getElementById('app-shell').style.display = 'block';
+    window.scrollTo(0, 0);
   }
   document.getElementById('entry-form').addEventListener('submit', (e) => {
     e.preventDefault();
     enterApp();
   });
   document.getElementById('entry-visitor').addEventListener('click', enterApp);
+  ['land-btn-acessar-nav', 'land-btn-acessar-hero', 'land-btn-acessar-cta'].forEach(id => {
+    document.getElementById(id).addEventListener('click', showLogin);
+  });
 
   // ===== Ações: Tela 1 — Solicitações =====
   document.getElementById('btn-nova-solicitacao').addEventListener('click', () => {
