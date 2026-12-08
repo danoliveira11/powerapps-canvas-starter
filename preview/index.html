@@ -156,11 +156,33 @@
   }
   .screen {
     display: none;
-    padding: var(--space-8) var(--space-6) var(--space-12);
-    max-width: 1040px;
+    padding: var(--space-8) var(--space-8) var(--space-12);
+    max-width: 1320px;
+    width: 100%;
     margin: 0 auto;
   }
   .screen.active { display: block; }
+  .page-head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: var(--space-5);
+    flex-wrap: wrap;
+    padding-bottom: var(--space-5);
+    margin-bottom: var(--space-6);
+    border-bottom: 1px solid var(--border);
+  }
+  .page-head .page-head-main { min-width: 0; }
+  .page-head h1.page-title,
+  .page-head .page-title { margin-bottom: 0; }
+  .page-head .page-head-actions { display: flex; gap: var(--space-3); flex-wrap: wrap; align-items: center; }
+  .layout-split {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 360px;
+    gap: var(--space-6);
+    align-items: start;
+  }
+  .sidebar-sticky { position: sticky; top: calc(64px + var(--space-6)); }
   .eyebrow {
     font-size: var(--text-xs);
     font-weight: 700;
@@ -278,7 +300,7 @@
     font-size: var(--text-sm);
     background: var(--gray-50);
   }
-  .two-col { display: grid; grid-template-columns: 1.4fr 1fr; gap: var(--space-5); align-items: start; }
+  .two-col { display: grid; grid-template-columns: minmax(0, 1fr) minmax(320px, 420px); gap: var(--space-6); align-items: start; }
   .doc-viewer {
     min-height: 320px;
     display: flex;
@@ -386,7 +408,7 @@
   .list-row .main { flex: 1; min-width: 0; }
   .list-row .main .t { font-weight: 600; }
   .list-row .main .s { color: var(--muted); font-size: var(--text-xs); margin-top: 2px; }
-  .list-scroll { max-height: 420px; overflow-y: auto; }
+  .list-scroll { max-height: 520px; overflow-y: auto; }
   .badge {
     display: inline-flex;
     align-items: center;
@@ -482,13 +504,18 @@
     body { background: #fff; }
     .pdf-page { box-shadow: none; width: auto; min-height: 0; }
   }
+  @media (max-width: 1100px) {
+    .two-col, .layout-split { grid-template-columns: 1fr; }
+    .sidebar-sticky { position: static; }
+  }
   @media (max-width: 960px) {
     .cards-grid { grid-template-columns: repeat(2, 1fr); }
+    .screen { padding: var(--space-6) var(--space-5) var(--space-10); }
   }
   @media (max-width: 760px) {
-    .two-col { grid-template-columns: 1fr; }
     .cards-grid { grid-template-columns: repeat(2, 1fr); }
     .screen { padding: var(--space-6) var(--space-4) var(--space-10); }
+    .page-head { align-items: flex-start; }
     .navbar { overflow-x: auto; -webkit-overflow-scrolling: touch; }
     .navbar::-webkit-scrollbar { display: none; }
     .btn { min-height: 44px; }
@@ -883,33 +910,50 @@
 
 <!-- TELA 1: SOLICITAÇÕES -->
 <div class="screen active" id="screen-solicitacoes">
-  <p class="eyebrow">Procuradoria Geral do Município</p>
-  <h1 class="page-title">Solicitações / Pedidos</h1>
-  <div class="row">
-    <button class="btn btn-primary" id="btn-nova-solicitacao">+ Nova Solicitação</button>
-    <select style="width:220px">
-      <option>Licitação</option>
-    </select>
-  </div>
-  <div class="card" style="max-width:500px">
-    <h2>Atribuir Demanda</h2>
-    <label class="field">Responsável
-      <select id="sel-responsavel-solic"></select>
-    </label>
-    <div class="btn-row">
-      <button class="btn btn-primary" id="btn-enviar-solicitacao">Enviar Solicitação</button>
+  <div class="page-head">
+    <div class="page-head-main">
+      <p class="eyebrow">Procuradoria Geral do Município</p>
+      <h1 class="page-title">Solicitações / Pedidos</h1>
+    </div>
+    <div class="page-head-actions">
+      <select style="width:200px">
+        <option>Licitação</option>
+      </select>
+      <button class="btn btn-primary" id="btn-nova-solicitacao">+ Nova Solicitação</button>
     </div>
   </div>
-  <h2 style="font-size:16px;margin-bottom:10px">Documentos Atribuídos <span class="note" style="display:inline">(20 exemplos)</span></h2>
-  <div class="list list-scroll" id="list-solicitacoes"></div>
+  <div class="layout-split">
+    <div>
+      <h2 style="font-size:16px;margin-bottom:10px">Documentos Atribuídos <span class="note" style="display:inline">(20 exemplos)</span></h2>
+      <div class="list list-scroll" id="list-solicitacoes"></div>
+    </div>
+    <div class="card sidebar-sticky">
+      <h2>Atribuir Demanda</h2>
+      <label class="field">Responsável
+        <select id="sel-responsavel-solic"></select>
+      </label>
+      <div class="btn-row">
+        <button class="btn btn-primary" style="width:100%" id="btn-enviar-solicitacao">Enviar Solicitação</button>
+      </div>
+    </div>
+  </div>
 </div>
 
 <!-- TELA 2: CRIAÇÃO DE DOCUMENTO -->
 <div class="screen" id="screen-criacao">
-  <div class="row" style="justify-content:space-between;align-items:center">
-    <button class="back-link" onclick="goTo('solicitacoes')">‹ Voltar</button>
-    <button class="btn btn-outline" onclick="goTo('pdf')">Visualizar / Exportar PDF</button>
+  <div class="page-head">
+    <div class="page-head-main">
+      <button class="back-link" onclick="goTo('solicitacoes')">‹ Voltar</button>
+      <p class="eyebrow" style="margin-top:6px">Elaboração de Processo</p>
+      <h1 class="page-title">Criação de Documento</h1>
+    </div>
+    <div class="page-head-actions">
+      <button class="btn btn-outline" onclick="goTo('pdf')">Visualizar / Exportar PDF</button>
+    </div>
   </div>
+
+  <div class="layout-split">
+  <div>
 
   <div class="letterhead">
     <p class="org">PREFEITURA MUNICIPAL DE CANAÃ DOS CARAJÁS</p>
@@ -972,23 +1016,25 @@
     </label>
   </div>
 
-  <div class="card">
-    <h2>Responsáveis e Cópia</h2>
-    <div class="row">
-      <label class="field">Responsável pela assinatura (Procurador)
+  </div>
+  <div class="sidebar-sticky">
+    <div class="card">
+      <h2>Responsáveis e Cópia</h2>
+      <label class="field" style="margin-bottom:var(--space-4)">Responsável pela assinatura (Procurador)
         <select id="sel-responsavel-criacao"></select>
       </label>
       <label class="field">Pessoas em cópia
-        <select id="sel-copia-criacao" multiple size="3"></select>
+        <select id="sel-copia-criacao" multiple size="4"></select>
       </label>
     </div>
+
+    <p class="footer-note">Canaã dos Carajás, 03 de dezembro de 2026.</p>
+
+    <div class="btn-row" style="flex-direction:column">
+      <button class="btn btn-primary" style="width:100%" id="btn-enviar-assinatura">Enviar para Assinatura</button>
+      <button class="btn btn-outline" style="width:100%" id="btn-salvar-rascunho">Salvar Rascunho</button>
+    </div>
   </div>
-
-  <p class="footer-note">Canaã dos Carajás, 03 de dezembro de 2026.</p>
-
-  <div class="btn-row">
-    <button class="btn btn-outline" id="btn-salvar-rascunho">Salvar Rascunho</button>
-    <button class="btn btn-primary" id="btn-enviar-assinatura">Enviar para Assinatura</button>
   </div>
 </div>
 
@@ -1036,37 +1082,45 @@
 
 <!-- TELA 3: ASSINAR DOCUMENTOS -->
 <div class="screen" id="screen-assinar">
-  <p class="eyebrow">Gestão de Assinaturas Digitais</p>
-  <h1 class="page-title">Assinar Documentos</h1>
+  <div class="page-head">
+    <div class="page-head-main">
+      <p class="eyebrow">Gestão de Assinaturas Digitais</p>
+      <h1 class="page-title">Assinar Documentos</h1>
+    </div>
+  </div>
   <div class="two-col">
     <div>
       <h2 style="font-size:16px;margin-bottom:10px">Pendentes de Assinatura</h2>
-      <div class="list list-scroll" id="list-assinar" style="max-height:360px"></div>
+      <div class="list list-scroll" id="list-assinar" style="max-height:360px;margin-bottom:var(--space-5)"></div>
+      <label class="field" style="margin-bottom:var(--space-3)">Observação (usada em caso de rejeição)
+        <textarea id="assinar-obs" placeholder="Descreva o motivo da rejeição, se houver"></textarea>
+      </label>
+      <div class="btn-row">
+        <button class="btn btn-outline" id="btn-posicionar-assinatura">Posicionar Assinatura</button>
+        <button class="btn btn-green" id="btn-assinar">Assinar</button>
+        <button class="btn btn-red" id="btn-rejeitar">Rejeitar com Observação</button>
+      </div>
+      <p class="note">"Posicionar Assinatura": abre a visualização do documento (com todas as páginas) para clicar ou arrastar a assinatura até o local desejado.</p>
     </div>
-    <div class="card doc-viewer" id="doc-viewer-box" style="flex-direction:column;align-items:stretch;text-align:left;gap:8px">
+    <div class="card doc-viewer sidebar-sticky" id="doc-viewer-box" style="flex-direction:column;align-items:stretch;text-align:left;gap:8px">
     </div>
   </div>
-  <label class="field" style="margin-bottom:var(--space-3)">Observação (usada em caso de rejeição)
-    <textarea id="assinar-obs" placeholder="Descreva o motivo da rejeição, se houver"></textarea>
-  </label>
-  <div class="btn-row">
-    <button class="btn btn-outline" id="btn-posicionar-assinatura">Posicionar Assinatura</button>
-    <button class="btn btn-green" id="btn-assinar">Assinar</button>
-    <button class="btn btn-red" id="btn-rejeitar">Rejeitar com Observação</button>
-  </div>
-  <p class="note">"Posicionar Assinatura": abre a visualização do documento (com todas as páginas) para clicar ou arrastar a assinatura até o local desejado.</p>
 </div>
 
 <!-- TELA 4: CRM -->
 <div class="screen" id="screen-crm">
-  <p class="eyebrow">Relacionamento e Acompanhamento</p>
-  <h1 class="page-title">CRM — Meus Documentos</h1>
+  <div class="page-head">
+    <div class="page-head-main">
+      <p class="eyebrow">Relacionamento e Acompanhamento</p>
+      <h1 class="page-title">CRM — Meus Documentos</h1>
+    </div>
+  </div>
   <p class="note">Visível apenas para usuários atribuídos ou em cópia em cada documento (regra a aplicar quando a fonte de dados for conectada).</p>
   <div class="two-col">
     <div>
       <div class="list list-scroll" id="list-crm" style="max-height:400px"></div>
     </div>
-    <div class="card">
+    <div class="card sidebar-sticky">
       <h2 style="font-size:14px">Histórico de Aprovações — <span id="crm-doc-titulo" style="font-weight:400">selecione um documento</span></h2>
       <ul class="timeline" id="crm-timeline" style="margin-bottom:14px"></ul>
       <label class="field">Observação
@@ -1081,13 +1135,21 @@
 
 <!-- TELA 5: CONTROLE GERAL -->
 <div class="screen" id="screen-controle">
-  <p class="eyebrow">Administração do Sistema</p>
-  <h1 class="page-title">Controle Geral do App</h1>
-  <div class="card">
-    <h2>Gestão de Usuários e Permissões <span class="note" style="display:inline">(20 exemplos)</span></h2>
-    <div class="row">
-      <div class="list list-scroll" id="list-usuarios" style="flex:2;min-width:260px;max-height:300px"></div>
-      <label class="field" style="flex:1;min-width:200px">Nível de acesso
+  <div class="page-head">
+    <div class="page-head-main">
+      <p class="eyebrow">Administração do Sistema</p>
+      <h1 class="page-title">Controle Geral do App</h1>
+    </div>
+  </div>
+  <div class="layout-split">
+    <div class="card">
+      <h2>Gestão de Usuários e Permissões <span class="note" style="display:inline">(20 exemplos)</span></h2>
+      <div class="list list-scroll" id="list-usuarios" style="max-height:420px"></div>
+    </div>
+    <div class="card sidebar-sticky">
+      <h2>Alterar Nível de Acesso</h2>
+      <p class="note">Selecione um usuário na lista ao lado para ajustar sua permissão no sistema.</p>
+      <label class="field">Nível de acesso
         <select>
           <option>Administrador</option>
           <option>Gestor</option>
@@ -1096,6 +1158,9 @@
           <option>Leitura</option>
         </select>
       </label>
+      <div class="btn-row">
+        <button class="btn btn-primary" style="width:100%">Salvar Alteração</button>
+      </div>
     </div>
   </div>
   <div class="card">
