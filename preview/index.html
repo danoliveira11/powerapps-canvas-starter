@@ -93,6 +93,50 @@
     line-height: 1.5;
     -webkit-font-smoothing: antialiased;
   }
+  /* ===== Tabela de documentos (Solicitações) ===== */
+  .dt { background: var(--gray-0); border: 1px solid var(--border); border-radius: var(--radius-md); }
+  .dt-tabs { display: flex; gap: var(--space-5); padding: 0 var(--space-5); border-bottom: 1px solid var(--border); overflow-x: auto; }
+  .dt-tab { background: none; border: none; font-family: inherit; font-size: var(--text-sm); font-weight: 500; color: var(--gray-500);
+    padding: 14px 0 12px; border-bottom: 2px solid transparent; margin-bottom: -1px; cursor: pointer; white-space: nowrap; display: inline-flex; gap: 6px; align-items: center; }
+  .dt-tab:hover { color: var(--gray-900); }
+  .dt-tab.active { color: var(--gray-900); border-bottom-color: var(--gray-900); font-weight: 600; }
+  .dt-tab .n { font-size: 12px; color: var(--gray-400); font-variant-numeric: tabular-nums; font-weight: 500; }
+  .dt-tab.active .n { color: var(--gray-600); }
+  .dt-toolbar { display: flex; justify-content: space-between; align-items: center; gap: var(--space-4); padding: var(--space-3) var(--space-5); border-bottom: 1px solid var(--border); flex-wrap: wrap; }
+  .dt-toolbar .lt-search { max-width: 360px; }
+  .dt-toolbar .lt-search input { min-height: 36px; padding-top: 7px; padding-bottom: 7px; }
+  .dt-assign { display: flex; align-items: center; gap: var(--space-2); }
+  .dt-assign label { font-size: var(--text-xs); color: var(--gray-500); white-space: nowrap; }
+  .dt-assign select { width: 210px; min-height: 36px; padding-top: 6px; padding-bottom: 6px; }
+  .dt-assign .btn { min-height: 36px; padding: 6px 14px; }
+  .dt-scroll { max-height: 560px; overflow: auto; }
+  .dt-table { width: 100%; table-layout: fixed; border-collapse: collapse; font-size: var(--text-sm); }
+  .dt-table th { position: sticky; top: 0; background: var(--gray-50); text-align: left; font-size: 12px; font-weight: 500; color: var(--gray-500);
+    padding: 9px var(--space-5); border-bottom: 1px solid var(--border); white-space: nowrap; z-index: 1; }
+  .dt-table td { padding: 11px var(--space-5); border-bottom: 1px solid var(--gray-100); vertical-align: middle; }
+  .dt-table tbody tr:last-child td { border-bottom: none; }
+  .dt-table tbody tr:hover td { background: var(--gray-50); }
+  .dt-table .num { text-align: right; font-variant-numeric: tabular-nums; color: var(--gray-600); white-space: nowrap; }
+  .dt-proc { overflow: hidden; }
+  .dt-person { overflow: hidden; text-overflow: ellipsis; }
+  .dt-tabs { scrollbar-width: none; }
+  .dt-tabs::-webkit-scrollbar { display: none; }
+  .dt-scroll { overflow-x: hidden; }
+  .dt-proc .id { font-size: 12px; color: var(--gray-500); font-variant-numeric: tabular-nums; }
+  .dt-proc .obj { font-weight: 500; color: var(--gray-900); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .dt-sec { color: var(--gray-600); white-space: nowrap; }
+  .dt-sec small { display: block; color: var(--gray-400); font-size: 12px; }
+  .dt-person { display: flex; align-items: center; gap: 8px; white-space: nowrap; color: var(--gray-700); }
+  .dt-person .av { width: 24px; height: 24px; border-radius: 50%; background: var(--gray-100); border: 1px solid var(--border); color: var(--gray-600);
+    font-size: 10px; font-weight: 700; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .dt-status { display: inline-flex; align-items: center; gap: 7px; white-space: nowrap; color: var(--gray-700); }
+  .dt-status::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: var(--gray-400); }
+  .dt-status.s-pendente::before { background: #d97706; }
+  .dt-status.s-assinado::before { background: #16a34a; }
+  .dt-status.s-elaboracao::before { background: #2563eb; }
+  .dt-status.s-devolvido::before { background: #dc2626; }
+  .dt-foot { padding: 10px var(--space-5); border-top: 1px solid var(--border); font-size: 12px; color: var(--gray-500); }
+  .dt-empty { padding: 40px; text-align: center; color: var(--gray-500); }
   /* ===== Layout interno do app: sidebar + topbar ===== */
   .app-layout { display: flex; min-height: 100vh; align-items: stretch; }
   .app-sidebar {
@@ -294,12 +338,8 @@
     transition: background .15s ease, border-color .15s ease, transform .05s ease;
   }
   .btn:active { transform: translateY(1px); }
-  .btn-primary {
-    background: linear-gradient(135deg, var(--navy) 0%, var(--navy-600) 100%);
-    color: #fff;
-    box-shadow: 0 2px 8px rgba(6,57,28,.18);
-  }
-  .btn-primary:hover { background: linear-gradient(135deg, var(--navy-600) 0%, var(--navy-700) 100%); box-shadow: 0 4px 12px rgba(6,57,28,.25); }
+  .btn-primary { background: var(--navy); color: #fff; }
+  .btn-primary:hover { background: var(--navy-700); }
   .btn-outline { background: var(--gray-0); color: var(--navy-700); border-color: var(--border); }
   .btn-outline:hover { background: var(--navy-tint); border-color: var(--navy); }
   .btn-green { background: var(--success); color: #fff; }
@@ -1448,28 +1488,25 @@
       <button class="btn btn-primary" id="btn-nova-solicitacao">+ Nova Solicitação</button>
     </div>
   </div>
-  <div class="layout-split">
-    <div>
-      <h2 style="font-size:16px;margin-bottom:10px">Documentos Atribuídos <span class="note" style="display:inline">(20 exemplos)</span></h2>
-      <div class="list-toolbar">
-        <div class="lt-search"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></span><input type="text" id="solic-search" placeholder="Buscar por processo, objeto, secretaria ou responsável..."></div>
-      </div>
-      <div class="lt-pills" id="solic-status-pills"></div>
-      <div class="list">
-        <div class="list-head"><span></span><span>Processo</span><span class="lh-lead">Prazo</span><span class="lh-status">Status</span><span></span></div>
-        <div class="list-scroll" id="list-solicitacoes"></div>
-      </div>
-    </div>
-    <div class="card sidebar-sticky">
-      <h2>Atribuir Demanda</h2>
-      <label class="field">Responsável
+  <section class="dt">
+    <div class="dt-tabs" id="solic-status-pills" role="tablist"></div>
+    <div class="dt-toolbar">
+      <div class="lt-search"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></span><input type="text" id="solic-search" placeholder="Buscar por processo, objeto, secretaria ou responsável"></div>
+      <div class="dt-assign">
+        <label for="sel-responsavel-solic">Atribuir nova demanda a</label>
         <select id="sel-responsavel-solic"></select>
-      </label>
-      <div class="btn-row">
-        <button class="btn btn-primary" style="width:100%" id="btn-enviar-solicitacao">Enviar Solicitação</button>
+        <button class="btn btn-outline" id="btn-enviar-solicitacao">Atribuir</button>
       </div>
     </div>
-  </div>
+    <div class="dt-scroll">
+      <table class="dt-table">
+        <colgroup><col><col style="width:140px"><col style="width:210px"><col style="width:76px"><col style="width:190px"></colgroup>
+        <thead><tr><th>Processo</th><th>Secretaria</th><th>Responsável</th><th class="num">Prazo</th><th>Status</th></tr></thead>
+        <tbody id="list-solicitacoes"></tbody>
+      </table>
+    </div>
+    <div class="dt-foot" id="solic-foot"></div>
+  </section>
 </div>
 
 <!-- TELA 2: CRIAÇÃO DE DOCUMENTO -->
@@ -1863,6 +1900,29 @@
     });
   }
 
+  const STATUS_DOT = { "Pendente de Assinatura": "s-pendente", "Assinado": "s-assinado", "Em Elaboração": "s-elaboracao", "Devolvido para Ajuste": "s-devolvido" };
+  function renderSolicTable(docs) {
+    const el = document.getElementById('list-solicitacoes');
+    document.getElementById('solic-foot').textContent = `${docs.length} de ${DOCS.length} processos`;
+    if (!docs.length) { el.innerHTML = `<tr><td colspan="5" class="dt-empty">Nenhum processo encontrado com os filtros atuais.</td></tr>`; return; }
+    el.innerHTML = docs.map(d => `
+      <tr>
+        <td class="dt-proc"><div class="id">${d.num}</div><div class="obj" title="${d.objeto}">${d.objeto}</div></td>
+        <td class="dt-sec">${d.secretaria.replace(/^Secretaria (Municipal )?de /, '')}<small>${d.modalidade}</small></td>
+        <td><div class="dt-person"><span class="av">${avatarFor(d.responsavel).initials}</span>${d.responsavel}</div></td>
+        <td class="num">${d.lead}</td>
+        <td><span class="dt-status ${STATUS_DOT[d.status] || ''}">${d.status}</span></td>
+      </tr>`).join('');
+  }
+  function renderStatusTabs(containerId, docs, active, onSelect) {
+    const el = document.getElementById(containerId);
+    el.innerHTML = DOC_STATUSES.map(s => {
+      const count = s === 'Todos' ? docs.length : docs.filter(d => d.status === s).length;
+      return `<button type="button" role="tab" class="dt-tab${s === active ? ' active' : ''}" data-status="${s}">${s} <span class="n">${count}</span></button>`;
+    }).join('');
+    el.querySelectorAll('.dt-tab').forEach(b => b.addEventListener('click', () => onSelect(b.dataset.status)));
+  }
+
   // ===== Gera o conteúdo jurídico completo de um processo, se ainda não existir =====
   const FUNDAMENTACAO_POR_MODALIDADE = {
     "Pregão Eletrônico": "Lei nº 14.133/2021, art. 28, inciso I (Pregão).",
@@ -1979,8 +2039,8 @@
   // ===== Renderização central: atualiza TODAS as telas a partir de DOCS =====
   function refreshAll() {
     const solicList = filterDocs(DOCS, solicFilter);
-    renderDocsList('list-solicitacoes', solicList);
-    renderStatusPills('solic-status-pills', DOCS, solicFilter.status, (s) => { solicFilter.status = s; refreshAll(); });
+    renderSolicTable(solicList);
+    renderStatusTabs('solic-status-pills', DOCS, solicFilter.status, (s) => { solicFilter.status = s; refreshAll(); });
 
     const pendentesAll = DOCS.filter(d => d.status === "Pendente de Assinatura");
     const pendentes = filterDocs(pendentesAll, assinarFilter);
