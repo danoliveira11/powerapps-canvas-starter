@@ -407,11 +407,27 @@
     text-align: center;
   }
   .list { border: 1px solid var(--border); border-radius: var(--radius-md); overflow: hidden; background: var(--gray-0); box-shadow: var(--shadow-sm); }
-  .list-row {
-    display: flex;
-    align-items: center;
+  .list-head {
+    display: grid;
+    grid-template-columns: 34px minmax(70px, 1fr) 52px minmax(120px, 160px) 14px;
     gap: var(--space-3);
-    padding: 13px var(--space-4);
+    align-items: center;
+    padding: 9px var(--space-4);
+    border-bottom: 1px solid var(--border);
+    background: var(--gray-50);
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--gray-500);
+  }
+  .list-head .lh-lead, .list-head .lh-status { text-align: right; }
+  .list-row {
+    display: grid;
+    grid-template-columns: 34px minmax(70px, 1fr) 52px minmax(120px, 160px) 14px;
+    gap: var(--space-3);
+    align-items: center;
+    padding: 12px var(--space-4);
     border-bottom: 1px solid var(--border);
     font-size: var(--text-sm);
     cursor: default;
@@ -423,15 +439,20 @@
   .list-row.clickable { cursor: pointer; }
   .list-row.clickable:hover { box-shadow: inset 0 0 0 1px var(--navy-tint-strong); z-index: 1; }
   .list-row.selected { background: var(--navy-tint); box-shadow: inset 3px 0 0 var(--navy); }
+  .list-row.list-row--users { grid-template-columns: 34px minmax(0, 1fr) auto; }
   .list-row .avatar {
-    width: 34px; height: 34px; border-radius: 50%;
+    width: 32px; height: 32px; border-radius: 50%;
     flex-shrink: 0; display: flex; align-items: center; justify-content: center;
-    color: #fff; font-size: 12px; font-weight: 700; letter-spacing: -0.02em;
+    background: var(--gray-100); border: 1px solid var(--border);
+    color: var(--gray-600); font-size: 11.5px; font-weight: 700; letter-spacing: -0.02em;
   }
-  .list-row .main { flex: 1; min-width: 0; }
+  .list-row .main { min-width: 0; }
   .list-row .main .t { font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .list-row .main .s { color: var(--muted); font-size: var(--text-xs); margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .list-row .row-chevron { color: var(--gray-300); font-size: 17px; flex-shrink: 0; transition: transform .15s ease, color .15s ease; }
+  .list-row .lead { text-align: right; font-variant-numeric: tabular-nums; }
+  .list-row .col-status { display: flex; justify-content: flex-end; min-width: 0; }
+  .list-row .col-status .badge { max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
+  .list-row .row-chevron { color: var(--gray-300); font-size: 17px; flex-shrink: 0; text-align: center; transition: transform .15s ease, color .15s ease; }
   .list-row.clickable:hover .row-chevron { color: var(--navy); transform: translateX(2px); }
   .list-scroll { max-height: 520px; overflow-y: auto; }
   .list-toolbar { display: flex; flex-wrap: wrap; gap: var(--space-3); align-items: center; margin-bottom: var(--space-3); }
@@ -1434,7 +1455,10 @@
         <div class="lt-search"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></span><input type="text" id="solic-search" placeholder="Buscar por processo, objeto, secretaria ou responsável..."></div>
       </div>
       <div class="lt-pills" id="solic-status-pills"></div>
-      <div class="list list-scroll" id="list-solicitacoes"></div>
+      <div class="list">
+        <div class="list-head"><span></span><span>Processo</span><span class="lh-lead">Prazo</span><span class="lh-status">Status</span><span></span></div>
+        <div class="list-scroll" id="list-solicitacoes"></div>
+      </div>
     </div>
     <div class="card sidebar-sticky">
       <h2>Atribuir Demanda</h2>
@@ -1603,7 +1627,10 @@
       <div class="list-toolbar">
         <div class="lt-search"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></span><input type="text" id="assinar-search" placeholder="Buscar por processo, objeto ou responsável..."></div>
       </div>
-      <div class="list list-scroll" id="list-assinar" style="max-height:360px;margin-bottom:var(--space-5)"></div>
+      <div class="list" style="margin-bottom:var(--space-5)">
+        <div class="list-head"><span></span><span>Processo</span><span class="lh-lead">Prazo</span><span class="lh-status">Status</span><span></span></div>
+        <div class="list-scroll" id="list-assinar" style="max-height:320px"></div>
+      </div>
       <label class="field" style="margin-bottom:var(--space-3)">Observação (usada em caso de rejeição)
         <textarea id="assinar-obs" placeholder="Descreva o motivo da rejeição, se houver"></textarea>
       </label>
@@ -1634,7 +1661,10 @@
         <div class="lt-search"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></span><input type="text" id="crm-search" placeholder="Buscar por processo, objeto ou responsável..."></div>
       </div>
       <div class="lt-pills" id="crm-status-pills"></div>
-      <div class="list list-scroll" id="list-crm" style="max-height:400px"></div>
+      <div class="list">
+        <div class="list-head"><span></span><span>Processo</span><span class="lh-lead">Prazo</span><span class="lh-status">Status</span><span></span></div>
+        <div class="list-scroll" id="list-crm" style="max-height:400px"></div>
+      </div>
     </div>
     <div class="card sidebar-sticky">
       <h2 style="font-size:14px">Histórico de Aprovações — <span id="crm-doc-titulo" style="font-weight:400">selecione um documento</span></h2>
@@ -1750,12 +1780,10 @@
   }
 
   // ===== Avatar (iniciais + cor determinística) para responsáveis/usuários =====
-  const AVATAR_COLORS = ['#0a5c2e', '#0156b1', '#b9790a', '#4e2006', '#7c3aed', '#be123c', '#0e7490', '#52525b'];
   function avatarFor(name) {
     const parts = String(name || '').trim().split(/\s+/).filter(Boolean);
     const initials = ((parts[0] || '')[0] || '?') + ((parts[parts.length - 1] || '')[0] || '');
-    const color = AVATAR_COLORS[hashSeed(name) % AVATAR_COLORS.length];
-    return { initials: initials.toUpperCase(), color };
+    return { initials: initials.toUpperCase() };
   }
 
   function renderUsersList(docs) {
@@ -1763,8 +1791,8 @@
     el.innerHTML = USERS.map(u => {
       const av = avatarFor(u.nome);
       return `
-      <div class="list-row">
-        <div class="avatar" style="background:${av.color}">${av.initials}</div>
+      <div class="list-row list-row--users">
+        <div class="avatar">${av.initials}</div>
         <div class="main"><div class="t">${u.nome}</div><div class="s">${u.cargo}</div></div>
         <span class="badge badge-elaboracao">${u.nivel}</span>
       </div>`;
@@ -1792,14 +1820,14 @@
       const av = avatarFor(d.responsavel);
       return `
       <div class="list-row${onClick ? ' clickable' : ''}" data-idx="${i}">
-        <div class="avatar" style="background:${av.color}">${av.initials}</div>
+        <div class="avatar">${av.initials}</div>
         <div class="main">
           <div class="t" title="${d.num} — ${d.objeto}">${d.num} — ${d.objeto}</div>
           <div class="s" title="${d.secretaria} · ${d.modalidade} · Resp.: ${d.responsavel}">${d.secretaria} · ${d.modalidade} · Resp.: ${d.responsavel}</div>
         </div>
         <span class="lead">${d.lead}</span>
-        ${badge(d.status)}
-        ${onClick ? '<span class="row-chevron">›</span>' : ''}
+        <span class="col-status">${badge(d.status)}</span>
+        ${onClick ? '<span class="row-chevron">›</span>' : '<span></span>'}
       </div>`;
     }).join('');
     if (onClick) {
