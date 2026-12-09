@@ -185,6 +185,23 @@
   @media (max-width: 1100px) { .work-split { grid-template-columns: 1fr; } .kpis { grid-template-columns: repeat(2, 1fr); } .kpi:nth-child(3) { border-left: none; } }
   /* ===== Assinatura: carimbo, cadastro e assinatura de PDF enviado ===== */
   [hidden] { display: none !important; }
+  .cloud-warn { background: var(--warning-bg); color: var(--warning); border-radius: var(--radius-sm); padding: 10px 12px; font-size: 13px; margin-bottom: var(--space-4); line-height: 1.5; }
+  .link-btn { background: none; border: none; padding: 0; font: inherit; color: inherit; font-weight: 600; text-decoration: underline; cursor: pointer; }
+  .cloud-wait { display: flex; gap: 12px; align-items: flex-start; border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 12px; margin-bottom: var(--space-4); }
+  .cw-spin { width: 18px; height: 18px; border-radius: 50%; border: 2px solid var(--gray-200); border-top-color: var(--navy); animation: cwspin .8s linear infinite; flex-shrink: 0; margin-top: 2px; }
+  @keyframes cwspin { to { transform: rotate(360deg); } }
+  @media (prefers-reduced-motion: reduce) { .cw-spin { animation-duration: 3s; } }
+  .cw-title { font-size: 13.5px; font-weight: 600; color: var(--gray-900); }
+  .cw-sub { font-size: 12.5px; color: var(--gray-600); margin-top: 2px; line-height: 1.5; }
+  .demo-flag { font-size: 11.5px; color: var(--gray-500); margin: var(--space-3) 0 0; line-height: 1.5; }
+  .cloud-box { border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 14px; display: flex; flex-direction: column; gap: 12px; }
+  .cloud-box h3 { margin: 0; font-size: 13.5px; font-weight: 600; }
+  .cloud-box .cb-row { display: flex; gap: 12px; align-items: flex-end; flex-wrap: wrap; }
+  .cloud-box .cb-row label.field { flex: 1; min-width: 200px; margin: 0; }
+  .cloud-status { display: inline-flex; align-items: center; gap: 7px; font-size: 13px; color: var(--gray-700); }
+  .cloud-status::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: var(--gray-400); }
+  .cloud-status.on::before { background: #16a34a; }
+  .cb-help { font-size: 12px; color: var(--gray-500); margin: 0; line-height: 1.5; }
   .side-section { margin: var(--space-5) var(--space-3) var(--space-2); font-size: 11px; color: rgba(255,255,255,.4); }
   .tb-user { cursor: pointer; }
   .stamp-img { display: block; width: 100%; height: auto; border: 1px solid var(--border); border-radius: 4px; background: #fff; }
@@ -1417,15 +1434,29 @@
       </div>
     </div>
 
-    <label class="sign-declare">
+    <div class="cloud-warn" id="sign-cloud-warn" hidden>
+      Certificado em nuvem não vinculado. Vincule seu certificado em <button type="button" class="link-btn" id="sign-go-perfil">Minha assinatura</button> para poder assinar.
+    </div>
+
+    <div class="cloud-wait" id="sign-cloud-wait" hidden>
+      <span class="cw-spin" aria-hidden="true"></span>
+      <div>
+        <div class="cw-title">Aguardando autorização no app <span id="cw-prov"></span></div>
+        <div class="cw-sub">Abra o aplicativo no celular e aprove o pedido de assinatura. O pedido expira em <b id="cw-timer">2:00</b>.</div>
+      </div>
+    </div>
+
+    <label class="sign-declare" id="sign-declare-row">
       <input type="checkbox" id="sign-declare-check">
       Declaro, sob minha responsabilidade, que esta assinatura digital, certificada pela ICP-Brasil, é de minha autoria e confirma minha aprovação deste documento.
     </label>
 
     <div class="modal-actions">
       <button type="button" class="btn btn-outline" id="sign-cancel">Cancelar</button>
-      <button type="button" class="btn btn-primary" id="sign-confirm" disabled>Confirmar Assinatura</button>
+      <button type="button" class="btn btn-primary" id="sign-confirm" disabled>Enviar para o app</button>
+      <button type="button" class="btn btn-primary" id="sign-simulate" hidden>Simular autorização</button>
     </div>
+    <p class="demo-flag">Demonstração: nenhum pedido é enviado ao provedor e o PDF recebe só o carimbo visual, sem a assinatura criptográfica ICP-Brasil.</p>
   </div>
 </div>
 
@@ -1906,7 +1937,21 @@
           </select>
         </label>
         <label class="field">Validade do certificado<input type="date" id="pf-validade"></label>
-        <label class="field">Tipo<select id="pf-tipo"><option>e-CPF A1</option><option>e-CPF A3</option></select></label>
+        <label class="field">Tipo<select id="pf-tipo"><option>e-CPF em nuvem</option><option>e-CPF A1</option><option>e-CPF A3</option></select></label>
+        <div class="cloud-box span-2" id="pf-cloud">
+          <h3>Certificado em nuvem</h3>
+          <div class="cb-row">
+            <label class="field">Provedor
+              <select id="pf-provedor">
+                <option>BirdID (Soluti)</option><option>VIDaaS (Valid)</option><option>NeoID (Serpro)</option>
+                <option>SafeID (Safeweb)</option><option>RemoteID (Certisign)</option>
+              </select>
+            </label>
+            <button type="button" class="btn btn-outline" id="pf-vincular">Vincular certificado</button>
+          </div>
+          <span class="cloud-status" id="pf-cloud-status">Não vinculado</span>
+          <p class="cb-help">Ao vincular, você autoriza o sistema a enviar pedidos de assinatura ao app do provedor. Cada assinatura ainda precisa ser aprovada por você no celular.</p>
+        </div>
         <p class="field-error span-2" id="pf-error" hidden></p>
       </div>
       <div class="panel-foot">
@@ -2561,14 +2606,30 @@
   }
 
   let signConfirmAction = null;
+  let signUser = null;
+  let cloudTimer = null;
+  const isCloud = u => (u.tipo || '').includes('nuvem');
+  function setSignState(state) {
+    const linked = !isCloud(signUser) || !!signUser.nuvemVinculadoEm;
+    document.getElementById('sign-cloud-warn').hidden = linked;
+    document.getElementById('sign-cloud-wait').hidden = state !== 'wait';
+    document.getElementById('sign-declare-row').hidden = state === 'wait' || !linked;
+    document.getElementById('sign-confirm').hidden = state === 'wait';
+    document.getElementById('sign-simulate').hidden = state !== 'wait';
+    document.getElementById('sign-confirm').textContent = isCloud(signUser) ? 'Enviar para o app' : 'Confirmar assinatura';
+    document.getElementById('sign-confirm').disabled = !linked || !document.getElementById('sign-declare-check').checked;
+  }
+  function stopCloudTimer() { clearInterval(cloudTimer); cloudTimer = null; }
   function openSignDialog({ title, sub, user, onConfirm }) {
     signConfirmAction = onConfirm;
+    signUser = user;
+    stopCloudTimer();
     document.getElementById('sign-modal-title').textContent = title;
     document.getElementById('sign-modal-sub').textContent = sub;
     document.getElementById('icp-nome-text').textContent = user.nome;
-    document.getElementById('icp-meta-text').textContent = `CPF ${user.cpf} · Certificado nº ${user.certSerial}`;
+    document.getElementById('icp-meta-text').textContent = `CPF ${user.cpf} · Nº de série ${user.certSerial}` + (isCloud(user) ? ` · em nuvem, ${user.provedor}` : ` · ${user.tipo || ''}`);
     document.getElementById('sign-declare-check').checked = false;
-    document.getElementById('sign-confirm').disabled = true;
+    setSignState('ready');
     document.getElementById('sign-modal-overlay').classList.add('show');
   }
   function openSignModal(doc) {
@@ -2584,20 +2645,33 @@
     document.getElementById('sign-modal-overlay').classList.remove('show');
     signTarget = null;
     signConfirmAction = null;
+    stopCloudTimer();
   }
   document.getElementById('sign-cancel').addEventListener('click', closeSignModal);
   document.getElementById('sign-modal-overlay').addEventListener('click', (e) => {
     if (e.target.id === 'sign-modal-overlay') closeSignModal();
   });
-  document.getElementById('sign-declare-check').addEventListener('change', (e) => {
-    document.getElementById('sign-confirm').disabled = !e.target.checked;
-  });
-
-  document.getElementById('sign-confirm').addEventListener('click', () => {
+  document.getElementById('sign-declare-check').addEventListener('change', () => setSignState('ready'));
+  function finishSign() {
     const action = signConfirmAction;
     closeSignModal();
     if (action) action();
+  }
+  document.getElementById('sign-confirm').addEventListener('click', () => {
+    if (!isCloud(signUser)) { finishSign(); return; }
+    document.getElementById('cw-prov').textContent = signUser.provedor.replace(/ \(.*\)/, '');
+    let resta = 120;
+    const tick = () => { document.getElementById('cw-timer').textContent = `${Math.floor(resta / 60)}:${String(resta % 60).padStart(2, '0')}`; };
+    tick();
+    cloudTimer = setInterval(() => {
+      resta--;
+      tick();
+      if (resta <= 0) { stopCloudTimer(); setSignState('ready'); showToast('O pedido de assinatura expirou. Envie novamente.'); }
+    }, 1000);
+    setSignState('wait');
   });
+  document.getElementById('sign-simulate').addEventListener('click', finishSign);
+  document.getElementById('sign-go-perfil').addEventListener('click', () => { closeSignModal(); showScreen('perfil'); });
   function signInternalDoc(doc) {
     const u = userFor(doc.responsavel);
     const carimbo = new Date().toLocaleString('pt-BR', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' });
@@ -2641,7 +2715,9 @@
     u.cpf = u.cpf || cpfFicticioFor(u.nome);
     u.certSerial = u.certSerial || certSerialFor(u.nome);
     u.ac = u.ac || 'AC SERPRO';
-    u.tipo = u.tipo || 'e-CPF A3';
+    u.tipo = u.tipo || 'e-CPF em nuvem';
+    u.provedor = u.provedor || 'BirdID (Soluti)';
+    if (u.nuvemVinculadoEm === undefined) u.nuvemVinculadoEm = u === USERS[0] ? null : '15/01/2026';
     u.validade = u.validade || '2028-06-30';
   });
   const currentUser = USERS[0];
@@ -2740,6 +2816,7 @@
       nome: pf('pf-nome').value.trim(), cpf: pf('pf-cpf').value.trim(), cargo: pf('pf-cargo').value.trim(),
       certSerial: pf('pf-serial').value.trim().toUpperCase(), ac: pf('pf-ac').value,
       validade: pf('pf-validade').value, tipo: pf('pf-tipo').value,
+      provedor: pf('pf-provedor').value, nuvemVinculadoEm: currentUser.nuvemVinculadoEm,
     };
   }
   function fillPerfilForm() {
@@ -2750,6 +2827,8 @@
     pf('pf-ac').value = currentUser.ac;
     pf('pf-validade').value = currentUser.validade || '';
     pf('pf-tipo').value = currentUser.tipo;
+    pf('pf-provedor').value = currentUser.provedor;
+    renderCloudStatus();
     updatePerfilPreview();
   }
   function updatePerfilPreview() {
@@ -2761,6 +2840,24 @@
     document.querySelector('.tb-role').textContent = currentUser.cargo || '';
     document.querySelector('.tb-avatar').textContent = avatarFor(currentUser.nome).initials;
   }
+  function renderCloudStatus() {
+    const nuvem = pf('pf-tipo').value.includes('nuvem');
+    pf('pf-cloud').hidden = !nuvem;
+    const st = pf('pf-cloud-status');
+    st.classList.toggle('on', !!currentUser.nuvemVinculadoEm);
+    st.textContent = currentUser.nuvemVinculadoEm ? `Vinculado a ${currentUser.provedor} em ${currentUser.nuvemVinculadoEm} (simulação)` : 'Não vinculado';
+    pf('pf-vincular').textContent = currentUser.nuvemVinculadoEm ? 'Desvincular' : 'Vincular certificado';
+  }
+  pf('pf-tipo').addEventListener('change', renderCloudStatus);
+  pf('pf-provedor').addEventListener('change', () => { if (currentUser.nuvemVinculadoEm) { currentUser.nuvemVinculadoEm = null; renderCloudStatus(); } });
+  pf('pf-vincular').addEventListener('click', () => {
+    currentUser.provedor = pf('pf-provedor').value;
+    currentUser.tipo = pf('pf-tipo').value;
+    currentUser.nuvemVinculadoEm = currentUser.nuvemVinculadoEm ? null : hojeCurto();
+    try { localStorage.setItem(PERFIL_KEY, JSON.stringify(perfilFromForm())); } catch (err) { /* sem armazenamento local */ }
+    renderCloudStatus();
+    showToast(currentUser.nuvemVinculadoEm ? `Certificado em nuvem vinculado: ${currentUser.provedor}.` : 'Certificado em nuvem desvinculado.');
+  });
   pf('pf-cpf').addEventListener('input', e => { e.target.value = maskCpf(e.target.value); });
   pf('perfil-form').addEventListener('input', updatePerfilPreview);
   pf('perfil-form').addEventListener('submit', e => {
