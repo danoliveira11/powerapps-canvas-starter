@@ -187,21 +187,52 @@
   [hidden] { display: none !important; }
   .cloud-warn { background: var(--warning-bg); color: var(--warning); border-radius: var(--radius-sm); padding: 10px 12px; font-size: 13px; margin-bottom: var(--space-4); line-height: 1.5; }
   .link-btn { background: none; border: none; padding: 0; font: inherit; color: inherit; font-weight: 600; text-decoration: underline; cursor: pointer; }
-  .cloud-wait { display: flex; gap: 12px; align-items: flex-start; border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 12px; margin-bottom: var(--space-4); }
-  .cw-spin { width: 18px; height: 18px; border-radius: 50%; border: 2px solid var(--gray-200); border-top-color: var(--navy); animation: cwspin .8s linear infinite; flex-shrink: 0; margin-top: 2px; }
-  @keyframes cwspin { to { transform: rotate(360deg); } }
-  @media (prefers-reduced-motion: reduce) { .cw-spin { animation-duration: 3s; } }
-  .cw-title { font-size: 13.5px; font-weight: 600; color: var(--gray-900); }
-  .cw-sub { font-size: 12.5px; color: var(--gray-600); margin-top: 2px; line-height: 1.5; }
   .demo-flag { font-size: 11.5px; color: var(--gray-500); margin: var(--space-3) 0 0; line-height: 1.5; }
-  .cloud-box { border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 14px; display: flex; flex-direction: column; gap: 12px; }
-  .cloud-box h3 { margin: 0; font-size: 13.5px; font-weight: 600; }
-  .cloud-box .cb-row { display: flex; gap: 12px; align-items: flex-end; flex-wrap: wrap; }
-  .cloud-box .cb-row label.field { flex: 1; min-width: 200px; margin: 0; }
-  .cloud-status { display: inline-flex; align-items: center; gap: 7px; font-size: 13px; color: var(--gray-700); }
-  .cloud-status::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: var(--gray-400); }
-  .cloud-status.on::before { background: #16a34a; }
   .cb-help { font-size: 12px; color: var(--gray-500); margin: 0; line-height: 1.5; }
+  #sign-pin-row { margin: 0 0 var(--space-2); }
+  #sign-pin { letter-spacing: .3em; font-size: 16px; }
+  #sign-error { margin-bottom: var(--space-3); }
+  .sign-demo { font-size: 12px; color: var(--gray-600); background: var(--gray-50); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 9px 11px; margin: 0 0 var(--space-3); line-height: 1.5; }
+  .key-state { display: inline-flex; align-items: center; gap: 7px; font-size: 13px; color: var(--gray-700); font-weight: 500; }
+  .key-state::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: var(--gray-400); }
+  .key-state.on::before { background: #16a34a; }
+  .key-box { border-top: 1px solid var(--border); padding: var(--space-5); display: flex; flex-direction: column; gap: var(--space-4); }
+  .key-box-head { display: flex; justify-content: space-between; align-items: baseline; gap: var(--space-3); }
+  .key-box h3 { margin: 0; font-size: 14px; font-weight: 600; color: var(--gray-900); }
+  .key-help { font-size: 12.5px; color: var(--gray-600); margin: 0; line-height: 1.55; }
+  .key-pins { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-4); }
+  .key-pins label.field { margin: 0; }
+  .key-actions { display: flex; gap: var(--space-3); align-items: center; }
+  .how-list { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 12px; font-size: 13px; color: var(--gray-700); line-height: 1.5; }
+  .how-list b { display: block; color: var(--gray-900); font-weight: 600; font-size: 13px; }
+  .val-banner { display: flex; gap: 14px; align-items: flex-start; padding: 16px 18px; border-radius: var(--radius-md); border: 1px solid; margin-bottom: var(--space-4); }
+  .val-banner .vb-ic { width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; font-weight: 700; color: #fff; flex-shrink: 0; font-size: 15px; }
+  .val-banner .vb-t { font-size: 15px; font-weight: 600; }
+  .val-banner .vb-s { font-size: 13px; margin-top: 2px; line-height: 1.5; }
+  .val-banner.ok { background: #f0fdf4; border-color: #bbf7d0; color: #14532d; } .val-banner.ok .vb-ic { background: #16a34a; }
+  .val-banner.alterado { background: var(--warning-bg); border-color: #fde68a; color: #78350f; } .val-banner.alterado .vb-ic { background: #d97706; }
+  .val-banner.invalido { background: #fef2f2; border-color: #fecaca; color: #7f1d1d; } .val-banner.invalido .vb-ic { background: #dc2626; }
+  .val-banner.ausente { background: var(--gray-50); border-color: var(--border); color: var(--gray-800); } .val-banner.ausente .vb-ic { background: var(--gray-500); }
+  .val-checks { list-style: none; margin: 0 0 var(--space-4); padding: 0; border: 1px solid var(--border); border-radius: var(--radius-sm); }
+  .val-checks li { display: grid; grid-template-columns: 1fr; gap: 2px; padding: 10px 14px 10px 34px; border-top: 1px solid var(--gray-100); font-size: 13px; position: relative; }
+  .val-checks li:first-child { border-top: none; }
+  .val-checks li::before { position: absolute; left: 13px; top: 10px; font-weight: 700; }
+  .val-checks li.ok::before { content: '✓'; color: #16a34a; }
+  .val-checks li.bad::before { content: '×'; color: #dc2626; }
+  .val-checks li.na::before { content: '–'; color: var(--gray-400); }
+  .val-checks li b { font-weight: 600; color: var(--gray-900); }
+  .val-checks li span { color: var(--gray-600); }
+  .val-kv { border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 14px; }
+  .val-kv dd { font-variant-numeric: tabular-nums; }
+  .val-code-row { display: flex; gap: var(--space-3); align-items: flex-end; }
+  .val-code-row label.field { flex: 1; margin: 0; max-width: 320px; }
+  #val-code { text-transform: uppercase; letter-spacing: .08em; font-variant-numeric: tabular-nums; }
+  .reg-chain { display: inline-flex; align-items: center; gap: 7px; font-size: 12.5px; color: var(--gray-600); }
+  .reg-chain::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: var(--gray-400); }
+  .reg-chain.ok::before { background: #16a34a; } .reg-chain.bad::before { background: #dc2626; } .reg-chain.bad { color: #b91c1c; }
+  td.mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; color: var(--gray-500); }
+  .key-actions .btn { white-space: nowrap; flex-shrink: 0; }
+  @media (max-width: 760px) { .key-pins { grid-template-columns: 1fr; } }
   .side-section { margin: var(--space-5) var(--space-3) var(--space-2); font-size: 11px; color: rgba(255,255,255,.4); }
   .tb-user { cursor: pointer; }
   .stamp-img { display: block; width: 100%; height: auto; border: 1px solid var(--border); border-radius: 4px; background: #fff; }
@@ -1252,7 +1283,7 @@
         <img src="assets/centro-administrativo.webp" alt="Centro Administrativo de Canaã dos Carajás">
         <div class="land-badge land-badge-1">
           <div class="l-ic">🔐</div>
-          <div><div class="l-val">100%</div><div class="l-lab">Assinatura digital ICP-Brasil</div></div>
+          <div><div class="l-val">100%</div><div class="l-lab">Documentos com assinatura verificável</div></div>
         </div>
         <div class="land-badge land-badge-2">
           <div class="l-ic">📄</div>
@@ -1277,7 +1308,7 @@
     </div>
     <div class="land-feat-card">
       <div class="l-ic">🔏</div>
-      <div><h3>Assinatura ICP-Brasil</h3><p>Certificação digital com validade jurídica plena.</p></div>
+      <div><h3>Assinatura eletrônica avançada</h3><p>Chave criptográfica por servidor, certificada pela Procuradoria e verificável no próprio sistema.</p></div>
     </div>
     <div class="land-feat-card">
       <div class="l-ic">📊</div>
@@ -1323,7 +1354,7 @@
       <div class="land-svc-card">
         <div class="l-ic">🔏</div>
         <h3>Assinatura Digital</h3>
-        <p>Assinatura com certificação ICP-Brasil, com posicionamento visual no próprio documento.</p>
+        <p>Assinatura eletrônica com código de acesso e QR code de validação, posicionada no próprio documento.</p>
         <span class="l-link">Saiba mais →</span>
       </div>
       <div class="land-svc-card">
@@ -1342,7 +1373,7 @@
         <h2 class="land-h2" style="margin-bottom:var(--space-5)">Novidades da Procuradoria</h2>
         <div class="land-news-card">
           <div class="l-date"><span class="l-day">18</span><span class="l-mon">Dez</span></div>
-          <div><h4>Novo fluxo de assinatura digital entra em vigor</h4><p>Todos os processos passam a exigir assinatura com certificado ICP-Brasil a partir deste mês.</p></div>
+          <div><h4>Novo fluxo de assinatura digital entra em vigor</h4><p>Todos os processos passam a ser assinados no sistema, com validação por código de acesso, a partir deste mês.</p></div>
         </div>
         <div class="land-news-card">
           <div class="l-date"><span class="l-day">05</span><span class="l-mon">Dez</span></div>
@@ -1429,34 +1460,30 @@
     <div class="icp-confirm-box">
       <div class="icp-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" width="18" height="18"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div>
       <div>
-        <div class="icp-nome">Certificado Digital e-CPF — <span id="icp-nome-text"></span></div>
+        <div class="icp-nome" id="icp-nome-text"></div>
         <div class="icp-meta" id="icp-meta-text"></div>
       </div>
     </div>
 
-    <div class="cloud-warn" id="sign-cloud-warn" hidden>
-      Certificado em nuvem não vinculado. Vincule seu certificado em <button type="button" class="link-btn" id="sign-go-perfil">Minha assinatura</button> para poder assinar.
+    <div class="cloud-warn" id="sign-warn" hidden>
+      Você ainda não ativou sua assinatura. Ative em <button type="button" class="link-btn" id="sign-go-perfil">Minha assinatura</button> para poder assinar.
     </div>
 
-    <div class="cloud-wait" id="sign-cloud-wait" hidden>
-      <span class="cw-spin" aria-hidden="true"></span>
-      <div>
-        <div class="cw-title">Aguardando autorização no app <span id="cw-prov"></span></div>
-        <div class="cw-sub">Abra o aplicativo no celular e aprove o pedido de assinatura. O pedido expira em <b id="cw-timer">2:00</b>.</div>
-      </div>
-    </div>
+    <label class="field" id="sign-pin-row">PIN de assinatura
+      <input type="password" id="sign-pin" inputmode="numeric" autocomplete="off" maxlength="12" placeholder="••••••">
+    </label>
+    <p class="field-error" id="sign-error" hidden></p>
+    <p class="sign-demo" id="sign-demo" hidden>Demonstração: você está assinando em nome de outro usuário com uma chave de teste, sem PIN. No sistema real só o próprio responsável assina.</p>
 
     <label class="sign-declare" id="sign-declare-row">
       <input type="checkbox" id="sign-declare-check">
-      Declaro, sob minha responsabilidade, que esta assinatura digital, certificada pela ICP-Brasil, é de minha autoria e confirma minha aprovação deste documento.
+      Declaro que esta assinatura é de minha autoria e confirma minha aprovação deste documento.
     </label>
 
     <div class="modal-actions">
       <button type="button" class="btn btn-outline" id="sign-cancel">Cancelar</button>
-      <button type="button" class="btn btn-primary" id="sign-confirm" disabled>Enviar para o app</button>
-      <button type="button" class="btn btn-primary" id="sign-simulate" hidden>Simular autorização</button>
+      <button type="button" class="btn btn-primary" id="sign-confirm" disabled>Assinar</button>
     </div>
-    <p class="demo-flag">Demonstração: nenhum pedido é enviado ao provedor e o PDF recebe só o carimbo visual, sem a assinatura criptográfica ICP-Brasil.</p>
   </div>
 </div>
 
@@ -1497,6 +1524,7 @@
       <button data-screen="criacao"><span class="side-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5z"/><path d="M14 2v6h6"/><path d="M9 13h6"/><path d="M9 17h6"/></svg></span><span>Criar Documento</span></button>
       <button data-screen="assinar"><span class="side-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z"/></svg></span><span>Assinar</span></button>
       <button data-screen="assinar-pdf"><span class="side-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M8 17c1.5-2 2.5-2 3.5 0s2 2 3.5-1"/></svg></span><span>Assinar PDF</span></button>
+      <button data-screen="validar"><span class="side-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></span><span>Validar documento</span></button>
       <button data-screen="crm"><span class="side-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="7" r="4"/><path d="M2 21v-2a4 4 0 0 1 4-4h6a4 4 0 0 1 4 4v2"/><path d="M19.5 7.5a3 3 0 0 1 0 5.9"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/></svg></span><span>CRM</span></button>
       <button data-screen="controle"><span class="side-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></span><span>Controle Geral</span></button>
       <div class="side-section">Minha conta</div>
@@ -1842,16 +1870,7 @@
     </label>
     <p class="dz-error" id="pdfs-error" hidden></p>
 
-    <section class="dt" style="margin-top:var(--space-5)">
-      <div class="dt-head"><h2>Assinados nesta sessão</h2><span class="dt-count" id="pdfs-hist-count">0</span></div>
-      <div class="dt-scroll">
-        <table class="dt-table">
-          <colgroup><col><col style="width:200px"><col style="width:150px"><col style="width:130px"></colgroup>
-          <thead><tr><th>Arquivo</th><th>Assinado por</th><th>Data</th><th>Código</th></tr></thead>
-          <tbody id="pdfs-hist"><tr><td colspan="4" class="dt-empty">Nenhum PDF assinado ainda.</td></tr></tbody>
-        </table>
-      </div>
-    </section>
+    <p class="pdfs-note">Os PDFs assinados ficam no livro de registros, em <button type="button" class="link-btn" data-goto="validar">Validar documento</button>.</p>
   </div>
 
   <div id="pdfs-step-place" class="work-split" hidden>
@@ -1911,57 +1930,63 @@
   </div>
 </div>
 
-<!-- TELA 7: MINHA ASSINATURA (cadastro do certificado do usuário) -->
+<!-- TELA 7: MINHA ASSINATURA (dados do signatário + chave de assinatura) -->
 <div class="screen" id="screen-perfil">
   <div class="page-head">
     <div class="page-head-main">
       <p class="eyebrow">Minha conta</p>
-      <h1 class="page-title">Minha assinatura digital</h1>
+      <h1 class="page-title">Minha assinatura</h1>
     </div>
   </div>
   <div class="work-split work-split--wide">
-    <form class="panel" id="perfil-form" autocomplete="off">
-      <div class="panel-head">
-        <div class="panel-kicker">Dados do certificado digital</div>
-        <div class="panel-title">Usados para gerar sua assinatura em todos os documentos que você assinar</div>
-      </div>
-      <div class="panel-body form-grid">
-        <label class="field span-2">Nome completo (como no certificado)<input type="text" id="pf-nome" required></label>
-        <label class="field">CPF<input type="text" id="pf-cpf" inputmode="numeric" placeholder="000.000.000-00" required></label>
-        <label class="field">Cargo<input type="text" id="pf-cargo"></label>
-        <label class="field">Nº de série do certificado<input type="text" id="pf-serial" required></label>
-        <label class="field">Autoridade certificadora
-          <select id="pf-ac">
-            <option>AC SERPRO</option><option>AC Certisign</option><option>AC Soluti</option>
-            <option>AC Valid</option><option>AC SAFEWEB</option><option>AC Digitalsign</option>
-          </select>
-        </label>
-        <label class="field">Validade do certificado<input type="date" id="pf-validade"></label>
-        <label class="field">Tipo<select id="pf-tipo"><option>e-CPF em nuvem</option><option>e-CPF A1</option><option>e-CPF A3</option></select></label>
-        <div class="cloud-box span-2" id="pf-cloud">
-          <h3>Certificado em nuvem</h3>
-          <div class="cb-row">
-            <label class="field">Provedor
-              <select id="pf-provedor">
-                <option>BirdID (Soluti)</option><option>VIDaaS (Valid)</option><option>NeoID (Serpro)</option>
-                <option>SafeID (Safeweb)</option><option>RemoteID (Certisign)</option>
-              </select>
-            </label>
-            <button type="button" class="btn btn-outline" id="pf-vincular">Vincular certificado</button>
+    <div class="panel">
+      <form id="perfil-form" autocomplete="off">
+        <div class="panel-head">
+          <div class="panel-kicker">Dados do signatário</div>
+          <div class="panel-title">Aparecem em todos os documentos que você assinar</div>
+        </div>
+        <div class="panel-body form-grid">
+          <label class="field span-2">Nome completo<input type="text" id="pf-nome" required></label>
+          <label class="field">CPF<input type="text" id="pf-cpf" inputmode="numeric" placeholder="000.000.000-00" required></label>
+          <label class="field">Matrícula<input type="text" id="pf-matricula" inputmode="numeric"></label>
+          <label class="field span-2">Cargo<input type="text" id="pf-cargo"></label>
+          <p class="field-error span-2" id="pf-error" hidden></p>
+        </div>
+        <div class="panel-foot">
+          <div class="panel-actions">
+            <span class="pf-saved" id="pf-saved"></span>
+            <span class="spacer"></span>
+            <button type="submit" class="btn btn-outline">Salvar dados</button>
           </div>
-          <span class="cloud-status" id="pf-cloud-status">Não vinculado</span>
-          <p class="cb-help">Ao vincular, você autoriza o sistema a enviar pedidos de assinatura ao app do provedor. Cada assinatura ainda precisa ser aprovada por você no celular.</p>
         </div>
-        <p class="field-error span-2" id="pf-error" hidden></p>
-      </div>
-      <div class="panel-foot">
-        <div class="panel-actions">
-          <span class="pf-saved" id="pf-saved"></span>
-          <span class="spacer"></span>
-          <button type="submit" class="btn btn-primary">Salvar dados</button>
+      </form>
+
+      <div class="key-box">
+        <div class="key-box-head">
+          <h3 id="pf-key-title">Chave de assinatura</h3>
+          <span class="key-state" id="pf-key-state">Não ativada</span>
+        </div>
+        <div id="pf-key-off">
+          <p class="key-help">Ao ativar, o sistema gera uma chave criptográfica só sua neste dispositivo e a protege com um PIN. A Procuradoria emite um certificado interno que liga essa chave ao seu nome, CPF e cargo. O PIN é pedido a cada assinatura e não pode ser recuperado: se esquecer, gere uma chave nova.</p>
+          <div class="key-pins" style="margin-top:var(--space-4)">
+            <label class="field">PIN (6 a 12 dígitos)<input type="password" id="pf-pin" inputmode="numeric" maxlength="12" autocomplete="new-password"></label>
+            <label class="field">Repita o PIN<input type="password" id="pf-pin2" inputmode="numeric" maxlength="12" autocomplete="new-password"></label>
+          </div>
+          <p class="field-error" id="pf-key-error" hidden style="margin-top:var(--space-3)"></p>
+          <div class="key-actions" style="margin-top:var(--space-4)">
+            <button type="button" class="btn btn-primary" id="pf-key-activate">Ativar assinatura</button>
+            <button type="button" class="btn btn-outline" id="pf-key-cancel" hidden>Cancelar</button>
+          </div>
+        </div>
+        <div id="pf-key-on" hidden>
+          <dl class="kv" id="pf-key-kv"></dl>
+          <div class="key-actions" style="margin-top:var(--space-4)">
+            <button type="button" class="btn btn-outline" id="pf-key-new">Gerar nova chave</button>
+            <span class="key-help">Use se esquecer o PIN ou trocar de computador. A chave atual é revogada; o que já foi assinado continua válido.</span>
+          </div>
         </div>
       </div>
-    </form>
+    </div>
     <section class="panel sidebar-sticky">
       <div class="panel-head">
         <div class="panel-kicker">Pré-visualização</div>
@@ -1969,10 +1994,76 @@
       </div>
       <div class="panel-body">
         <img class="stamp-img stamp-img--paper" id="perfil-stamp" alt="Prévia da assinatura">
-        <p class="pdfs-note">A data e o código de acesso são gerados no momento de cada assinatura. O QR code leva à validação no portal do ITI.</p>
+        <p class="pdfs-note">A data, a hora e o código de acesso são gerados em cada assinatura. O QR code abre a validação do documento no sistema.</p>
       </div>
     </section>
   </div>
+</div>
+
+<!-- TELA 8: VALIDAR DOCUMENTO -->
+<div class="screen" id="screen-validar">
+  <div class="page-head">
+    <div class="page-head-main">
+      <p class="eyebrow">Gestão de Assinaturas Digitais</p>
+      <h1 class="page-title">Validar documento</h1>
+    </div>
+  </div>
+  <div class="work-split work-split--wide">
+    <div>
+      <section class="dt">
+        <div class="dt-tabs" id="val-tabs">
+          <button type="button" class="dt-tab active" data-v="arquivo">Pelo arquivo PDF</button>
+          <button type="button" class="dt-tab" data-v="codigo">Pelo código de acesso</button>
+        </div>
+        <div style="padding:var(--space-5)">
+          <div id="val-arquivo">
+            <label class="dropzone" id="val-drop">
+              <input type="file" id="val-file" accept="application/pdf,.pdf" hidden>
+              <span class="dz-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></span>
+              <span class="dz-title">Arraste o PDF aqui ou <u>escolha um arquivo</u></span>
+              <span class="dz-sub">O arquivo é conferido no seu navegador e não é enviado a outro serviço.</span>
+            </label>
+          </div>
+          <form id="val-code-form" hidden>
+            <div class="val-code-row" id="val-codigo">
+              <label class="field">Código de acesso<input type="text" id="val-code" placeholder="XXXX-XXXX" maxlength="9" autocomplete="off"></label>
+              <button type="submit" class="btn btn-primary">Validar</button>
+            </div>
+          </form>
+          <div id="val-result" style="margin-top:var(--space-5)"></div>
+        </div>
+      </section>
+
+    </div>
+    <section class="panel sidebar-sticky">
+      <div class="panel-head">
+        <div class="panel-kicker">Como a validação funciona</div>
+        <div class="panel-title">Quatro conferências independentes</div>
+      </div>
+      <div class="panel-body">
+        <ul class="how-list">
+          <li><b>Integridade</b>O sistema recalcula a impressão digital (SHA-256) do arquivo. Se uma vírgula mudar, ela não bate mais com a que foi assinada.</li>
+          <li><b>Autoria</b>A assinatura só confere com a chave pública de quem assinou. Ninguém consegue produzi-la sem a chave privada e o PIN do signatário.</li>
+          <li><b>Certificado</b>A chave precisa ter sido certificada pela AC interna da Procuradoria, dentro da validade e sem revogação na data da assinatura.</li>
+          <li><b>Registro</b>Cada assinatura entra num livro encadeado: cada registro guarda o hash do anterior, então apagar ou editar um registro quebra a cadeia.</li>
+        </ul>
+        <p class="pdfs-note">Um PDF impresso e escaneado perde a assinatura embutida. Nesse caso valide pelo código de acesso que aparece no carimbo.</p>
+      </div>
+    </section>
+  </div>
+    <section class="dt" style="margin-top:var(--space-5)">
+      <div class="dt-toolbar">
+        <div class="dt-head" style="padding:0;border:0"><h2>Livro de registros</h2><span class="dt-count" id="reg-count">0</span></div>
+        <span class="reg-chain" id="reg-chain"></span>
+      </div>
+      <div class="dt-scroll">
+        <table class="dt-table">
+          <colgroup><col style="width:64px"><col><col style="width:24%"><col style="width:18%"><col style="width:150px"></colgroup>
+          <thead><tr><th>Nº</th><th>Código · documento</th><th>Signatário</th><th>Data</th><th>Hash do registro</th></tr></thead>
+          <tbody id="reg-body"></tbody>
+        </table>
+      </div>
+    </section>
 </div>
 
     </div><!-- /.app-content -->
@@ -2301,17 +2392,18 @@
     const signArea = document.getElementById('pdf-sign-area');
     if (doc.status === "Assinado") {
       const u = userFor(doc.responsavel);
+      const a = doc.assinatura || { titular: { nome: doc.responsavel, cpf: u.cpf, cargo: u.cargo || '' }, codigo: doc.codigoAcesso, quando: null };
       const img = document.createElement('img');
       img.className = 'icp-stamp-img';
-      img.alt = 'Assinatura digital';
-      img.src = drawStamp({ nome: doc.responsavel, cpf: doc.cpfResponsavel || u.cpf, certSerial: doc.certSerial || u.certSerial }, { data: (doc.assinadoEm || '').slice(0, 10), codigo: doc.codigoAcesso }).toDataURL('image/png');
+      img.alt = 'Assinatura eletrônica';
+      img.src = drawStamp(a.titular, { quando: a.quando || undefined, codigo: a.codigo, impressao: a.impressao }).toDataURL('image/png');
       signArea.innerHTML = '';
       signArea.appendChild(img);
     } else {
       signArea.innerHTML = `
         <div class="line"></div>
         <div class="name" id="pdf-sign-name">${doc.responsavel}</div>
-        <div class="role" id="pdf-sign-role">Procurador(a) Municipal — assinatura digital pendente</div>`;
+        <div class="role" id="pdf-sign-role">Procurador(a) Municipal — assinatura pendente</div>`;
     }
 
     const copia = Array.from(document.getElementById('sel-copia-criacao').selectedOptions).map(o => o.value);
@@ -2360,9 +2452,6 @@
     const d = h.split('').map(c => parseInt(c, 16) % 10).join('');
     return `${d.slice(0,3)}.${d.slice(3,6)}.${d.slice(6,9)}-${d.slice(9,11)}`;
   }
-  function certSerialFor(nome) {
-    return hashHex(nome + '-cert', 16);
-  }
 
   // Monta as telas
   renderUsersList();
@@ -2382,6 +2471,7 @@
   document.querySelectorAll('.sidebar-nav button').forEach(btn => {
     btn.addEventListener('click', () => showScreen(btn.dataset.screen));
   });
+  document.querySelectorAll('[data-goto]').forEach(b => b.addEventListener('click', () => showScreen(b.dataset.goto)));
 
   function showLogin() {
     document.getElementById('entry-screen').classList.remove('hidden');
@@ -2595,7 +2685,7 @@
     openSignModal(selectedAssinarDoc);
   });
 
-  // ===== Modal de assinatura digital (certificado e-CPF do responsável) =====
+  // ===== Modal de assinatura (chave própria do usuário, desbloqueada por PIN) =====
   let signTarget = null;
 
   function genAccessCode() {
@@ -2603,87 +2693,6 @@
     let out = '';
     for (let i = 0; i < 8; i++) out += chars[Math.floor(Math.random() * chars.length)];
     return out.slice(0, 4) + '-' + out.slice(4);
-  }
-
-  let signConfirmAction = null;
-  let signUser = null;
-  let cloudTimer = null;
-  const isCloud = u => (u.tipo || '').includes('nuvem');
-  function setSignState(state) {
-    const linked = !isCloud(signUser) || !!signUser.nuvemVinculadoEm;
-    document.getElementById('sign-cloud-warn').hidden = linked;
-    document.getElementById('sign-cloud-wait').hidden = state !== 'wait';
-    document.getElementById('sign-declare-row').hidden = state === 'wait' || !linked;
-    document.getElementById('sign-confirm').hidden = state === 'wait';
-    document.getElementById('sign-simulate').hidden = state !== 'wait';
-    document.getElementById('sign-confirm').textContent = isCloud(signUser) ? 'Enviar para o app' : 'Confirmar assinatura';
-    document.getElementById('sign-confirm').disabled = !linked || !document.getElementById('sign-declare-check').checked;
-  }
-  function stopCloudTimer() { clearInterval(cloudTimer); cloudTimer = null; }
-  function openSignDialog({ title, sub, user, onConfirm }) {
-    signConfirmAction = onConfirm;
-    signUser = user;
-    stopCloudTimer();
-    document.getElementById('sign-modal-title').textContent = title;
-    document.getElementById('sign-modal-sub').textContent = sub;
-    document.getElementById('icp-nome-text').textContent = user.nome;
-    document.getElementById('icp-meta-text').textContent = `CPF ${user.cpf} · Nº de série ${user.certSerial}` + (isCloud(user) ? ` · em nuvem, ${user.provedor}` : ` · ${user.tipo || ''}`);
-    document.getElementById('sign-declare-check').checked = false;
-    setSignState('ready');
-    document.getElementById('sign-modal-overlay').classList.add('show');
-  }
-  function openSignModal(doc) {
-    signTarget = doc;
-    openSignDialog({
-      title: `Assinar documento — ${doc.num}`,
-      sub: `${doc.objeto || doc.num} · ${doc.secretaria}`,
-      user: userFor(doc.responsavel),
-      onConfirm: () => signInternalDoc(doc),
-    });
-  }
-  function closeSignModal() {
-    document.getElementById('sign-modal-overlay').classList.remove('show');
-    signTarget = null;
-    signConfirmAction = null;
-    stopCloudTimer();
-  }
-  document.getElementById('sign-cancel').addEventListener('click', closeSignModal);
-  document.getElementById('sign-modal-overlay').addEventListener('click', (e) => {
-    if (e.target.id === 'sign-modal-overlay') closeSignModal();
-  });
-  document.getElementById('sign-declare-check').addEventListener('change', () => setSignState('ready'));
-  function finishSign() {
-    const action = signConfirmAction;
-    closeSignModal();
-    if (action) action();
-  }
-  document.getElementById('sign-confirm').addEventListener('click', () => {
-    if (!isCloud(signUser)) { finishSign(); return; }
-    document.getElementById('cw-prov').textContent = signUser.provedor.replace(/ \(.*\)/, '');
-    let resta = 120;
-    const tick = () => { document.getElementById('cw-timer').textContent = `${Math.floor(resta / 60)}:${String(resta % 60).padStart(2, '0')}`; };
-    tick();
-    cloudTimer = setInterval(() => {
-      resta--;
-      tick();
-      if (resta <= 0) { stopCloudTimer(); setSignState('ready'); showToast('O pedido de assinatura expirou. Envie novamente.'); }
-    }, 1000);
-    setSignState('wait');
-  });
-  document.getElementById('sign-simulate').addEventListener('click', finishSign);
-  document.getElementById('sign-go-perfil').addEventListener('click', () => { closeSignModal(); showScreen('perfil'); });
-  function signInternalDoc(doc) {
-    const u = userFor(doc.responsavel);
-    const carimbo = new Date().toLocaleString('pt-BR', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' });
-    doc.cpfResponsavel = u.cpf;
-    doc.certSerial = u.certSerial;
-    doc.assinadoEm = carimbo;
-    doc.codigoAcesso = genAccessCode();
-    doc.status = "Assinado";
-    doc.lead = doc.lead === "—" ? "0 dias" : doc.lead;
-    selectedAssinarDoc = null;
-    refreshAll();
-    showToast(`${doc.num} assinado digitalmente em ${carimbo}.`);
   }
 
   document.getElementById('btn-rejeitar').addEventListener('click', () => {
@@ -2708,36 +2717,175 @@
     showToast(`${num} devolvido ao solicitante.`);
   });
 
-  // ===== Cadastro de assinatura de cada usuário (dados do certificado ICP-Brasil) =====
-  const VALIDACAO_URL = 'https://assinaturadigital.iti.gov.br/';
-  const PERFIL_KEY = 'pd-assinatura-v1';
-  USERS.forEach(u => {
+
+  // ===== Assinatura eletrônica própria da Procuradoria Digital =====
+  // Cada usuário tem um par de chaves ECDSA P-256 gerado no próprio navegador. A chave privada fica cifrada com o PIN
+  // do usuário (PBKDF2 + AES-GCM) e nunca sai do dispositivo. A AC interna da Procuradoria emite um certificado interno
+  // que liga nome, CPF, cargo e matrícula à chave pública. Cada assinatura cobre o SHA-256 do documento, segue dentro do
+  // próprio PDF e entra num livro de registros encadeado (cada registro guarda o hash do anterior).
+  // DEMONSTRAÇÃO: a chave raiz da AC interna está embutida na página e o registro fica no navegador. Em produção a
+  // chave raiz fica no backend (Azure Key Vault/HSM) e o registro no banco de dados do sistema.
+  const AC_RAIZ = {"pub": {"kty": "EC", "crv": "P-256", "x": "6cvgKAwZCYGXypVGVM130LLuD6uzg0uUUpJQW5ynOMc", "y": "V8rqQZwCZMo4HtmHgT17v-9PvEfJd0lxQw7KIXdpCjU"}, "priv": {"kty": "EC", "crv": "P-256", "x": "6cvgKAwZCYGXypVGVM130LLuD6uzg0uUUpJQW5ynOMc", "y": "V8rqQZwCZMo4HtmHgT17v-9PvEfJd0lxQw7KIXdpCjU", "d": "I2tGok7xt0KuB2Ic7jUOejS6ZAbyanqtTI5yof37o9c"}};
+  const AC_NOME = 'AC Interna da Procuradoria Geral do Município de Canaã dos Carajás';
+  const VALIDACAO_BASE = 'https://claude.ai/artifact/DugXpiFAGR47JA9dPsM8vT';
+  const SIG_MARK = '%PROCURADORIA-DIGITAL-ASSINATURA ';
+  const PERFIL_KEY = 'pd-perfil-v2', KEYS_KEY = 'pd-chaves-v1', REG_KEY = 'pd-registro-v1', REV_KEY = 'pd-revogados-v1';
+  const ECDSA = { name: 'ECDSA', hash: 'SHA-256' };
+  const enc = new TextEncoder();
+
+  const store = {
+    get(k, fallback) { try { return JSON.parse(localStorage.getItem(k)) ?? fallback; } catch (e) { return fallback; } },
+    set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* armazenamento local indisponível */ } },
+  };
+  const b64 = bytes => { let s = ''; new Uint8Array(bytes).forEach(b => { s += String.fromCharCode(b); }); return btoa(s); };
+  const unb64 = str => Uint8Array.from(atob(str), c => c.charCodeAt(0));
+  const hex = bytes => [...new Uint8Array(bytes)].map(b => b.toString(16).padStart(2, '0')).join('');
+  const sha256 = async data => new Uint8Array(await crypto.subtle.digest('SHA-256', typeof data === 'string' ? enc.encode(data) : data));
+  function canon(v) {
+    if (Array.isArray(v)) return '[' + v.map(canon).join(',') + ']';
+    if (v && typeof v === 'object') return '{' + Object.keys(v).sort().map(k => JSON.stringify(k) + ':' + canon(v[k])).join(',') + '}';
+    return JSON.stringify(v);
+  }
+  const mascaraCpf = cpf => String(cpf).replace(/^(\d{3})\.(\d{3})\.(\d{3})-(\d{2})$/, '***.$2.$3-**');
+  const fmtData = iso => new Date(iso).toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit', year: 'numeric' });
+  const fmtHora = iso => new Date(iso).toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
+  const fmtDataHora = iso => `${fmtData(iso)} às ${fmtHora(iso)}`;
+  function escapeHtml(v) {
+    return String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  }
+
+  let rootKeys = null;
+  async function getRoot() {
+    if (!rootKeys) rootKeys = {
+      priv: await crypto.subtle.importKey('jwk', AC_RAIZ.priv, { name: 'ECDSA', namedCurve: 'P-256' }, false, ['sign']),
+      pub: await crypto.subtle.importKey('jwk', AC_RAIZ.pub, { name: 'ECDSA', namedCurve: 'P-256' }, false, ['verify']),
+    };
+    return rootKeys;
+  }
+  const signBytes = async (key, text) => b64(await crypto.subtle.sign(ECDSA, key, enc.encode(text)));
+  async function verifyText(pubJwk, text, sigB64) {
+    try {
+      const key = await crypto.subtle.importKey('jwk', { kty: 'EC', crv: 'P-256', x: pubJwk.x, y: pubJwk.y }, { name: 'ECDSA', namedCurve: 'P-256' }, false, ['verify']);
+      return await crypto.subtle.verify(ECDSA, key, unb64(sigB64), enc.encode(text));
+    } catch (e) { return false; }
+  }
+
+  // ----- Usuários: dados do signatário -----
+  USERS.forEach((u, i) => {
+    u.id = 'u' + (i + 1);
     u.cpf = u.cpf || cpfFicticioFor(u.nome);
-    u.certSerial = u.certSerial || certSerialFor(u.nome);
-    u.ac = u.ac || 'AC SERPRO';
-    u.tipo = u.tipo || 'e-CPF em nuvem';
-    u.provedor = u.provedor || 'BirdID (Soluti)';
-    if (u.nuvemVinculadoEm === undefined) u.nuvemVinculadoEm = u === USERS[0] ? null : '15/01/2026';
-    u.validade = u.validade || '2028-06-30';
+    u.matricula = u.matricula || String(10000 + (hashSeed(u.nome) % 89999));
   });
   const currentUser = USERS[0];
-  try {
-    const saved = JSON.parse(localStorage.getItem(PERFIL_KEY) || 'null');
-    if (saved && saved.nome) {
-      const antigo = currentUser.nome;
-      Object.assign(currentUser, saved);
-      if (antigo !== currentUser.nome) DOCS.forEach(d => { if (d.responsavel === antigo) d.responsavel = currentUser.nome; });
-      renderUsersList(); renderSelects(); refreshAll();
+  const perfilSalvo = store.get(PERFIL_KEY, null);
+  if (perfilSalvo && perfilSalvo.nome) {
+    const antigo = currentUser.nome;
+    Object.assign(currentUser, perfilSalvo);
+    if (antigo !== currentUser.nome) DOCS.forEach(d => { if (d.responsavel === antigo) d.responsavel = currentUser.nome; });
+    renderUsersList(); renderSelects(); refreshAll();
+  }
+  function userFor(nome) { return USERS.find(u => u.nome === nome) || { id: 'x-' + nome, nome, cpf: cpfFicticioFor(nome), cargo: '' }; }
+  function hojeCurto() { return new Date().toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit', year: 'numeric' }); }
+
+  // ----- Chaves e certificados internos -----
+  const keystore = store.get(KEYS_KEY, {});
+  const revogados = store.get(REV_KEY, []);
+  const titularDe = u => ({ nome: u.nome, cpf: u.cpf, cargo: u.cargo || '', matricula: u.matricula || '' });
+
+  async function emitirCertificado(user, chave) {
+    const agora = new Date();
+    const ate = new Date(agora); ate.setFullYear(ate.getFullYear() + 2);
+    const cert = {
+      v: 1,
+      serie: hex(crypto.getRandomValues(new Uint8Array(8))).toUpperCase(),
+      titular: titularDe(user),
+      chave: { kty: 'EC', crv: 'P-256', x: chave.x, y: chave.y },
+      impressao: hex(await sha256(canon({ x: chave.x, y: chave.y }))).slice(0, 32).toUpperCase(),
+      emissor: AC_NOME,
+      emitidoEm: agora.toISOString(),
+      validoAte: ate.toISOString(),
+    };
+    cert.assinaturaAC = await signBytes((await getRoot()).priv, canon(cert));
+    return cert;
+  }
+  async function chaveDoPin(pin, salt) {
+    const base = await crypto.subtle.importKey('raw', enc.encode(pin), 'PBKDF2', false, ['deriveKey']);
+    return crypto.subtle.deriveKey({ name: 'PBKDF2', salt, iterations: 250000, hash: 'SHA-256' }, base, { name: 'AES-GCM', length: 256 }, false, ['encrypt', 'decrypt']);
+  }
+  async function gerarChave(user, pin) {
+    const kp = await crypto.subtle.generateKey({ name: 'ECDSA', namedCurve: 'P-256' }, true, ['sign', 'verify']);
+    const pkcs8 = await crypto.subtle.exportKey('pkcs8', kp.privateKey);
+    const pub = await crypto.subtle.exportKey('jwk', kp.publicKey);
+    const entry = { cert: await emitirCertificado(user, pub) };
+    if (pin) {
+      const salt = crypto.getRandomValues(new Uint8Array(16)), iv = crypto.getRandomValues(new Uint8Array(12));
+      const ct = await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, await chaveDoPin(pin, salt), pkcs8);
+      entry.cifrada = { salt: b64(salt), iv: b64(iv), ct: b64(ct) };
+    } else {
+      entry.teste = b64(pkcs8);
     }
-  } catch (e) { /* armazenamento local indisponível */ }
-
-  function userFor(nome) {
-    return USERS.find(u => u.nome === nome) || { nome, cpf: cpfFicticioFor(nome), certSerial: certSerialFor(nome) };
+    const anterior = keystore[user.id];
+    if (anterior) revogar(anterior.cert.serie, 'Substituída por nova chave');
+    keystore[user.id] = entry;
+    store.set(KEYS_KEY, keystore);
+    return entry;
   }
-  function hojeCurto() {
-    return new Date().toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit', year: 'numeric' });
+  async function desbloquear(user, pin) {
+    const entry = keystore[user.id];
+    const raw = entry.cifrada
+      ? await crypto.subtle.decrypt({ name: 'AES-GCM', iv: unb64(entry.cifrada.iv) }, await chaveDoPin(pin, unb64(entry.cifrada.salt)), unb64(entry.cifrada.ct))
+      : unb64(entry.teste);
+    return { key: await crypto.subtle.importKey('pkcs8', raw, { name: 'ECDSA', namedCurve: 'P-256' }, false, ['sign']), cert: entry.cert };
+  }
+  async function reemitirSeMudou(user) {
+    const entry = keystore[user.id];
+    if (!entry || canon(entry.cert.titular) === canon(titularDe(user))) return;
+    revogar(entry.cert.serie, 'Dados do titular atualizados');
+    entry.cert = await emitirCertificado(user, entry.cert.chave);
+    store.set(KEYS_KEY, keystore);
+  }
+  function revogar(serie, motivo) {
+    if (revogados.some(r => r.serie === serie)) return;
+    revogados.push({ serie, motivo, em: new Date().toISOString() });
+    store.set(REV_KEY, revogados);
+  }
+  // Certificado vale para uma assinatura se a AC o emitiu, se estava no prazo e se não estava revogado naquele momento.
+  async function verificarCertificado(cert, quando) {
+    const { assinaturaAC, ...corpo } = cert || {};
+    if (!assinaturaAC) return { ok: false, msg: 'Certificado ausente.' };
+    const emitido = await crypto.subtle.verify(ECDSA, (await getRoot()).pub, unb64(assinaturaAC), enc.encode(canon(corpo))).catch(() => false);
+    if (!emitido) return { ok: false, msg: 'Certificado não foi emitido pela AC interna da Procuradoria.' };
+    const t = new Date(quando);
+    if (t < new Date(cert.emitidoEm) || t > new Date(cert.validoAte)) return { ok: false, msg: 'Assinatura feita fora da validade do certificado.' };
+    const rev = revogados.find(r => r.serie === cert.serie);
+    if (rev && new Date(rev.em) <= t) return { ok: false, msg: `Certificado revogado em ${fmtDataHora(rev.em)}, antes da assinatura.` };
+    return { ok: true, msg: rev ? `Emitido pela AC interna. Revogado depois (${fmtData(rev.em)}), o que não afeta assinaturas anteriores.` : `Emitido pela AC interna, nº de série ${cert.serie}, válido até ${fmtData(cert.validoAte)}.` };
   }
 
+  // ----- Livro de registros encadeado -----
+  const registro = store.get(REG_KEY, []);
+  async function registrar(dados) {
+    const rec = { n: registro.length + 1, anterior: registro.length ? registro[registro.length - 1].hashRegistro : '0'.repeat(64), ...dados };
+    rec.hashRegistro = hex(await sha256(canon(rec)));
+    registro.push(rec);
+    store.set(REG_KEY, registro);
+    return rec;
+  }
+  async function verificarCadeia() {
+    for (let i = 0; i < registro.length; i++) {
+      const { hashRegistro, ...corpo } = registro[i];
+      const anterior = i ? registro[i - 1].hashRegistro : '0'.repeat(64);
+      if (corpo.anterior !== anterior || hex(await sha256(canon(corpo))) !== hashRegistro) return i + 1;
+    }
+    return 0;
+  }
+  function gerarCodigo() {
+    let c;
+    do { c = genAccessCode(); } while (registro.some(r => r.codigo === c));
+    return c;
+  }
+
+  // ----- Carimbo visual -----
   function loadScript(src) {
     return new Promise((resolve, reject) => {
       const found = document.querySelector(`script[src="${src}"]`);
@@ -2755,16 +2903,14 @@
     if (!qrReady) qrReady = loadScript(CDN + 'qrcode-generator/1.4.4/qrcode.min.js').catch(() => {});
     return qrReady;
   }
-
-  // Carimbo no modelo ICP-Brasil: QR code à esquerda, texto legal à direita, código de acesso abaixo.
-  function drawStamp(user, opts = {}) {
-    const data = opts.data || hojeCurto();
+  function drawStamp(t, opts = {}) {
+    const quando = opts.quando || new Date().toISOString();
     const codigo = opts.codigo || '(gerado ao assinar)';
-    const W = 540, QR = 128, PAD = 8, TX = QR + 20, TW = W - TX - PAD, LH = 17, SCALE = 3;
-    const texto = `Documento assinado digitalmente de acordo com a ICP-Brasil, MP 2.200-2/2001, no sistema Procuradoria Digital, por ${user.nome}, CPF ${user.cpf}, certificado número de série ${user.certSerial} em ${data} e pode ser validado em ${VALIDACAO_URL}.`;
+    const W = 560, QR = 128, PAD = 8, TX = QR + 20, TW = W - TX - PAD, LH = 17, SCALE = 3;
+    const texto = `Documento assinado eletronicamente por ${t.nome}, CPF ${t.cpf}${t.cargo ? ', ' + t.cargo : ''}, em ${fmtDataHora(quando)}, no sistema Procuradoria Digital da Prefeitura Municipal de Canaã dos Carajás, nos termos da Lei nº 14.063/2020, com chave certificada pela ${AC_NOME}. A autenticidade pode ser conferida pelo QR code ou em Validar documento, no sistema, com o código abaixo.`;
     const c = document.createElement('canvas');
     const ctx = c.getContext('2d');
-    const font = '14px Arial, Helvetica, sans-serif';
+    const font = '13.5px Arial, Helvetica, sans-serif';
     ctx.font = font;
     const linhas = [];
     let atual = '';
@@ -2773,17 +2919,20 @@
       if (ctx.measureText(teste).width > TW && atual) { linhas.push(atual); atual = w; } else atual = teste;
     });
     if (atual) linhas.push(atual);
-    const H = Math.max(QR + PAD * 2, PAD + 4 + (linhas.length + 2) * LH + PAD);
+    const extra = [`Código de Acesso: ${codigo}`];
+    if (opts.impressao) extra.push(`Chave do signatário: ${opts.impressao.slice(0, 16)}`);
+    const H = Math.max(QR + PAD * 2, PAD + 4 + (linhas.length + 1 + extra.length) * LH + PAD);
     c.width = W * SCALE; c.height = H * SCALE;
     ctx.scale(SCALE, SCALE);
     ctx.fillStyle = '#fff';
     ctx.fillRect(0, 0, W, H);
     ctx.fillStyle = '#111';
-    ctx.font = font;
     ctx.textBaseline = 'top';
+    ctx.font = font;
     linhas.forEach((l, i) => ctx.fillText(l, TX, PAD + 2 + i * LH));
-    ctx.fillText(`Código de Acesso: ${codigo}`, TX, PAD + 2 + (linhas.length + 1) * LH);
-    drawQrInto(ctx, PAD, (H - QR) / 2, QR, `${VALIDACAO_URL}?codigo=${encodeURIComponent(opts.codigo || '')}`);
+    ctx.font = 'bold ' + font;
+    extra.forEach((l, i) => ctx.fillText(l, TX, PAD + 2 + (linhas.length + 1 + i) * LH));
+    drawQrInto(ctx, PAD, (H - QR) / 2, QR, `${VALIDACAO_BASE}#validar-${opts.codigo || ''}`);
     return c;
   }
   function drawQrInto(ctx, x, y, size, conteudo) {
@@ -2791,8 +2940,7 @@
       const q = window.qrcode(0, 'M');
       q.addData(conteudo);
       q.make();
-      const n = q.getModuleCount();
-      const cell = size / n;
+      const n = q.getModuleCount(), cell = size / n;
       ctx.fillStyle = '#111';
       for (let r = 0; r < n; r++) for (let col = 0; col < n; col++) {
         if (q.isDark(r, col)) ctx.fillRect(x + col * cell, y + r * cell, cell + 0.3, cell + 0.3);
@@ -2805,6 +2953,101 @@
     ctx.drawImage(tmp, x, y, size, size);
   }
 
+  // ----- Diálogo de assinatura (PIN) -----
+  let signConfirmAction = null, signUser = null, pinFalhas = 0, pinBloqueioAte = 0;
+  const sg = id => document.getElementById(id);
+  function openSignDialog({ title, sub, user, onConfirm }) {
+    signConfirmAction = onConfirm;
+    signUser = user;
+    const proprio = user === currentUser;
+    const entry = keystore[user.id];
+    sg('sign-modal-title').textContent = title;
+    sg('sign-modal-sub').textContent = sub;
+    sg('icp-nome-text').textContent = user.nome;
+    sg('icp-meta-text').textContent = entry ? `CPF ${user.cpf} · Certificado interno nº ${entry.cert.serie}` : `CPF ${user.cpf}`;
+    const semChave = proprio && !entry;
+    sg('sign-warn').hidden = !semChave;
+    sg('sign-pin-row').hidden = !proprio || semChave;
+    sg('sign-declare-row').hidden = semChave;
+    sg('sign-demo').hidden = proprio;
+    sg('sign-pin').value = '';
+    sg('sign-error').hidden = true;
+    sg('sign-declare-check').checked = false;
+    sg('sign-confirm').textContent = 'Assinar';
+    updateSignButton();
+    sg('sign-modal-overlay').classList.add('show');
+    if (proprio && !semChave) setTimeout(() => sg('sign-pin').focus(), 50);
+  }
+  function updateSignButton() {
+    const proprio = signUser === currentUser;
+    const pinOk = !proprio || sg('sign-pin').value.length >= 6;
+    sg('sign-confirm').disabled = !sg('sign-declare-check').checked || !pinOk || (proprio && !keystore[signUser.id]);
+  }
+  function openSignModal(doc) {
+    signTarget = doc;
+    openSignDialog({
+      title: `Assinar documento — ${doc.num}`,
+      sub: `${doc.objeto || doc.num} · ${doc.secretaria}`,
+      user: userFor(doc.responsavel),
+      onConfirm: chave => signInternalDoc(doc, chave),
+    });
+  }
+  function closeSignModal() {
+    sg('sign-modal-overlay').classList.remove('show');
+    signTarget = null;
+    signConfirmAction = null;
+  }
+  sg('sign-cancel').addEventListener('click', closeSignModal);
+  sg('sign-modal-overlay').addEventListener('click', e => { if (e.target.id === 'sign-modal-overlay') closeSignModal(); });
+  sg('sign-declare-check').addEventListener('change', updateSignButton);
+  sg('sign-pin').addEventListener('input', e => { e.target.value = e.target.value.replace(/\D/g, ''); updateSignButton(); });
+  sg('sign-pin').addEventListener('keydown', e => { if (e.key === 'Enter' && !sg('sign-confirm').disabled) sg('sign-confirm').click(); });
+  sg('sign-go-perfil').addEventListener('click', () => { closeSignModal(); showScreen('perfil'); });
+  sg('sign-confirm').addEventListener('click', async () => {
+    const user = signUser, action = signConfirmAction;
+    const erro = msg => { sg('sign-error').textContent = msg; sg('sign-error').hidden = false; };
+    if (Date.now() < pinBloqueioAte) { erro(`Muitas tentativas. Aguarde ${Math.ceil((pinBloqueioAte - Date.now()) / 1000)} s.`); return; }
+    sg('sign-confirm').disabled = true;
+    sg('sign-confirm').textContent = 'Assinando…';
+    try {
+      if (user !== currentUser && !keystore[user.id]) await gerarChave(user, null);
+      const chave = await desbloquear(user, sg('sign-pin').value);
+      pinFalhas = 0;
+      closeSignModal();
+      await action(chave);
+    } catch (e) {
+      sg('sign-confirm').textContent = 'Assinar';
+      if (user === currentUser && keystore[user.id] && e && e.name === 'OperationError') {
+        pinFalhas++;
+        if (pinFalhas >= 5) { pinBloqueioAte = Date.now() + 60000; pinFalhas = 0; erro('PIN incorreto 5 vezes. Assinatura bloqueada por 1 minuto.'); }
+        else erro(`PIN incorreto. Tentativa ${pinFalhas} de 5.`);
+      } else erro('Não foi possível assinar agora. Tente novamente.');
+      updateSignButton();
+    }
+  });
+
+  // ----- Assinatura de processo interno -----
+  function conteudoProcesso(doc) {
+    ensureDocContent(doc);
+    return { num: doc.num, objeto: doc.objeto, secretaria: doc.secretaria, modalidade: doc.modalidade, edital: doc._edital, fundamentacao: doc._fundamentacao, valor: doc._valor, parecer: doc._descritivo, responsavel: doc.responsavel };
+  }
+  async function signInternalDoc(doc, { key, cert }) {
+    const quando = new Date().toISOString();
+    const codigo = gerarCodigo();
+    const payload = { v: 1, tipo: 'processo', documento: `Processo ${doc.num}`, hashDocumento: hex(await sha256(canon(conteudoProcesso(doc)))), codigo, assinadoEm: quando, certificado: cert.serie };
+    const assinatura = await signBytes(key, canon(payload));
+    await registrar({ codigo, tipo: 'processo', ref: doc.num, documento: payload.documento, signatario: cert.titular.nome, assinadoEm: quando, hashDocumento: payload.hashDocumento, payload, assinatura, certificado: cert });
+    doc.assinatura = { codigo, quando, titular: cert.titular, impressao: cert.impressao };
+    doc.codigoAcesso = codigo;
+    doc.assinadoEm = fmtDataHora(quando);
+    doc.status = "Assinado";
+    doc.lead = doc.lead === "—" ? "0 dias" : doc.lead;
+    selectedAssinarDoc = null;
+    refreshAll();
+    renderRegistro();
+    showToast(`${doc.num} assinado. Código de acesso ${codigo}.`);
+  }
+
   // ===== Tela: Minha assinatura =====
   const pf = id => document.getElementById(id);
   function maskCpf(v) {
@@ -2812,79 +3055,99 @@
     return d.replace(/^(\d{3})(\d)/, '$1.$2').replace(/^(\d{3})\.(\d{3})(\d)/, '$1.$2.$3').replace(/\.(\d{3})(\d{1,2})$/, '.$1-$2');
   }
   function perfilFromForm() {
-    return {
-      nome: pf('pf-nome').value.trim(), cpf: pf('pf-cpf').value.trim(), cargo: pf('pf-cargo').value.trim(),
-      certSerial: pf('pf-serial').value.trim().toUpperCase(), ac: pf('pf-ac').value,
-      validade: pf('pf-validade').value, tipo: pf('pf-tipo').value,
-      provedor: pf('pf-provedor').value, nuvemVinculadoEm: currentUser.nuvemVinculadoEm,
-    };
+    return { nome: pf('pf-nome').value.trim(), cpf: pf('pf-cpf').value.trim(), cargo: pf('pf-cargo').value.trim(), matricula: pf('pf-matricula').value.trim() };
   }
   function fillPerfilForm() {
     pf('pf-nome').value = currentUser.nome;
     pf('pf-cpf').value = currentUser.cpf;
     pf('pf-cargo').value = currentUser.cargo || '';
-    pf('pf-serial').value = currentUser.certSerial;
-    pf('pf-ac').value = currentUser.ac;
-    pf('pf-validade').value = currentUser.validade || '';
-    pf('pf-tipo').value = currentUser.tipo;
-    pf('pf-provedor').value = currentUser.provedor;
-    renderCloudStatus();
+    pf('pf-matricula').value = currentUser.matricula || '';
     updatePerfilPreview();
+    renderChaveStatus();
   }
   function updatePerfilPreview() {
     const p = perfilFromForm();
-    pf('perfil-stamp').src = drawStamp({ nome: p.nome || '—', cpf: p.cpf || '—', certSerial: p.certSerial || '—' }).toDataURL('image/png');
+    const entry = keystore[currentUser.id];
+    pf('perfil-stamp').src = drawStamp({ nome: p.nome || '—', cpf: p.cpf || '—', cargo: p.cargo }, { impressao: entry && entry.cert.impressao }).toDataURL('image/png');
+  }
+  function renderChaveStatus() {
+    const entry = keystore[currentUser.id];
+    pf('pf-key-off').hidden = !!entry && !pf('pf-key-off').dataset.trocando;
+    pf('pf-key-on').hidden = !entry || !!pf('pf-key-off').dataset.trocando;
+    pf('pf-key-state').textContent = entry ? 'Ativa' : 'Não ativada';
+    pf('pf-key-state').classList.toggle('on', !!entry);
+    if (entry) {
+      const c = entry.cert;
+      pf('pf-key-kv').innerHTML = [['Nº de série', c.serie], ['Impressão da chave', c.impressao.replace(/(.{4})/g, '$1 ').trim()], ['Algoritmo', 'ECDSA P-256 com SHA-256'], ['Emitido em', fmtDataHora(c.emitidoEm)], ['Válido até', fmtData(c.validoAte)], ['Emissor', c.emissor]]
+        .map(([k, v]) => `<dt>${k}</dt><dd>${escapeHtml(v)}</dd>`).join('');
+    }
   }
   function updateTopbarUser() {
     document.querySelector('.tb-name').textContent = currentUser.nome;
     document.querySelector('.tb-role').textContent = currentUser.cargo || '';
     document.querySelector('.tb-avatar').textContent = avatarFor(currentUser.nome).initials;
   }
-  function renderCloudStatus() {
-    const nuvem = pf('pf-tipo').value.includes('nuvem');
-    pf('pf-cloud').hidden = !nuvem;
-    const st = pf('pf-cloud-status');
-    st.classList.toggle('on', !!currentUser.nuvemVinculadoEm);
-    st.textContent = currentUser.nuvemVinculadoEm ? `Vinculado a ${currentUser.provedor} em ${currentUser.nuvemVinculadoEm} (simulação)` : 'Não vinculado';
-    pf('pf-vincular').textContent = currentUser.nuvemVinculadoEm ? 'Desvincular' : 'Vincular certificado';
-  }
-  pf('pf-tipo').addEventListener('change', renderCloudStatus);
-  pf('pf-provedor').addEventListener('change', () => { if (currentUser.nuvemVinculadoEm) { currentUser.nuvemVinculadoEm = null; renderCloudStatus(); } });
-  pf('pf-vincular').addEventListener('click', () => {
-    currentUser.provedor = pf('pf-provedor').value;
-    currentUser.tipo = pf('pf-tipo').value;
-    currentUser.nuvemVinculadoEm = currentUser.nuvemVinculadoEm ? null : hojeCurto();
-    try { localStorage.setItem(PERFIL_KEY, JSON.stringify(perfilFromForm())); } catch (err) { /* sem armazenamento local */ }
-    renderCloudStatus();
-    showToast(currentUser.nuvemVinculadoEm ? `Certificado em nuvem vinculado: ${currentUser.provedor}.` : 'Certificado em nuvem desvinculado.');
-  });
   pf('pf-cpf').addEventListener('input', e => { e.target.value = maskCpf(e.target.value); });
   pf('perfil-form').addEventListener('input', updatePerfilPreview);
-  pf('perfil-form').addEventListener('submit', e => {
+  pf('perfil-form').addEventListener('submit', async e => {
     e.preventDefault();
     const p = perfilFromForm();
     const erros = [];
     if (p.nome.split(/\s+/).length < 2) erros.push('informe o nome completo');
     if (p.cpf.replace(/\D/g, '').length !== 11) erros.push('o CPF precisa ter 11 dígitos');
-    if (p.certSerial.length < 6) erros.push('o nº de série do certificado parece incompleto');
     pf('pf-error').hidden = !erros.length;
     if (erros.length) { pf('pf-error').textContent = 'Corrija antes de salvar: ' + erros.join('; ') + '.'; return; }
     const antigo = currentUser.nome;
     Object.assign(currentUser, p);
     if (antigo !== p.nome) DOCS.forEach(d => { if (d.responsavel === antigo) d.responsavel = p.nome; });
-    try { localStorage.setItem(PERFIL_KEY, JSON.stringify(p)); } catch (err) { /* sem armazenamento local */ }
+    store.set(PERFIL_KEY, p);
+    await reemitirSeMudou(currentUser);
     updateTopbarUser();
     renderUsersList();
     renderSelects();
     refreshAll();
+    renderChaveStatus();
+    updatePerfilPreview();
     pf('pf-saved').textContent = `Salvo às ${new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' })}`;
-    showToast('Dados da assinatura atualizados.');
+    showToast(keystore[currentUser.id] ? 'Dados salvos. Certificado interno reemitido com os dados novos.' : 'Dados salvos.');
+  });
+  pf('pf-key-new').addEventListener('click', () => {
+    pf('pf-key-off').dataset.trocando = '1';
+    pf('pf-key-title').textContent = 'Gerar nova chave';
+    pf('pf-key-cancel').hidden = false;
+    renderChaveStatus();
+  });
+  pf('pf-key-cancel').addEventListener('click', () => {
+    delete pf('pf-key-off').dataset.trocando;
+    pf('pf-key-cancel').hidden = true;
+    pf('pf-key-error').hidden = true;
+    renderChaveStatus();
+  });
+  ['pf-pin', 'pf-pin2'].forEach(id => pf(id).addEventListener('input', e => { e.target.value = e.target.value.replace(/\D/g, ''); }));
+  pf('pf-key-activate').addEventListener('click', async () => {
+    const pin = pf('pf-pin').value, pin2 = pf('pf-pin2').value;
+    const erro = m => { pf('pf-key-error').textContent = m; pf('pf-key-error').hidden = false; };
+    if (pin.length < 6) return erro('O PIN precisa ter pelo menos 6 dígitos.');
+    if (/^(\d)\1+$/.test(pin) || '0123456789'.includes(pin) || '9876543210'.includes(pin)) return erro('Evite PIN com números repetidos ou em sequência.');
+    if (pin !== pin2) return erro('Os dois PINs não conferem.');
+    pf('pf-key-error').hidden = true;
+    pf('pf-key-activate').disabled = true;
+    pf('pf-key-activate').textContent = 'Gerando chave…';
+    await gerarChave(currentUser, pin);
+    pf('pf-pin').value = pf('pf-pin2').value = '';
+    delete pf('pf-key-off').dataset.trocando;
+    pf('pf-key-cancel').hidden = true;
+    pf('pf-key-activate').disabled = false;
+    pf('pf-key-activate').textContent = 'Ativar assinatura';
+    renderChaveStatus();
+    updatePerfilPreview();
+    showToast('Assinatura ativada. Guarde seu PIN: ele não pode ser recuperado.');
   });
   document.querySelector('.tb-user').addEventListener('click', () => showScreen('perfil'));
 
-  // ===== Tela: Assinar PDF enviado (posicionamento por clique ou arraste, como no gov.br) =====
-  const STAMP_W_PT = 230;
-  const pdfs = { file: null, bytes: null, doc: null, pages: [], pos: null, box: null, signed: null, history: [] };
+  // ===== Tela: Assinar PDF enviado (posicionamento por clique ou arraste) =====
+  const STAMP_W_PT = 240;
+  const pdfs = { file: null, bytes: null, doc: null, pages: [], pos: null, box: null, signed: null };
   let pdfjsReady = null;
   function ensurePdfLibs() {
     if (!pdfjsReady) {
@@ -2892,9 +3155,7 @@
         loadScript(CDN + 'pdf.js/3.11.174/pdf.min.js').then(() => loadScript(CDN + 'pdf.js/3.11.174/pdf.worker.min.js')),
         loadScript(CDN + 'pdf-lib/1.17.1/pdf-lib.min.js'),
         ensureQr(),
-      ]).then(() => {
-        window.pdfjsLib.GlobalWorkerOptions.workerSrc = CDN + 'pdf.js/3.11.174/pdf.worker.min.js';
-      });
+      ]).then(() => { window.pdfjsLib.GlobalWorkerOptions.workerSrc = CDN + 'pdf.js/3.11.174/pdf.worker.min.js'; });
       pdfjsReady.catch(() => { pdfjsReady = null; });
     }
     return pdfjsReady;
@@ -2903,10 +3164,7 @@
     ['upload', 'place', 'done'].forEach(s => { pf('pdfs-step-' + s).hidden = s !== name; });
     window.scrollTo(0, 0);
   }
-  function pdfsError(msg) {
-    pf('pdfs-error').hidden = !msg;
-    pf('pdfs-error').textContent = msg || '';
-  }
+  function pdfsError(msg) { pf('pdfs-error').hidden = !msg; pf('pdfs-error').textContent = msg || ''; }
 
   async function renderPdfPages(pdfDoc, container, onlyPage) {
     container.innerHTML = '';
@@ -2920,7 +3178,6 @@
       const vp = page.getViewport({ scale: maxW / base.width });
       const wrap = document.createElement('div');
       wrap.className = 'pdf-pg';
-      wrap.dataset.i = i;
       wrap.style.width = vp.width + 'px';
       wrap.style.height = vp.height + 'px';
       const cv = document.createElement('canvas');
@@ -2937,14 +3194,22 @@
     }
     return out;
   }
+  function splitAssinatura(bytes) {
+    const txt = new TextDecoder('latin1').decode(bytes);
+    const idx = txt.lastIndexOf('\n' + SIG_MARK);
+    if (idx < 0) return { base: bytes, pacote: null };
+    try {
+      const linha = txt.slice(idx + 1 + SIG_MARK.length).split('\n')[0].trim();
+      return { base: bytes.slice(0, idx), pacote: JSON.parse(new TextDecoder().decode(unb64(linha))) };
+    } catch (e) { return { base: bytes.slice(0, idx), pacote: null, corrompido: true }; }
+  }
 
   async function openPdfFile(file) {
     pdfsError('');
     if (!file) return;
     if (file.type !== 'application/pdf' && !/\.pdf$/i.test(file.name)) { pdfsError('Esse arquivo não é um PDF. Escolha um arquivo .pdf.'); return; }
-    pdfs.file = file;
-    pdfs.pos = null;
-    pdfs.box = null;
+    if (!keystore[currentUser.id]) { pdfsError('Ative sua assinatura em Minha assinatura antes de assinar PDFs.'); return; }
+    pdfs.file = file; pdfs.pos = null; pdfs.box = null;
     pf('pdfs-filename').textContent = file.name;
     pf('pdfs-meta').textContent = `${(file.size / 1024 / 1024).toFixed(2).replace('.', ',')} MB`;
     pf('pdfs-signer').textContent = `${currentUser.nome} · CPF ${currentUser.cpf}`;
@@ -2954,8 +3219,9 @@
     pdfsStep('place');
     try {
       await ensurePdfLibs();
-      pf('pdfs-stamp-preview').src = drawStamp(currentUser).toDataURL('image/png');
+      pf('pdfs-stamp-preview').src = drawStamp(titularDe(currentUser), { impressao: keystore[currentUser.id].cert.impressao }).toDataURL('image/png');
       pdfs.bytes = new Uint8Array(await file.arrayBuffer());
+      if (splitAssinatura(pdfs.bytes).pacote) pdfsError('');
       pdfs.doc = await window.pdfjsLib.getDocument({ data: pdfs.bytes.slice() }).promise;
       pf('pdfs-meta').textContent += ` · ${pdfs.doc.numPages} página${pdfs.doc.numPages > 1 ? 's' : ''}`;
       pdfs.pages = await renderPdfPages(pdfs.doc, pf('pdfs-pages'));
@@ -2969,25 +3235,18 @@
       pdfsError(/password/i.test(String(err && err.name) + err) ? 'Esse PDF é protegido por senha. Remova a proteção e envie novamente.' : 'Não foi possível abrir esse PDF. Verifique se o arquivo não está corrompido ou se a conexão está ativa.');
     }
   }
-
   function sigSize(p) {
     const img = pf('pdfs-stamp-preview');
     const aspect = (img.naturalHeight || 1) / (img.naturalWidth || 1);
-    const w = STAMP_W_PT / p.wPt;
-    return { w, h: (STAMP_W_PT * aspect) / p.hPt };
+    return { w: STAMP_W_PT / p.wPt, h: (STAMP_W_PT * aspect) / p.hPt };
   }
   function placeSig(p, fx, fy, centered) {
     const { w, h } = sigSize(p);
-    let x = centered ? fx - w / 2 : fx;
-    let y = centered ? fy - h / 2 : fy;
-    x = Math.min(Math.max(x, 0), 1 - w);
-    y = Math.min(Math.max(y, 0), 1 - h);
+    const x = Math.min(Math.max(centered ? fx - w / 2 : fx, 0), 1 - w);
+    const y = Math.min(Math.max(centered ? fy - h / 2 : fy, 0), 1 - h);
     if (!pdfs.box) pdfs.box = makeSigBox();
     if (pdfs.box.parentElement !== p.el) p.el.appendChild(pdfs.box);
-    pdfs.box.style.left = x * 100 + '%';
-    pdfs.box.style.top = y * 100 + '%';
-    pdfs.box.style.width = w * 100 + '%';
-    pdfs.box.style.height = h * 100 + '%';
+    Object.assign(pdfs.box.style, { left: x * 100 + '%', top: y * 100 + '%', width: w * 100 + '%', height: h * 100 + '%' });
     pdfs.pos = { page: p.i, x, y };
     pf('pdfs-pos').textContent = `Página ${p.i + 1} de ${pdfs.pages.length} · posição definida`;
     pf('pdfs-sign').disabled = false;
@@ -3016,58 +3275,55 @@
       const r = p.el.getBoundingClientRect();
       placeSig(p, (e.clientX - grab.dx - r.left) / r.width, (e.clientY - grab.dy - r.top) / r.height, false);
     });
-    const drop = () => { grab = null; box.classList.remove('dragging'); };
-    box.addEventListener('pointerup', drop);
-    box.addEventListener('pointercancel', drop);
+    const soltar = () => { grab = null; box.classList.remove('dragging'); };
+    box.addEventListener('pointerup', soltar);
+    box.addEventListener('pointercancel', soltar);
     return box;
   }
 
-  async function signUploadedPdf() {
+  async function signUploadedPdf({ key, cert }) {
     const pos = pdfs.pos;
     const page = pdfs.pages.find(p => p.i === pos.page);
-    const data = hojeCurto();
-    const codigo = genAccessCode();
-    const stamp = drawStamp(currentUser, { data, codigo });
+    const quando = new Date().toISOString();
+    const codigo = gerarCodigo();
+    const stamp = drawStamp(cert.titular, { quando, codigo, impressao: cert.impressao });
     const pngBytes = new Uint8Array(await (await new Promise(r => stamp.toBlob(r, 'image/png'))).arrayBuffer());
-    const pdfDoc = await window.PDFLib.PDFDocument.load(pdfs.bytes.slice(), { ignoreEncryption: true });
+    const pdfDoc = await window.PDFLib.PDFDocument.load(splitAssinatura(pdfs.bytes).base.slice(), { ignoreEncryption: true });
     const pg = pdfDoc.getPage(pos.page);
     const png = await pdfDoc.embedPng(pngBytes);
     const w = STAMP_W_PT * (pg.getWidth() / page.wPt);
     const h = w * (stamp.height / stamp.width);
     pg.drawImage(png, { x: pos.x * pg.getWidth(), y: pg.getHeight() - pos.y * pg.getHeight() - h, width: w, height: h });
-    pdfDoc.setSubject(`Assinado digitalmente por ${currentUser.nome} — Código de Acesso ${codigo}`);
-    pdfDoc.setModificationDate(new Date());
-    const out = await pdfDoc.save();
+    pdfDoc.setSubject(`Assinado eletronicamente por ${cert.titular.nome} no sistema Procuradoria Digital. Código de acesso ${codigo}.`);
+    pdfDoc.setKeywords(['Procuradoria Digital', 'assinatura eletrônica', codigo]);
+    pdfDoc.setModificationDate(new Date(quando));
+    const base = await pdfDoc.save();
     const nome = pdfs.file.name.replace(/\.pdf$/i, '') + '_assinado.pdf';
-    pdfs.signed = { bytes: out, nome, codigo, data, pagina: pos.page + 1 };
-    pdfs.history.unshift({ arquivo: nome, por: currentUser.nome, data: new Date().toLocaleString('pt-BR', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' }), codigo });
-    renderPdfHistory();
+    const payload = { v: 1, tipo: 'pdf', documento: nome, hashDocumento: hex(await sha256(base)), codigo, assinadoEm: quando, pagina: pos.page + 1, certificado: cert.serie };
+    const assinatura = await signBytes(key, canon(payload));
+    const cauda = enc.encode('\n' + SIG_MARK + b64(enc.encode(JSON.stringify({ payload, assinatura, certificado: cert }))) + '\n%%EOF\n');
+    const out = new Uint8Array(base.length + cauda.length);
+    out.set(base); out.set(cauda, base.length);
+    await registrar({ codigo, tipo: 'pdf', ref: nome, documento: nome, signatario: cert.titular.nome, assinadoEm: quando, hashDocumento: payload.hashDocumento, payload, assinatura, certificado: cert });
+    pdfs.signed = { bytes: out, nome };
+    renderRegistro();
 
     pf('pdfs-done-name').textContent = nome;
     pf('pdfs-done-meta').textContent = `Página ${pos.page + 1} com a assinatura`;
-    const kv = [['Arquivo', nome], ['Assinado por', currentUser.nome], ['CPF', currentUser.cpf], ['Certificado', `${currentUser.certSerial} · ${currentUser.ac}`], ['Data', data], ['Código de acesso', codigo]];
+    const kv = [['Arquivo', nome], ['Assinado por', cert.titular.nome], ['CPF', cert.titular.cpf], ['Data e hora', fmtDataHora(quando)], ['Código de acesso', codigo], ['Hash do documento (SHA-256)', payload.hashDocumento], ['Certificado interno', cert.serie]];
     pf('pdfs-done-kv').innerHTML = kv.map(([k, v]) => `<dt>${k}</dt><dd>${escapeHtml(v)}</dd>`).join('');
     pf('pdfs-dl-note').hidden = true;
     pdfsStep('done');
-    const signedDoc = await window.pdfjsLib.getDocument({ data: out.slice() }).promise;
+    const signedDoc = await window.pdfjsLib.getDocument({ data: base.slice() }).promise;
     await renderPdfPages(signedDoc, pf('pdfs-done-pages'), pos.page);
-    showToast(`${pdfs.file.name} assinado digitalmente.`);
-  }
-  function escapeHtml(v) {
-    return String(v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-  }
-  function renderPdfHistory() {
-    pf('pdfs-hist-count').textContent = pdfs.history.length;
-    pf('pdfs-hist').innerHTML = pdfs.history.length
-      ? pdfs.history.map(h => `<tr><td class="dt-proc"><div class="obj">${escapeHtml(h.arquivo)}</div></td><td class="dt-sec">${escapeHtml(h.por)}</td><td class="num" style="text-align:left">${h.data}</td><td class="dt-sec">${h.codigo}</td></tr>`).join('')
-      : '<tr><td colspan="4" class="dt-empty">Nenhum PDF assinado ainda.</td></tr>';
+    showToast(`${pdfs.file.name} assinado. Código de acesso ${codigo}.`);
   }
 
-  const drop = pf('pdfs-drop');
+  const dropPdf = pf('pdfs-drop');
   pf('pdfs-file').addEventListener('change', e => { openPdfFile(e.target.files[0]); e.target.value = ''; });
-  ['dragenter', 'dragover'].forEach(ev => drop.addEventListener(ev, e => { e.preventDefault(); drop.classList.add('over'); }));
-  ['dragleave', 'drop'].forEach(ev => drop.addEventListener(ev, e => { e.preventDefault(); drop.classList.remove('over'); }));
-  drop.addEventListener('drop', e => openPdfFile(e.dataTransfer.files[0]));
+  ['dragenter', 'dragover'].forEach(ev => dropPdf.addEventListener(ev, e => { e.preventDefault(); dropPdf.classList.add('over'); }));
+  ['dragleave', 'drop'].forEach(ev => dropPdf.addEventListener(ev, e => { e.preventDefault(); dropPdf.classList.remove('over'); }));
+  dropPdf.addEventListener('drop', e => openPdfFile(e.dataTransfer.files[0]));
   pf('pdfs-change').addEventListener('click', () => pf('pdfs-file').click());
   pf('pdfs-cancel').addEventListener('click', () => pdfsStep('upload'));
   pf('pdfs-again').addEventListener('click', () => pdfsStep('upload'));
@@ -3077,26 +3333,135 @@
       title: 'Assinar PDF',
       sub: `${pdfs.file.name} · página ${pdfs.pos.page + 1}`,
       user: currentUser,
-      onConfirm: () => signUploadedPdf().catch(() => showToast('Não foi possível assinar esse PDF.')),
+      onConfirm: chave => signUploadedPdf(chave).catch(() => showToast('Não foi possível assinar esse PDF.')),
     });
   });
-  pf('pdfs-download').addEventListener('click', async () => {
-    if (!pdfs.signed) return;
-    const note = pf('pdfs-dl-note');
+  async function baixar(nome, bytes, noteEl) {
     try {
       const dl = window.claude && window.claude.use ? await window.claude.use('downloads') : null;
       if (!dl) throw new Error('indisponível');
-      await dl.save({ filename: pdfs.signed.nome, data: new Blob([pdfs.signed.bytes], { type: 'application/pdf' }) });
-      note.hidden = true;
+      await dl.save({ filename: nome, data: new Blob([bytes], { type: 'application/pdf' }) });
+      if (noteEl) noteEl.hidden = true;
     } catch (err) {
-      note.hidden = false;
-      note.textContent = 'O download não foi concluído nesta visualização. No sistema final o PDF assinado também fica salvo no repositório do processo.';
+      if (noteEl) { noteEl.hidden = false; noteEl.textContent = 'O download não foi concluído nesta visualização. No sistema final o PDF assinado também fica salvo no repositório do processo.'; }
     }
-  });
+  }
+  pf('pdfs-download').addEventListener('click', () => { if (pdfs.signed) baixar(pdfs.signed.nome, pdfs.signed.bytes, pf('pdfs-dl-note')); });
 
-  ensureQr().then(() => { fillPerfilForm(); });
+  // ===== Tela: Validar documento =====
+  const CHECKS = ['integridade', 'autoria', 'certificado', 'registro'];
+  const CHECK_NOMES = { integridade: 'Integridade do conteúdo', autoria: 'Autoria da assinatura', certificado: 'Certificado do signatário', registro: 'Livro de registros' };
+  function renderVeredito(r) {
+    const el = pf('val-result');
+    const titulos = { ok: 'Documento autêntico', alterado: 'Documento alterado depois da assinatura', invalido: 'Assinatura não reconhecida', ausente: 'Sem assinatura da Procuradoria Digital' };
+    const p = r.pacote;
+    const det = p ? [
+      ['Signatário', p.certificado.titular.nome], ['CPF', mascaraCpf(p.certificado.titular.cpf)], ['Cargo', p.certificado.titular.cargo || '—'],
+      ['Data e hora', fmtDataHora(p.payload.assinadoEm)], ['Documento', p.payload.documento], ['Código de acesso', p.payload.codigo],
+      ['Hash assinado (SHA-256)', p.payload.hashDocumento], ['Certificado interno', `${p.certificado.serie} · chave ${p.certificado.impressao.slice(0, 16)}`],
+    ] : [];
+    el.innerHTML = `
+      <div class="val-banner ${r.estado}">
+        <span class="vb-ic" aria-hidden="true">${r.estado === 'ok' ? '✓' : r.estado === 'alterado' ? '!' : '×'}</span>
+        <div><div class="vb-t">${titulos[r.estado]}</div><div class="vb-s">${escapeHtml(r.resumo)}</div></div>
+      </div>
+      ${r.checks ? `<ul class="val-checks">${CHECKS.filter(k => r.checks[k]).map(k => `<li class="${r.checks[k].ok === true ? 'ok' : r.checks[k].ok === false ? 'bad' : 'na'}"><b>${CHECK_NOMES[k]}</b><span>${escapeHtml(r.checks[k].msg)}</span></li>`).join('')}</ul>` : ''}
+      ${det.length ? `<dl class="kv val-kv">${det.map(([k, v]) => `<dt>${k}</dt><dd>${escapeHtml(v)}</dd>`).join('')}</dl>` : ''}`;
+    el.scrollIntoView({ block: 'start', behavior: 'smooth' });
+  }
+  async function conferirPacote(pacote, hashAtual) {
+    const { payload, assinatura, certificado } = pacote;
+    const checks = {};
+    checks.integridade = hashAtual == null
+      ? { ok: null, msg: 'Para conferir o conteúdo, valide pelo arquivo PDF.' }
+      : hashAtual === payload.hashDocumento
+        ? { ok: true, msg: 'O conteúdo é idêntico ao que foi assinado (SHA-256 confere).' }
+        : { ok: false, msg: 'O conteúdo foi modificado depois da assinatura: o SHA-256 não confere.' };
+    const autoria = await verifyText(certificado.chave, canon(payload), assinatura) && payload.certificado === certificado.serie;
+    checks.autoria = autoria ? { ok: true, msg: `Assinatura ECDSA confere com a chave de ${certificado.titular.nome}.` } : { ok: false, msg: 'A assinatura não confere com a chave do signatário.' };
+    checks.certificado = await verificarCertificado(certificado, payload.assinadoEm);
+    const rec = registro.find(x => x.codigo === payload.codigo);
+    const quebra = await verificarCadeia();
+    checks.registro = !rec
+      ? { ok: null, msg: 'Assinatura não consta no registro deste ambiente. Em produção o registro é central e essa consulta é obrigatória.' }
+      : rec.assinatura !== assinatura
+        ? { ok: false, msg: 'O código existe no registro, mas com outra assinatura.' }
+        : quebra && quebra <= rec.n
+          ? { ok: false, msg: `O livro de registros foi adulterado a partir do registro nº ${quebra}.` }
+          : { ok: true, msg: `Registro nº ${rec.n} de ${registro.length}, cadeia de registros íntegra.` };
+    const falhou = k => checks[k].ok === false;
+    const estado = falhou('autoria') || falhou('certificado') || falhou('registro') ? 'invalido' : falhou('integridade') ? 'alterado' : 'ok';
+    const resumo = estado === 'ok' ? `Assinado por ${certificado.titular.nome} em ${fmtDataHora(payload.assinadoEm)}.`
+      : estado === 'alterado' ? `A assinatura de ${certificado.titular.nome} é verdadeira, mas o arquivo não é mais o mesmo que foi assinado.`
+      : 'Este documento não deve ser aceito como assinado pela Procuradoria.';
+    return { estado, resumo, checks, pacote };
+  }
+  async function validarArquivo(file) {
+    if (!file) return;
+    pf('val-result').innerHTML = '<div class="dt-empty">Verificando…</div>';
+    const bytes = new Uint8Array(await file.arrayBuffer());
+    const { base, pacote, corrompido } = splitAssinatura(bytes);
+    if (pacote) { renderVeredito(await conferirPacote(pacote, hex(await sha256(base)))); return; }
+    const hash = hex(await sha256(bytes));
+    const rec = registro.find(x => x.hashDocumento === hash);
+    if (rec) { renderVeredito(await conferirPacote(rec, hash)); return; }
+    renderVeredito({ estado: corrompido ? 'invalido' : 'ausente', resumo: corrompido ? 'O bloco de assinatura do arquivo está danificado.' : `"${file.name}" não tem assinatura emitida por este sistema.` });
+  }
+  async function validarCodigo(raw) {
+    const limpo = raw.toUpperCase().replace(/[^A-Z0-9]/g, '');
+    const codigo = limpo.length === 8 ? limpo.slice(0, 4) + '-' + limpo.slice(4) : raw.toUpperCase().trim();
+    pf('val-code').value = codigo;
+    const rec = registro.find(x => x.codigo === codigo);
+    if (!rec) { renderVeredito({ estado: 'ausente', resumo: `Nenhuma assinatura com o código ${codigo} foi encontrada no registro.` }); return; }
+    let hashAtual = null;
+    if (rec.tipo === 'processo') { const d = DOCS.find(x => x.num === rec.ref); if (d) hashAtual = hex(await sha256(canon(conteudoProcesso(d)))); }
+    const r = await conferirPacote(rec, hashAtual);
+    if (rec.tipo === 'processo' && hashAtual != null) r.checks.integridade.msg = r.checks.integridade.ok ? 'O processo no sistema está idêntico ao que foi assinado.' : 'O processo foi editado no sistema depois da assinatura.';
+    renderVeredito(r);
+  }
+  function setValTab(t) {
+    document.querySelectorAll('#val-tabs .dt-tab').forEach(b => b.classList.toggle('active', b.dataset.v === t));
+    pf('val-arquivo').hidden = t !== 'arquivo';
+    pf('val-code-form').hidden = t !== 'codigo';
+    pf('val-result').innerHTML = '';
+  }
+  async function renderRegistro() {
+    pf('reg-count').textContent = registro.length;
+    const quebra = await verificarCadeia();
+    pf('reg-chain').className = 'reg-chain ' + (quebra ? 'bad' : 'ok');
+    pf('reg-chain').textContent = !registro.length ? 'Nenhuma assinatura registrada ainda.' : quebra ? `Cadeia adulterada a partir do registro nº ${quebra}.` : `Cadeia íntegra: ${registro.length} registro${registro.length > 1 ? 's' : ''} encadeado${registro.length > 1 ? 's' : ''}.`;
+    pf('reg-body').innerHTML = registro.length ? registro.slice().reverse().map(r => `
+      <tr class="clickable" data-c="${escapeHtml(r.codigo)}">
+        <td class="num" style="text-align:left">${r.n}</td>
+        <td class="dt-proc"><div class="id">${escapeHtml(r.codigo)}</div><div class="obj">${escapeHtml(r.documento)}</div></td>
+        <td class="dt-sec">${escapeHtml(r.signatario)}</td>
+        <td class="dt-sec">${fmtDataHora(r.assinadoEm)}</td>
+        <td class="mono">${r.hashRegistro.slice(0, 12)}…</td>
+      </tr>`).join('') : '<tr><td colspan="5" class="dt-empty">As assinaturas feitas no sistema aparecem aqui.</td></tr>';
+    pf('reg-body').querySelectorAll('tr[data-c]').forEach(tr => tr.addEventListener('click', () => { setValTab('codigo'); validarCodigo(tr.dataset.c); window.scrollTo(0, 0); }));
+  }
+  document.querySelectorAll('#val-tabs .dt-tab').forEach(b => b.addEventListener('click', () => setValTab(b.dataset.v)));
+  const dropVal = pf('val-drop');
+  pf('val-file').addEventListener('change', e => { validarArquivo(e.target.files[0]); e.target.value = ''; });
+  ['dragenter', 'dragover'].forEach(ev => dropVal.addEventListener(ev, e => { e.preventDefault(); dropVal.classList.add('over'); }));
+  ['dragleave', 'drop'].forEach(ev => dropVal.addEventListener(ev, e => { e.preventDefault(); dropVal.classList.remove('over'); }));
+  dropVal.addEventListener('drop', e => validarArquivo(e.dataTransfer.files[0]));
+  pf('val-code-form').addEventListener('submit', e => { e.preventDefault(); validarCodigo(pf('val-code').value); });
+
+  function abrirPeloEndereco() {
+    const m = location.hash.match(/^#validar-([A-Z0-9-]+)$/i);
+    if (!m) return;
+    showScreen('validar');
+    setValTab('codigo');
+    validarCodigo(m[1]);
+  }
+  window.addEventListener('hashchange', abrirPeloEndereco);
+
+  ensureQr().then(() => { updatePerfilPreview(); });
   fillPerfilForm();
   updateTopbarUser();
+  renderRegistro();
+  abrirPeloEndereco();
 </script>
 
 </body>
