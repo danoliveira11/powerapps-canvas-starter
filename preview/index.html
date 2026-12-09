@@ -183,6 +183,47 @@
   .kpi .k-legend span { display: inline-flex; align-items: center; gap: 5px; }
   .kpi .k-legend span::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--c); }
   @media (max-width: 1100px) { .work-split { grid-template-columns: 1fr; } .kpis { grid-template-columns: repeat(2, 1fr); } .kpi:nth-child(3) { border-left: none; } }
+  /* ===== Assinatura: carimbo, cadastro e assinatura de PDF enviado ===== */
+  [hidden] { display: none !important; }
+  .side-section { margin: var(--space-5) var(--space-3) var(--space-2); font-size: 11px; color: rgba(255,255,255,.4); }
+  .tb-user { cursor: pointer; }
+  .stamp-img { display: block; width: 100%; height: auto; border: 1px solid var(--border); border-radius: 4px; background: #fff; }
+  .stamp-img--paper { padding: 10px; }
+  .work-split.work-split--wide { grid-template-columns: minmax(0, 1fr) minmax(360px, 460px); }
+  .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-4); }
+  .form-grid label.field { margin: 0; }
+  .form-grid .span-2 { grid-column: span 2; }
+  .field-error, .dz-error { color: var(--danger); font-size: var(--text-xs); margin: 0; }
+  .dz-error { margin-top: var(--space-3); }
+  .pf-saved { font-size: 12px; color: var(--gray-500); }
+  .pdfs-note { font-size: 12px; color: var(--gray-500); margin: var(--space-3) 0 0; line-height: 1.5; }
+  .dropzone { display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center; padding: 48px 24px; border: 1.5px dashed var(--gray-300); border-radius: var(--radius-md); background: var(--gray-0); cursor: pointer; transition: border-color .15s, background .15s; }
+  .dropzone:hover, .dropzone.over { border-color: var(--navy); background: var(--navy-tint); }
+  .dz-icon { color: var(--gray-400); margin-bottom: 6px; }
+  .dz-icon svg { width: 36px; height: 36px; }
+  .dz-title { font-size: var(--text-md); font-weight: 600; color: var(--gray-900); }
+  .dz-title u { color: var(--navy-700); text-underline-offset: 3px; }
+  .dz-sub { font-size: var(--text-xs); color: var(--gray-500); }
+  .pdf-stage { background: var(--gray-100); border: 1px solid var(--border); border-radius: var(--radius-md); overflow: hidden; }
+  .pdf-stage-bar { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); padding: 10px var(--space-4); background: var(--gray-0); border-bottom: 1px solid var(--border); }
+  .psb-file { display: flex; flex-direction: column; min-width: 0; font-size: var(--text-sm); font-weight: 600; }
+  .psb-file span:first-child { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .psb-meta { font-size: 12px; font-weight: 400; color: var(--gray-500); }
+  .btn-sm { min-height: 32px; padding: 4px 12px; font-size: 12.5px; }
+  .pdf-pages { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: var(--space-4); max-height: 78vh; overflow-y: auto; }
+  .pdf-pg-num { font-size: 11.5px; color: var(--gray-500); align-self: center; margin-top: 6px; }
+  .pdf-pg { position: relative; background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,.15); cursor: crosshair; flex-shrink: 0; }
+  .pdf-pg canvas { display: block; width: 100%; height: 100%; }
+  .sig-box { position: absolute; outline: 2px solid var(--navy); outline-offset: 1px; background: #fff; cursor: grab; touch-action: none; box-shadow: 0 4px 14px rgba(0,0,0,.18); }
+  .sig-box.dragging { cursor: grabbing; opacity: .9; }
+  .sig-box img { width: 100%; height: 100%; display: block; pointer-events: none; user-select: none; }
+  .pdfs-steps { margin: var(--space-4) 0 0; padding-left: 18px; font-size: 13px; color: var(--gray-700); line-height: 1.7; }
+  .pdfs-pos { margin-top: var(--space-3); font-size: 12.5px; color: var(--gray-500); }
+  .kv { display: grid; grid-template-columns: auto 1fr; gap: 8px 16px; margin: 0; font-size: 13px; }
+  .kv dt { color: var(--gray-500); }
+  .kv dd { margin: 0; color: var(--gray-900); overflow-wrap: anywhere; }
+  .icp-stamp-img { display: block; width: 360px; max-width: 100%; height: auto; }
+  @media (max-width: 700px) { .form-grid { grid-template-columns: 1fr; } .form-grid .span-2 { grid-column: auto; } }
   /* ===== Layout interno do app: sidebar + topbar ===== */
   .app-layout { display: flex; min-height: 100vh; align-items: stretch; }
   .app-sidebar {
@@ -1424,8 +1465,11 @@
       <button data-screen="solicitacoes" class="active"><span class="side-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/></svg></span><span>Solicitações</span></button>
       <button data-screen="criacao"><span class="side-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5z"/><path d="M14 2v6h6"/><path d="M9 13h6"/><path d="M9 17h6"/></svg></span><span>Criar Documento</span></button>
       <button data-screen="assinar"><span class="side-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z"/></svg></span><span>Assinar</span></button>
+      <button data-screen="assinar-pdf"><span class="side-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M8 17c1.5-2 2.5-2 3.5 0s2 2 3.5-1"/></svg></span><span>Assinar PDF</span></button>
       <button data-screen="crm"><span class="side-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="7" r="4"/><path d="M2 21v-2a4 4 0 0 1 4-4h6a4 4 0 0 1 4 4v2"/><path d="M19.5 7.5a3 3 0 0 1 0 5.9"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/></svg></span><span>CRM</span></button>
       <button data-screen="controle"><span class="side-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></span><span>Controle Geral</span></button>
+      <div class="side-section">Minha conta</div>
+      <button data-screen="perfil"><span class="side-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="11" r="2.5"/><path d="M5.5 17c.7-1.8 2-2.7 3.5-2.7s2.8.9 3.5 2.7"/><path d="M15 10h3"/><path d="M15 14h3"/></svg></span><span>Minha assinatura</span></button>
     </nav>
     <div class="side-foot">
       <button type="button" class="side-back" id="btn-back-to-site"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>Site institucional</button>
@@ -1745,6 +1789,143 @@
         </label>
       </div>
       <div class="panel-foot"><div class="panel-actions"><span class="spacer"></span><button class="btn btn-primary" id="btn-salvar-nivel">Salvar alteração</button></div></div>
+    </section>
+  </div>
+</div>
+
+<!-- TELA 6: ASSINAR PDF (arquivo enviado pelo usuário) -->
+<div class="screen" id="screen-assinar-pdf">
+  <div class="page-head">
+    <div class="page-head-main">
+      <p class="eyebrow">Gestão de Assinaturas Digitais</p>
+      <h1 class="page-title">Assinar PDF</h1>
+    </div>
+  </div>
+
+  <div id="pdfs-step-upload">
+    <label class="dropzone" id="pdfs-drop">
+      <input type="file" id="pdfs-file" accept="application/pdf,.pdf" hidden>
+      <span class="dz-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M12 18v-6"/><path d="m9 15 3-3 3 3"/></svg></span>
+      <span class="dz-title">Arraste o PDF aqui ou <u>escolha um arquivo</u></span>
+      <span class="dz-sub">Somente arquivos PDF. O arquivo é aberto no seu navegador e não é enviado a outro serviço.</span>
+    </label>
+    <p class="dz-error" id="pdfs-error" hidden></p>
+
+    <section class="dt" style="margin-top:var(--space-5)">
+      <div class="dt-head"><h2>Assinados nesta sessão</h2><span class="dt-count" id="pdfs-hist-count">0</span></div>
+      <div class="dt-scroll">
+        <table class="dt-table">
+          <colgroup><col><col style="width:200px"><col style="width:150px"><col style="width:130px"></colgroup>
+          <thead><tr><th>Arquivo</th><th>Assinado por</th><th>Data</th><th>Código</th></tr></thead>
+          <tbody id="pdfs-hist"><tr><td colspan="4" class="dt-empty">Nenhum PDF assinado ainda.</td></tr></tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+
+  <div id="pdfs-step-place" class="work-split" hidden>
+    <section class="pdf-stage">
+      <div class="pdf-stage-bar">
+        <div class="psb-file"><span id="pdfs-filename"></span><span class="psb-meta" id="pdfs-meta"></span></div>
+        <button type="button" class="btn btn-outline btn-sm" id="pdfs-change">Trocar arquivo</button>
+      </div>
+      <div class="pdf-pages" id="pdfs-pages"><div class="dt-empty" id="pdfs-loading">Carregando documento…</div></div>
+    </section>
+    <section class="panel sidebar-sticky">
+      <div class="panel-head">
+        <div class="panel-kicker">Assinatura de</div>
+        <div class="panel-title" id="pdfs-signer"></div>
+      </div>
+      <div class="panel-body">
+        <img class="stamp-img" id="pdfs-stamp-preview" alt="Prévia da assinatura">
+        <ol class="pdfs-steps">
+          <li>Clique na página onde a assinatura deve ficar.</li>
+          <li>Se precisar, arraste o quadro para ajustar a posição.</li>
+          <li>Confira e clique em <b>Assinar documento</b>.</li>
+        </ol>
+        <div class="pdfs-pos" id="pdfs-pos">Posição ainda não definida.</div>
+      </div>
+      <div class="panel-foot">
+        <div class="panel-actions">
+          <button type="button" class="btn btn-outline" id="pdfs-cancel">Cancelar</button>
+          <span class="spacer"></span>
+          <button type="button" class="btn btn-primary" id="pdfs-sign" disabled>Assinar documento</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div id="pdfs-step-done" class="work-split" hidden>
+    <section class="pdf-stage">
+      <div class="pdf-stage-bar"><div class="psb-file"><span id="pdfs-done-name"></span><span class="psb-meta" id="pdfs-done-meta"></span></div></div>
+      <div class="pdf-pages" id="pdfs-done-pages"></div>
+    </section>
+    <section class="panel sidebar-sticky">
+      <div class="panel-head">
+        <div class="panel-kicker">Concluído</div>
+        <div class="panel-title">Documento assinado</div>
+      </div>
+      <div class="panel-body">
+        <dl class="kv" id="pdfs-done-kv"></dl>
+        <p class="pdfs-note" id="pdfs-dl-note" hidden></p>
+      </div>
+      <div class="panel-foot">
+        <div class="panel-actions">
+          <button type="button" class="btn btn-outline" id="pdfs-again">Assinar outro</button>
+          <span class="spacer"></span>
+          <button type="button" class="btn btn-primary" id="pdfs-download">Baixar PDF assinado</button>
+        </div>
+      </div>
+    </section>
+  </div>
+</div>
+
+<!-- TELA 7: MINHA ASSINATURA (cadastro do certificado do usuário) -->
+<div class="screen" id="screen-perfil">
+  <div class="page-head">
+    <div class="page-head-main">
+      <p class="eyebrow">Minha conta</p>
+      <h1 class="page-title">Minha assinatura digital</h1>
+    </div>
+  </div>
+  <div class="work-split work-split--wide">
+    <form class="panel" id="perfil-form" autocomplete="off">
+      <div class="panel-head">
+        <div class="panel-kicker">Dados do certificado digital</div>
+        <div class="panel-title">Usados para gerar sua assinatura em todos os documentos que você assinar</div>
+      </div>
+      <div class="panel-body form-grid">
+        <label class="field span-2">Nome completo (como no certificado)<input type="text" id="pf-nome" required></label>
+        <label class="field">CPF<input type="text" id="pf-cpf" inputmode="numeric" placeholder="000.000.000-00" required></label>
+        <label class="field">Cargo<input type="text" id="pf-cargo"></label>
+        <label class="field">Nº de série do certificado<input type="text" id="pf-serial" required></label>
+        <label class="field">Autoridade certificadora
+          <select id="pf-ac">
+            <option>AC SERPRO</option><option>AC Certisign</option><option>AC Soluti</option>
+            <option>AC Valid</option><option>AC SAFEWEB</option><option>AC Digitalsign</option>
+          </select>
+        </label>
+        <label class="field">Validade do certificado<input type="date" id="pf-validade"></label>
+        <label class="field">Tipo<select id="pf-tipo"><option>e-CPF A1</option><option>e-CPF A3</option></select></label>
+        <p class="field-error span-2" id="pf-error" hidden></p>
+      </div>
+      <div class="panel-foot">
+        <div class="panel-actions">
+          <span class="pf-saved" id="pf-saved"></span>
+          <span class="spacer"></span>
+          <button type="submit" class="btn btn-primary">Salvar dados</button>
+        </div>
+      </div>
+    </form>
+    <section class="panel sidebar-sticky">
+      <div class="panel-head">
+        <div class="panel-kicker">Pré-visualização</div>
+        <div class="panel-title">Como sua assinatura aparece nos documentos</div>
+      </div>
+      <div class="panel-body">
+        <img class="stamp-img stamp-img--paper" id="perfil-stamp" alt="Prévia da assinatura">
+        <p class="pdfs-note">A data e o código de acesso são gerados no momento de cada assinatura. O QR code leva à validação no portal do ITI.</p>
+      </div>
     </section>
   </div>
 </div>
@@ -2074,15 +2255,13 @@
 
     const signArea = document.getElementById('pdf-sign-area');
     if (doc.status === "Assinado") {
-      signArea.innerHTML = `
-        <div class="icp-stamp">
-          <canvas width="92" height="92" id="pdf-qr-canvas"></canvas>
-          <div class="icp-text">
-            Documento assinado digitalmente de acordo com a ICP-Brasil, MP 2.200-2/2001, no sistema Procuradoria Digital, por <strong>${doc.responsavel}</strong>, CPF ${doc.cpfResponsavel || '—'}, certificado número de série ${doc.certSerial || '—'} em ${doc.assinadoEm || ''} e pode ser validado em https://assinaturadigital.canaadoscarajas.pa.gov.br/.
-            <div class="icp-access">Código de Acesso: ${doc.codigoAcesso || '—'}</div>
-          </div>
-        </div>`;
-      drawFakeQr(document.getElementById('pdf-qr-canvas'), (doc.codigoAcesso || '') + doc.num);
+      const u = userFor(doc.responsavel);
+      const img = document.createElement('img');
+      img.className = 'icp-stamp-img';
+      img.alt = 'Assinatura digital';
+      img.src = drawStamp({ nome: doc.responsavel, cpf: doc.cpfResponsavel || u.cpf, certSerial: doc.certSerial || u.certSerial }, { data: (doc.assinadoEm || '').slice(0, 10), codigo: doc.codigoAcesso }).toDataURL('image/png');
+      signArea.innerHTML = '';
+      signArea.appendChild(img);
     } else {
       signArea.innerHTML = `
         <div class="line"></div>
@@ -2381,21 +2560,30 @@
     return out.slice(0, 4) + '-' + out.slice(4);
   }
 
-  function openSignModal(doc) {
-    signTarget = doc;
-    const cpf = cpfFicticioFor(doc.responsavel);
-    const serial = certSerialFor(doc.responsavel);
-    document.getElementById('sign-modal-title').textContent = `Assinar documento — ${doc.num}`;
-    document.getElementById('sign-modal-sub').textContent = `${doc.objeto || doc.num} · ${doc.secretaria}`;
-    document.getElementById('icp-nome-text').textContent = doc.responsavel;
-    document.getElementById('icp-meta-text').textContent = `CPF ${cpf} · Certificado nº ${serial}`;
+  let signConfirmAction = null;
+  function openSignDialog({ title, sub, user, onConfirm }) {
+    signConfirmAction = onConfirm;
+    document.getElementById('sign-modal-title').textContent = title;
+    document.getElementById('sign-modal-sub').textContent = sub;
+    document.getElementById('icp-nome-text').textContent = user.nome;
+    document.getElementById('icp-meta-text').textContent = `CPF ${user.cpf} · Certificado nº ${user.certSerial}`;
     document.getElementById('sign-declare-check').checked = false;
     document.getElementById('sign-confirm').disabled = true;
     document.getElementById('sign-modal-overlay').classList.add('show');
   }
+  function openSignModal(doc) {
+    signTarget = doc;
+    openSignDialog({
+      title: `Assinar documento — ${doc.num}`,
+      sub: `${doc.objeto || doc.num} · ${doc.secretaria}`,
+      user: userFor(doc.responsavel),
+      onConfirm: () => signInternalDoc(doc),
+    });
+  }
   function closeSignModal() {
     document.getElementById('sign-modal-overlay').classList.remove('show');
     signTarget = null;
+    signConfirmAction = null;
   }
   document.getElementById('sign-cancel').addEventListener('click', closeSignModal);
   document.getElementById('sign-modal-overlay').addEventListener('click', (e) => {
@@ -2406,20 +2594,23 @@
   });
 
   document.getElementById('sign-confirm').addEventListener('click', () => {
-    if (!signTarget) return;
-    const doc = signTarget;
+    const action = signConfirmAction;
+    closeSignModal();
+    if (action) action();
+  });
+  function signInternalDoc(doc) {
+    const u = userFor(doc.responsavel);
     const carimbo = new Date().toLocaleString('pt-BR', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' });
-    doc.cpfResponsavel = cpfFicticioFor(doc.responsavel);
-    doc.certSerial = certSerialFor(doc.responsavel);
+    doc.cpfResponsavel = u.cpf;
+    doc.certSerial = u.certSerial;
     doc.assinadoEm = carimbo;
     doc.codigoAcesso = genAccessCode();
     doc.status = "Assinado";
     doc.lead = doc.lead === "—" ? "0 dias" : doc.lead;
-    closeSignModal();
     selectedAssinarDoc = null;
     refreshAll();
     showToast(`${doc.num} assinado digitalmente em ${carimbo}.`);
-  });
+  }
 
   document.getElementById('btn-rejeitar').addEventListener('click', () => {
     if (!selectedAssinarDoc) { showToast('Selecione um documento pendente para rejeitar.'); return; }
@@ -2442,6 +2633,373 @@
     refreshAll();
     showToast(`${num} devolvido ao solicitante.`);
   });
+
+  // ===== Cadastro de assinatura de cada usuário (dados do certificado ICP-Brasil) =====
+  const VALIDACAO_URL = 'https://assinaturadigital.iti.gov.br/';
+  const PERFIL_KEY = 'pd-assinatura-v1';
+  USERS.forEach(u => {
+    u.cpf = u.cpf || cpfFicticioFor(u.nome);
+    u.certSerial = u.certSerial || certSerialFor(u.nome);
+    u.ac = u.ac || 'AC SERPRO';
+    u.tipo = u.tipo || 'e-CPF A3';
+    u.validade = u.validade || '2028-06-30';
+  });
+  const currentUser = USERS[0];
+  try {
+    const saved = JSON.parse(localStorage.getItem(PERFIL_KEY) || 'null');
+    if (saved && saved.nome) {
+      const antigo = currentUser.nome;
+      Object.assign(currentUser, saved);
+      if (antigo !== currentUser.nome) DOCS.forEach(d => { if (d.responsavel === antigo) d.responsavel = currentUser.nome; });
+      renderUsersList(); renderSelects(); refreshAll();
+    }
+  } catch (e) { /* armazenamento local indisponível */ }
+
+  function userFor(nome) {
+    return USERS.find(u => u.nome === nome) || { nome, cpf: cpfFicticioFor(nome), certSerial: certSerialFor(nome) };
+  }
+  function hojeCurto() {
+    return new Date().toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit', year: 'numeric' });
+  }
+
+  function loadScript(src) {
+    return new Promise((resolve, reject) => {
+      const found = document.querySelector(`script[src="${src}"]`);
+      if (found) { found.dataset.loaded ? resolve() : found.addEventListener('load', () => resolve()); return; }
+      const s = document.createElement('script');
+      s.src = src;
+      s.onload = () => { s.dataset.loaded = '1'; resolve(); };
+      s.onerror = () => reject(new Error('Falha ao carregar ' + src));
+      document.head.appendChild(s);
+    });
+  }
+  const CDN = 'https://cdnjs.cloudflare.com/ajax/libs/';
+  let qrReady = null;
+  function ensureQr() {
+    if (!qrReady) qrReady = loadScript(CDN + 'qrcode-generator/1.4.4/qrcode.min.js').catch(() => {});
+    return qrReady;
+  }
+
+  // Carimbo no modelo ICP-Brasil: QR code à esquerda, texto legal à direita, código de acesso abaixo.
+  function drawStamp(user, opts = {}) {
+    const data = opts.data || hojeCurto();
+    const codigo = opts.codigo || '(gerado ao assinar)';
+    const W = 540, QR = 128, PAD = 8, TX = QR + 20, TW = W - TX - PAD, LH = 17, SCALE = 3;
+    const texto = `Documento assinado digitalmente de acordo com a ICP-Brasil, MP 2.200-2/2001, no sistema Procuradoria Digital, por ${user.nome}, CPF ${user.cpf}, certificado número de série ${user.certSerial} em ${data} e pode ser validado em ${VALIDACAO_URL}.`;
+    const c = document.createElement('canvas');
+    const ctx = c.getContext('2d');
+    const font = '14px Arial, Helvetica, sans-serif';
+    ctx.font = font;
+    const linhas = [];
+    let atual = '';
+    texto.split(' ').forEach(w => {
+      const teste = atual ? atual + ' ' + w : w;
+      if (ctx.measureText(teste).width > TW && atual) { linhas.push(atual); atual = w; } else atual = teste;
+    });
+    if (atual) linhas.push(atual);
+    const H = Math.max(QR + PAD * 2, PAD + 4 + (linhas.length + 2) * LH + PAD);
+    c.width = W * SCALE; c.height = H * SCALE;
+    ctx.scale(SCALE, SCALE);
+    ctx.fillStyle = '#fff';
+    ctx.fillRect(0, 0, W, H);
+    ctx.fillStyle = '#111';
+    ctx.font = font;
+    ctx.textBaseline = 'top';
+    linhas.forEach((l, i) => ctx.fillText(l, TX, PAD + 2 + i * LH));
+    ctx.fillText(`Código de Acesso: ${codigo}`, TX, PAD + 2 + (linhas.length + 1) * LH);
+    drawQrInto(ctx, PAD, (H - QR) / 2, QR, `${VALIDACAO_URL}?codigo=${encodeURIComponent(opts.codigo || '')}`);
+    return c;
+  }
+  function drawQrInto(ctx, x, y, size, conteudo) {
+    if (window.qrcode) {
+      const q = window.qrcode(0, 'M');
+      q.addData(conteudo);
+      q.make();
+      const n = q.getModuleCount();
+      const cell = size / n;
+      ctx.fillStyle = '#111';
+      for (let r = 0; r < n; r++) for (let col = 0; col < n; col++) {
+        if (q.isDark(r, col)) ctx.fillRect(x + col * cell, y + r * cell, cell + 0.3, cell + 0.3);
+      }
+      return;
+    }
+    const tmp = document.createElement('canvas');
+    tmp.width = tmp.height = 210;
+    drawFakeQr(tmp, conteudo);
+    ctx.drawImage(tmp, x, y, size, size);
+  }
+
+  // ===== Tela: Minha assinatura =====
+  const pf = id => document.getElementById(id);
+  function maskCpf(v) {
+    const d = v.replace(/\D/g, '').slice(0, 11);
+    return d.replace(/^(\d{3})(\d)/, '$1.$2').replace(/^(\d{3})\.(\d{3})(\d)/, '$1.$2.$3').replace(/\.(\d{3})(\d{1,2})$/, '.$1-$2');
+  }
+  function perfilFromForm() {
+    return {
+      nome: pf('pf-nome').value.trim(), cpf: pf('pf-cpf').value.trim(), cargo: pf('pf-cargo').value.trim(),
+      certSerial: pf('pf-serial').value.trim().toUpperCase(), ac: pf('pf-ac').value,
+      validade: pf('pf-validade').value, tipo: pf('pf-tipo').value,
+    };
+  }
+  function fillPerfilForm() {
+    pf('pf-nome').value = currentUser.nome;
+    pf('pf-cpf').value = currentUser.cpf;
+    pf('pf-cargo').value = currentUser.cargo || '';
+    pf('pf-serial').value = currentUser.certSerial;
+    pf('pf-ac').value = currentUser.ac;
+    pf('pf-validade').value = currentUser.validade || '';
+    pf('pf-tipo').value = currentUser.tipo;
+    updatePerfilPreview();
+  }
+  function updatePerfilPreview() {
+    const p = perfilFromForm();
+    pf('perfil-stamp').src = drawStamp({ nome: p.nome || '—', cpf: p.cpf || '—', certSerial: p.certSerial || '—' }).toDataURL('image/png');
+  }
+  function updateTopbarUser() {
+    document.querySelector('.tb-name').textContent = currentUser.nome;
+    document.querySelector('.tb-role').textContent = currentUser.cargo || '';
+    document.querySelector('.tb-avatar').textContent = avatarFor(currentUser.nome).initials;
+  }
+  pf('pf-cpf').addEventListener('input', e => { e.target.value = maskCpf(e.target.value); });
+  pf('perfil-form').addEventListener('input', updatePerfilPreview);
+  pf('perfil-form').addEventListener('submit', e => {
+    e.preventDefault();
+    const p = perfilFromForm();
+    const erros = [];
+    if (p.nome.split(/\s+/).length < 2) erros.push('informe o nome completo');
+    if (p.cpf.replace(/\D/g, '').length !== 11) erros.push('o CPF precisa ter 11 dígitos');
+    if (p.certSerial.length < 6) erros.push('o nº de série do certificado parece incompleto');
+    pf('pf-error').hidden = !erros.length;
+    if (erros.length) { pf('pf-error').textContent = 'Corrija antes de salvar: ' + erros.join('; ') + '.'; return; }
+    const antigo = currentUser.nome;
+    Object.assign(currentUser, p);
+    if (antigo !== p.nome) DOCS.forEach(d => { if (d.responsavel === antigo) d.responsavel = p.nome; });
+    try { localStorage.setItem(PERFIL_KEY, JSON.stringify(p)); } catch (err) { /* sem armazenamento local */ }
+    updateTopbarUser();
+    renderUsersList();
+    renderSelects();
+    refreshAll();
+    pf('pf-saved').textContent = `Salvo às ${new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' })}`;
+    showToast('Dados da assinatura atualizados.');
+  });
+  document.querySelector('.tb-user').addEventListener('click', () => showScreen('perfil'));
+
+  // ===== Tela: Assinar PDF enviado (posicionamento por clique ou arraste, como no gov.br) =====
+  const STAMP_W_PT = 230;
+  const pdfs = { file: null, bytes: null, doc: null, pages: [], pos: null, box: null, signed: null, history: [] };
+  let pdfjsReady = null;
+  function ensurePdfLibs() {
+    if (!pdfjsReady) {
+      pdfjsReady = Promise.all([
+        loadScript(CDN + 'pdf.js/3.11.174/pdf.min.js').then(() => loadScript(CDN + 'pdf.js/3.11.174/pdf.worker.min.js')),
+        loadScript(CDN + 'pdf-lib/1.17.1/pdf-lib.min.js'),
+        ensureQr(),
+      ]).then(() => {
+        window.pdfjsLib.GlobalWorkerOptions.workerSrc = CDN + 'pdf.js/3.11.174/pdf.worker.min.js';
+      });
+      pdfjsReady.catch(() => { pdfjsReady = null; });
+    }
+    return pdfjsReady;
+  }
+  function pdfsStep(name) {
+    ['upload', 'place', 'done'].forEach(s => { pf('pdfs-step-' + s).hidden = s !== name; });
+    window.scrollTo(0, 0);
+  }
+  function pdfsError(msg) {
+    pf('pdfs-error').hidden = !msg;
+    pf('pdfs-error').textContent = msg || '';
+  }
+
+  async function renderPdfPages(pdfDoc, container, onlyPage) {
+    container.innerHTML = '';
+    const maxW = Math.min(container.clientWidth - 52, 820);
+    const out = [];
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const indices = onlyPage != null ? [onlyPage] : [...Array(pdfDoc.numPages).keys()];
+    for (const i of indices) {
+      const page = await pdfDoc.getPage(i + 1);
+      const base = page.getViewport({ scale: 1 });
+      const vp = page.getViewport({ scale: maxW / base.width });
+      const wrap = document.createElement('div');
+      wrap.className = 'pdf-pg';
+      wrap.dataset.i = i;
+      wrap.style.width = vp.width + 'px';
+      wrap.style.height = vp.height + 'px';
+      const cv = document.createElement('canvas');
+      cv.width = Math.floor(vp.width * dpr);
+      cv.height = Math.floor(vp.height * dpr);
+      wrap.appendChild(cv);
+      const label = document.createElement('span');
+      label.className = 'pdf-pg-num';
+      label.textContent = `Página ${i + 1} de ${pdfDoc.numPages}`;
+      container.appendChild(label);
+      container.appendChild(wrap);
+      await page.render({ canvasContext: cv.getContext('2d'), viewport: page.getViewport({ scale: vp.scale * dpr }) }).promise;
+      out.push({ i, el: wrap, wPt: base.width, hPt: base.height });
+    }
+    return out;
+  }
+
+  async function openPdfFile(file) {
+    pdfsError('');
+    if (!file) return;
+    if (file.type !== 'application/pdf' && !/\.pdf$/i.test(file.name)) { pdfsError('Esse arquivo não é um PDF. Escolha um arquivo .pdf.'); return; }
+    pdfs.file = file;
+    pdfs.pos = null;
+    pdfs.box = null;
+    pf('pdfs-filename').textContent = file.name;
+    pf('pdfs-meta').textContent = `${(file.size / 1024 / 1024).toFixed(2).replace('.', ',')} MB`;
+    pf('pdfs-signer').textContent = `${currentUser.nome} · CPF ${currentUser.cpf}`;
+    pf('pdfs-sign').disabled = true;
+    pf('pdfs-pos').textContent = 'Posição ainda não definida.';
+    pf('pdfs-pages').innerHTML = '<div class="dt-empty">Carregando documento…</div>';
+    pdfsStep('place');
+    try {
+      await ensurePdfLibs();
+      pf('pdfs-stamp-preview').src = drawStamp(currentUser).toDataURL('image/png');
+      pdfs.bytes = new Uint8Array(await file.arrayBuffer());
+      pdfs.doc = await window.pdfjsLib.getDocument({ data: pdfs.bytes.slice() }).promise;
+      pf('pdfs-meta').textContent += ` · ${pdfs.doc.numPages} página${pdfs.doc.numPages > 1 ? 's' : ''}`;
+      pdfs.pages = await renderPdfPages(pdfs.doc, pf('pdfs-pages'));
+      pdfs.pages.forEach(p => p.el.addEventListener('click', e => {
+        if (e.target.closest('.sig-box')) return;
+        const r = p.el.getBoundingClientRect();
+        placeSig(p, (e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height, true);
+      }));
+    } catch (err) {
+      pdfsStep('upload');
+      pdfsError(/password/i.test(String(err && err.name) + err) ? 'Esse PDF é protegido por senha. Remova a proteção e envie novamente.' : 'Não foi possível abrir esse PDF. Verifique se o arquivo não está corrompido ou se a conexão está ativa.');
+    }
+  }
+
+  function sigSize(p) {
+    const img = pf('pdfs-stamp-preview');
+    const aspect = (img.naturalHeight || 1) / (img.naturalWidth || 1);
+    const w = STAMP_W_PT / p.wPt;
+    return { w, h: (STAMP_W_PT * aspect) / p.hPt };
+  }
+  function placeSig(p, fx, fy, centered) {
+    const { w, h } = sigSize(p);
+    let x = centered ? fx - w / 2 : fx;
+    let y = centered ? fy - h / 2 : fy;
+    x = Math.min(Math.max(x, 0), 1 - w);
+    y = Math.min(Math.max(y, 0), 1 - h);
+    if (!pdfs.box) pdfs.box = makeSigBox();
+    if (pdfs.box.parentElement !== p.el) p.el.appendChild(pdfs.box);
+    pdfs.box.style.left = x * 100 + '%';
+    pdfs.box.style.top = y * 100 + '%';
+    pdfs.box.style.width = w * 100 + '%';
+    pdfs.box.style.height = h * 100 + '%';
+    pdfs.pos = { page: p.i, x, y };
+    pf('pdfs-pos').textContent = `Página ${p.i + 1} de ${pdfs.pages.length} · posição definida`;
+    pf('pdfs-sign').disabled = false;
+  }
+  function makeSigBox() {
+    const box = document.createElement('div');
+    box.className = 'sig-box';
+    box.title = 'Arraste para ajustar a posição';
+    const img = document.createElement('img');
+    img.src = pf('pdfs-stamp-preview').src;
+    img.alt = '';
+    img.draggable = false;
+    box.appendChild(img);
+    let grab = null;
+    box.addEventListener('pointerdown', e => {
+      e.preventDefault();
+      const r = box.getBoundingClientRect();
+      grab = { dx: e.clientX - r.left, dy: e.clientY - r.top };
+      box.setPointerCapture(e.pointerId);
+      box.classList.add('dragging');
+    });
+    box.addEventListener('pointermove', e => {
+      if (!grab) return;
+      const under = document.elementsFromPoint(e.clientX, e.clientY).find(el => el.classList && el.classList.contains('pdf-pg'));
+      const p = pdfs.pages.find(pg => pg.el === under) || pdfs.pages.find(pg => pg.el === box.parentElement);
+      const r = p.el.getBoundingClientRect();
+      placeSig(p, (e.clientX - grab.dx - r.left) / r.width, (e.clientY - grab.dy - r.top) / r.height, false);
+    });
+    const drop = () => { grab = null; box.classList.remove('dragging'); };
+    box.addEventListener('pointerup', drop);
+    box.addEventListener('pointercancel', drop);
+    return box;
+  }
+
+  async function signUploadedPdf() {
+    const pos = pdfs.pos;
+    const page = pdfs.pages.find(p => p.i === pos.page);
+    const data = hojeCurto();
+    const codigo = genAccessCode();
+    const stamp = drawStamp(currentUser, { data, codigo });
+    const pngBytes = new Uint8Array(await (await new Promise(r => stamp.toBlob(r, 'image/png'))).arrayBuffer());
+    const pdfDoc = await window.PDFLib.PDFDocument.load(pdfs.bytes.slice(), { ignoreEncryption: true });
+    const pg = pdfDoc.getPage(pos.page);
+    const png = await pdfDoc.embedPng(pngBytes);
+    const w = STAMP_W_PT * (pg.getWidth() / page.wPt);
+    const h = w * (stamp.height / stamp.width);
+    pg.drawImage(png, { x: pos.x * pg.getWidth(), y: pg.getHeight() - pos.y * pg.getHeight() - h, width: w, height: h });
+    pdfDoc.setSubject(`Assinado digitalmente por ${currentUser.nome} — Código de Acesso ${codigo}`);
+    pdfDoc.setModificationDate(new Date());
+    const out = await pdfDoc.save();
+    const nome = pdfs.file.name.replace(/\.pdf$/i, '') + '_assinado.pdf';
+    pdfs.signed = { bytes: out, nome, codigo, data, pagina: pos.page + 1 };
+    pdfs.history.unshift({ arquivo: nome, por: currentUser.nome, data: new Date().toLocaleString('pt-BR', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' }), codigo });
+    renderPdfHistory();
+
+    pf('pdfs-done-name').textContent = nome;
+    pf('pdfs-done-meta').textContent = `Página ${pos.page + 1} com a assinatura`;
+    const kv = [['Arquivo', nome], ['Assinado por', currentUser.nome], ['CPF', currentUser.cpf], ['Certificado', `${currentUser.certSerial} · ${currentUser.ac}`], ['Data', data], ['Código de acesso', codigo]];
+    pf('pdfs-done-kv').innerHTML = kv.map(([k, v]) => `<dt>${k}</dt><dd>${escapeHtml(v)}</dd>`).join('');
+    pf('pdfs-dl-note').hidden = true;
+    pdfsStep('done');
+    const signedDoc = await window.pdfjsLib.getDocument({ data: out.slice() }).promise;
+    await renderPdfPages(signedDoc, pf('pdfs-done-pages'), pos.page);
+    showToast(`${pdfs.file.name} assinado digitalmente.`);
+  }
+  function escapeHtml(v) {
+    return String(v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  }
+  function renderPdfHistory() {
+    pf('pdfs-hist-count').textContent = pdfs.history.length;
+    pf('pdfs-hist').innerHTML = pdfs.history.length
+      ? pdfs.history.map(h => `<tr><td class="dt-proc"><div class="obj">${escapeHtml(h.arquivo)}</div></td><td class="dt-sec">${escapeHtml(h.por)}</td><td class="num" style="text-align:left">${h.data}</td><td class="dt-sec">${h.codigo}</td></tr>`).join('')
+      : '<tr><td colspan="4" class="dt-empty">Nenhum PDF assinado ainda.</td></tr>';
+  }
+
+  const drop = pf('pdfs-drop');
+  pf('pdfs-file').addEventListener('change', e => { openPdfFile(e.target.files[0]); e.target.value = ''; });
+  ['dragenter', 'dragover'].forEach(ev => drop.addEventListener(ev, e => { e.preventDefault(); drop.classList.add('over'); }));
+  ['dragleave', 'drop'].forEach(ev => drop.addEventListener(ev, e => { e.preventDefault(); drop.classList.remove('over'); }));
+  drop.addEventListener('drop', e => openPdfFile(e.dataTransfer.files[0]));
+  pf('pdfs-change').addEventListener('click', () => pf('pdfs-file').click());
+  pf('pdfs-cancel').addEventListener('click', () => pdfsStep('upload'));
+  pf('pdfs-again').addEventListener('click', () => pdfsStep('upload'));
+  pf('pdfs-sign').addEventListener('click', () => {
+    if (!pdfs.pos) return;
+    openSignDialog({
+      title: 'Assinar PDF',
+      sub: `${pdfs.file.name} · página ${pdfs.pos.page + 1}`,
+      user: currentUser,
+      onConfirm: () => signUploadedPdf().catch(() => showToast('Não foi possível assinar esse PDF.')),
+    });
+  });
+  pf('pdfs-download').addEventListener('click', async () => {
+    if (!pdfs.signed) return;
+    const note = pf('pdfs-dl-note');
+    try {
+      const dl = window.claude && window.claude.use ? await window.claude.use('downloads') : null;
+      if (!dl) throw new Error('indisponível');
+      await dl.save({ filename: pdfs.signed.nome, data: new Blob([pdfs.signed.bytes], { type: 'application/pdf' }) });
+      note.hidden = true;
+    } catch (err) {
+      note.hidden = false;
+      note.textContent = 'O download não foi concluído nesta visualização. No sistema final o PDF assinado também fica salvo no repositório do processo.';
+    }
+  });
+
+  ensureQr().then(() => { fillPerfilForm(); });
+  fillPerfilForm();
+  updateTopbarUser();
 </script>
 
 </body>
